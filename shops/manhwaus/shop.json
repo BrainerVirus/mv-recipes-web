@@ -18,7 +18,7 @@
     "ink": "#16070f"
   },
   "publishedAt": "2026-12-20T00:00:00Z",
-  "updatedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "channels": {
     "stable": {
       "status": "available",
@@ -26,7 +26,7 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0"
+      "release": "1.1.0"
     }
   },
   "releases": {
@@ -35,6 +35,14 @@
       "releaseNotes": {
         "en": "First version.",
         "es": "Primera versión."
+      }
+    },
+    "1.1.0": {
+      "revision": 2,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "Adds top rated, completed, and 20 genre Discover sections.",
+        "es": "Añade secciones de mejor valorados, completados y 20 géneros en Explorar."
       }
     }
   }

@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 2,
+  "id": "zonatmo",
+  "name": "ZonaTMO",
+  "version": "1.1.0",
+  "source": "https://zonatmo.org",
+  "imageReferer": "origin",
+  "domains": [
+    "zonatmo.org",
+    "*.zonatmo.org"
+  ],
+  "languages": [
+    "es"
+  ],
+  "contentFlags": {
+    "nsfw": true,
+    "suggestive": true,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseTrending",
+    "browseRecent",
+    "browseTopRated",
+    "browseFinished",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "trending": {
+      "operation": "browseTrending"
+    },
+    "recent": {
+      "operation": "browseRecent"
+    },
+    "topRated": {
+      "operation": "browseTopRated"
+    },
+    "finished": {
+      "operation": "browseFinished"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-accion",
+          "title": "Acción",
+          "genre": "1"
+        },
+        {
+          "id": "genre-aventura",
+          "title": "Aventura",
+          "genre": "2"
+        },
+        {
+          "id": "genre-comedia",
+          "title": "Comedia",
+          "genre": "3"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "4"
+        },
+        {
+          "id": "genre-fantasia",
+          "title": "Fantasía",
+          "genre": "5"
+        },
+        {
+          "id": "genre-horror",
+          "title": "Horror",
+          "genre": "6"
+        },
+        {
+          "id": "genre-misterio",
+          "title": "Misterio",
+          "genre": "7"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "8"
+        },
+        {
+          "id": "genre-ciencia-ficcion",
+          "title": "Ciencia Ficción",
+          "genre": "9"
+        },
+        {
+          "id": "genre-slice-of-life",
+          "title": "Recuentos de la vida",
+          "genre": "22"
+        },
+        {
+          "id": "genre-deportes",
+          "title": "Deportes",
+          "genre": "11"
+        },
+        {
+          "id": "genre-sobrenatural",
+          "title": "Sobrenatural",
+          "genre": "12"
+        },
+        {
+          "id": "genre-thriller",
+          "title": "Thriller",
+          "genre": "13"
+        },
+        {
+          "id": "genre-historico",
+          "title": "Histórico",
+          "genre": "14"
+        },
+        {
+          "id": "genre-psicologico",
+          "title": "Psicológico",
+          "genre": "15"
+        },
+        {
+          "id": "genre-isekai",
+          "title": "Isekai",
+          "genre": "16"
+        },
+        {
+          "id": "genre-artes-marciales",
+          "title": "Artes Marciales",
+          "genre": "41"
+        },
+        {
+          "id": "genre-vida-escolar",
+          "title": "Vida Escolar",
+          "genre": "28"
+        },
+        {
+          "id": "genre-seinen",
+          "title": "Seinen",
+          "genre": "53"
+        },
+        {
+          "id": "genre-tragedia",
+          "title": "Tragedia",
+          "genre": "37"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?title={query}&page={page}",
+        "params": {
+          "query": {
+            "type": "string",
+            "required": false,
+            "default": "",
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?order_item=creation&order_dir=desc&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?order_item=likes_count&order_dir=desc&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browseTrending": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/",
+        "params": {},
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "#pills-weekly a.zt-rank__item",
+      "map": {
+        "mangaId": {
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 2
+          }
+        },
+        "title": {
+          "selector": ".zt-rank__title",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.zt-rank__thumb",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browseRecent": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?order_item=release_date&order_dir=desc&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browseTopRated": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?order_item=score&order_dir=desc&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browseFinished": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?status=completed&order_item=likes_count&order_dir=desc&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "browseGenre": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/biblioteca?genders[]={genre}&order_item=likes_count&order_dir=desc&page={page}",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "#library-grid > .element",
+      "map": {
+        "mangaId": {
+          "attr": "data-identifier",
+          "transform": "trim"
+        },
+        "title": {
+          "selector": ".thumbnail-title h4",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.cover-bg-img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    },
+    "detail": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/library/manga/{mangaId}/x",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "html",
+      "map": {
+        "mangaId": {
+          "selector": "link[rel=\"canonical\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 2
+          }
+        },
+        "title": {
+          "selector": "h1.zt-hd__title",
+          "transform": "strip-html"
+        },
+        "description": {
+          "selector": "#manga-synopsis",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".zt-hd__cover > img",
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        },
+        "tags": {
+          "selector": "a.zt-hd__genre",
+          "transform": "trim"
+        }
+      }
+    },
+    "chapters": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/library/manga/{mangaId}/x",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "li.upload-link",
+      "map": {
+        "chapterId": {
+          "selector": "a[href*=\"/view_uploads/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "span.chapter-number",
+          "transform": "trim"
+        },
+        "index": {
+          "attr": "data-chapter-number",
+          "transform": "number"
+        }
+      }
+    },
+    "pages": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://zonatmo.org/view_uploads/{chapterId}",
+        "params": {
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "imageReferer": "origin",
+      "items": "img.reader-image",
+      "map": {
+        "imageUrl": {
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}

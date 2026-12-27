@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generated from MangaVerse 01bec9c78444e470dcba15647ceccc202fa7f1d2 by scripts/recipe-health/build.mjs. Do not edit.
+// Generated from MangaVerse 78a79be678a1e1b59007a455ee5504228c23c970 by scripts/recipe-health/build.mjs. Do not edit.
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -53,7 +53,12 @@ var init_contract_types = __esm({
       "chapters",
       "pages",
       "browseLatest",
-      "browsePopular"
+      "browsePopular",
+      "browseTrending",
+      "browseRecent",
+      "browseTopRated",
+      "browseFinished",
+      "browseGenre"
     ];
   }
 });
@@ -126,7 +131,7 @@ var init_description = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -872,7 +877,7 @@ function constantCatch(value) {
 }
 var Cached, EVALUATING, captureStackTrace, allowsEval, getParsedType, propertyKeyTypes, primitiveTypes, NUMBER_FORMAT_RANGES, BIGINT_FORMAT_RANGES, highSurrogate, Class, installing, broke, breaker, CONSTANT_CATCH;
 var init_util = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js"() {
     init_core();
     Cached = class {
       constructor(getter) {
@@ -987,7 +992,7 @@ var init_util = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
 function newError(Definition) {
   const E = _E;
   if (E) {
@@ -1090,7 +1095,7 @@ function config(newConfig) {
 }
 var _a, NEVER, _zodDesc, _E, $brand, $ZodAsyncError, $ZodEncodeError, globalConfig;
 var init_core = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js"() {
     init_util();
     NEVER = /* @__PURE__ */ Object.freeze({
       status: "aborted"
@@ -1114,7 +1119,7 @@ var init_core = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -1272,7 +1277,7 @@ function prettifyError(error62) {
 }
 var _messageDesc, _issuesDesc, _installedToString, initializer, $ZodError, $ZodRealError;
 var init_errors2 = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js"() {
     init_core();
     init_util();
     _messageDesc = {
@@ -1313,7 +1318,7 @@ var init_errors2 = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -1353,7 +1358,7 @@ function validateFallback(schema, value, _ctx) {
 }
 var _parse, parse, _parseAsync, parseAsync, _safeParse, safeParse, _safeParseAsync, safeParseAsync, COMPILE_INVALID, COMPILE_FALLBACK, validate, validateAsync, _encode, encode, _decode, decode, _encodeAsync, encodeAsync, _decodeAsync, decodeAsync, _safeEncode, safeEncode, _safeDecode, safeDecode, _safeEncodeAsync, safeEncodeAsync, _safeDecodeAsync, safeDecodeAsync;
 var init_parse = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js"() {
     init_core();
     init_errors2();
     init_util();
@@ -1481,7 +1486,7 @@ var init_parse = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -1582,7 +1587,7 @@ function fixedBase64url(length) {
 }
 var cuid, cuid2, ulid, xid, ksuid, nanoid, duration, extendedDuration, guid, uuid, uuid4, uuid6, uuid7, email, html5Email, rfc5322Email, unicodeEmail, idnEmail, browserEmail, _emoji, ipv4, ipv6, mac, cidrv4, cidrv6, base64, base64url, hostname, domain, httpProtocol, e164, creditCard, currencyCode, iban, dateSource, date, anyString, string, bigint, integer, number, boolean, _null, _undefined, lowercase, uppercase, hex, md5_hex, md5_base64, md5_base64url, sha1_hex, sha1_base64, sha1_base64url, sha256_hex, sha256_base64, sha256_base64url, sha384_hex, sha384_base64, sha384_base64url, sha512_hex, sha512_base64, sha512_base64url;
 var init_regexes = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js"() {
     init_util();
     cuid = /^[cC][0-9a-z]{6,}$/;
     cuid2 = /^[0-9a-z]+$/;
@@ -1659,7 +1664,7 @@ var init_regexes = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js
 function handleCheckPropertyResult(result, payload, property) {
   if (result.issues.length) {
     payload.issues.push(...prefixIssues(property, result.issues));
@@ -1667,7 +1672,7 @@ function handleCheckPropertyResult(result, payload, property) {
 }
 var $ZodCheck, _whenHasSize, _whenHasLength, numericOriginMap, $ZodCheckLessThan, $ZodCheckGreaterThan, $ZodCheckMultipleOf, $ZodCheckNumberFormat, $ZodCheckBigIntFormat, $ZodCheckMaxSize, $ZodCheckMinSize, $ZodCheckSizeEquals, $ZodCheckMaxLength, $ZodCheckMinLength, $ZodCheckLengthEquals, $ZodCheckStringFormat, $ZodCheckRegex, $ZodCheckLowerCase, $ZodCheckUpperCase, $ZodCheckIncludes, $ZodCheckStartsWith, $ZodCheckEndsWith, $ZodCheckProperty, $ZodCheckProperties, $ZodCheckMimeType, $ZodCheckOverwrite;
 var init_checks = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js"() {
     init_core();
     init_regexes();
     init_util();
@@ -2143,10 +2148,10 @@ var init_checks = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
 var Doc;
 var init_doc = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js"() {
     Doc = class {
       constructor(args = [], closed = {}) {
         this.content = [];
@@ -2189,10 +2194,10 @@ ${content.join("\n")}
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
 var version;
 var init_versions = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js"() {
     version = {
       major: 4,
       minor: 6,
@@ -2201,7 +2206,7 @@ var init_versions = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
 async function validateAsync2(inst, value) {
   const ctx = { async: true };
   return toStandardResult(await inst._zod.run({ value, issues: [] }, ctx), ctx);
@@ -2882,7 +2887,7 @@ function handleRefineResult(result, payload, input2, inst) {
 }
 var $ZodType, toStandardResult, $ZodString, $ZodStringFormat, $ZodGUID, $ZodUUID, $ZodEmail, URL_BAD_FORMAT, URL_UNPARSEABLE, asciiTabOrNewline, $ZodURL, $ZodEmoji, $ZodNanoID, $ZodCUID, $ZodCUID2, $ZodULID, $ZodXID, $ZodKSUID, $ZodISODateTime, $ZodISODate, $ZodISOTime, $ZodISODuration, $ZodIPv4, ipv6Alphabet, $ZodIPv6, $ZodMAC, $ZodCIDRv4, $ZodCIDRv6, base64Charset, $ZodBase64, base64urlCharset, $ZodBase64URL, $ZodE164, CC_SANITIZE, $ZodCreditCard, $ZodIBAN, $ZodJWT, $ZodCustomStringFormat, $ZodNumber, $ZodNumberFormat, $ZodBoolean, $ZodBigInt, $ZodBigIntFormat, $ZodSymbol, $ZodUndefined, $ZodNull, $ZodAny, $ZodUnknown, $ZodNever, $ZodVoid, $ZodDate, arraySize, mapSize, setSize, $ZodArray, NO_SYMBOL_KEYS, $ZodObject, $ZodObjectJIT, $ZodUnion, $ZodXor, $ZodDiscriminatedUnion, $ZodIntersection, $ZodTuple, $ZodRecord, $ZodMap, $ZodSet, $ZodEnum, $ZodLiteral, $ZodFile, $ZodTransform, $ZodOptional, $ZodExactOptional, $ZodNullable, $ZodDefault, $ZodPrefault, $ZodNonOptional, $ZodSuccess, $ZodCatch, $ZodNaN, $ZodPipe, $ZodCodec, $ZodPreprocess, $ZodReadonly, $ZodTemplateLiteral, $ZodFunction, $ZodPromise, $ZodLazy, $ZodCustom;
 var init_schemas = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js"() {
     init_checks();
     init_core();
     init_doc();
@@ -4656,7 +4661,7 @@ var init_schemas = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
 function isRef(value) {
   return value !== null && typeof value === "object";
 }
@@ -4820,7 +4825,7 @@ function isBackEdge(ctx, value) {
 }
 var $ZodCyclicError, STATE, NO_ISSUES, recursive, NONE, ASSUMED, PROVEN, handoff, open, memo;
 var init_memoizer = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js"() {
     init_util();
     $ZodCyclicError = class extends Error {
       constructor() {
@@ -4938,7 +4943,7 @@ var init_memoizer = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js
 function ar_default() {
   return {
     localeError: error()
@@ -4946,7 +4951,7 @@ function ar_default() {
 }
 var error;
 var init_ar = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js"() {
     init_util();
     error = () => {
       const Sizable = {
@@ -5056,7 +5061,7 @@ var init_ar = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js
 function az_default() {
   return {
     localeError: error2()
@@ -5064,7 +5069,7 @@ function az_default() {
 }
 var error2;
 var init_az = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js"() {
     init_util();
     error2 = () => {
       const Sizable = {
@@ -5173,7 +5178,7 @@ var init_az = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -5196,7 +5201,7 @@ function be_default() {
 }
 var error3;
 var init_be = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js"() {
     init_util();
     error3 = () => {
       const Sizable = {
@@ -5348,7 +5353,7 @@ var init_be = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js
 function bg_default() {
   return {
     localeError: error4()
@@ -5356,7 +5361,7 @@ function bg_default() {
 }
 var error4;
 var init_bg = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js"() {
     init_util();
     error4 = () => {
       const Sizable = {
@@ -5480,7 +5485,7 @@ var init_bg = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js
 function bn_default() {
   return {
     localeError: error5()
@@ -5488,7 +5493,7 @@ function bn_default() {
 }
 var error5;
 var init_bn = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js"() {
     init_util();
     error5 = () => {
       const Sizable = {
@@ -5600,7 +5605,7 @@ var init_bn = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js
 function ca_default() {
   return {
     localeError: error6()
@@ -5608,7 +5613,7 @@ function ca_default() {
 }
 var error6;
 var init_ca = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js"() {
     init_util();
     error6 = () => {
       const Sizable = {
@@ -5720,7 +5725,7 @@ var init_ca = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js
 function ckb_default() {
   return {
     localeError: error7()
@@ -5728,7 +5733,7 @@ function ckb_default() {
 }
 var error7;
 var init_ckb = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js"() {
     init_util();
     error7 = () => {
       const Sizable = {
@@ -5859,7 +5864,7 @@ var init_ckb = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js
 function cs_default() {
   return {
     localeError: error8()
@@ -5867,7 +5872,7 @@ function cs_default() {
 }
 var error8;
 var init_cs = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js"() {
     init_util();
     error8 = () => {
       const Sizable = {
@@ -5982,7 +5987,7 @@ var init_cs = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js
 function da_default() {
   return {
     localeError: error9()
@@ -5990,7 +5995,7 @@ function da_default() {
 }
 var error9;
 var init_da = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js"() {
     init_util();
     error9 = () => {
       const Sizable = {
@@ -6109,7 +6114,7 @@ var init_da = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js
 function de_default() {
   return {
     localeError: error10()
@@ -6117,7 +6122,7 @@ function de_default() {
 }
 var error10;
 var init_de = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js"() {
     init_util();
     error10 = () => {
       const Sizable = {
@@ -6229,7 +6234,7 @@ var init_de = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js
 function el_default() {
   return {
     localeError: error11()
@@ -6237,7 +6242,7 @@ function el_default() {
 }
 var error11;
 var init_el = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js"() {
     init_util();
     error11 = () => {
       const Sizable = {
@@ -6348,7 +6353,7 @@ var init_el = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
 function en_default() {
   return {
     localeError: error12()
@@ -6356,7 +6361,7 @@ function en_default() {
 }
 var error12;
 var init_en = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js"() {
     init_util();
     error12 = () => {
       const Sizable = {
@@ -6479,7 +6484,7 @@ var init_en = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js
 function eo_default() {
   return {
     localeError: error13()
@@ -6487,7 +6492,7 @@ function eo_default() {
 }
 var error13;
 var init_eo = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js"() {
     init_util();
     error13 = () => {
       const Sizable = {
@@ -6600,7 +6605,7 @@ var init_eo = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js
 function es_default() {
   return {
     localeError: error14()
@@ -6608,7 +6613,7 @@ function es_default() {
 }
 var error14;
 var init_es = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js"() {
     init_util();
     error14 = () => {
       const Sizable = {
@@ -6743,7 +6748,7 @@ var init_es = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js
 function fa_default() {
   return {
     localeError: error15()
@@ -6751,7 +6756,7 @@ function fa_default() {
 }
 var error15;
 var init_fa = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js"() {
     init_util();
     error15 = () => {
       const Sizable = {
@@ -6869,7 +6874,7 @@ var init_fa = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js
 function fi_default() {
   return {
     localeError: error16()
@@ -6877,7 +6882,7 @@ function fi_default() {
 }
 var error16;
 var init_fi = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js"() {
     init_util();
     error16 = () => {
       const Sizable = {
@@ -6993,7 +6998,7 @@ var init_fi = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js
 function fr_default() {
   return {
     localeError: error17()
@@ -7001,7 +7006,7 @@ function fr_default() {
 }
 var error17;
 var init_fr = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js"() {
     init_util();
     error17 = () => {
       const Sizable = {
@@ -7129,7 +7134,7 @@ var init_fr = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js
 function fr_CA_default() {
   return {
     localeError: error18()
@@ -7137,7 +7142,7 @@ function fr_CA_default() {
 }
 var error18;
 var init_fr_CA = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js"() {
     init_util();
     error18 = () => {
       const Sizable = {
@@ -7248,7 +7253,7 @@ var init_fr_CA = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js
 function gu_default() {
   return {
     localeError: error19()
@@ -7256,7 +7261,7 @@ function gu_default() {
 }
 var error19;
 var init_gu = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js"() {
     init_util();
     error19 = () => {
       const Sizable = {
@@ -7368,7 +7373,7 @@ var init_gu = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js
 function he_default() {
   return {
     localeError: error20()
@@ -7376,7 +7381,7 @@ function he_default() {
 }
 var error20;
 var init_he = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js"() {
     init_util();
     error20 = () => {
       const TypeNames = {
@@ -7576,7 +7581,7 @@ var init_he = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js
 function hi_default() {
   return {
     localeError: error21()
@@ -7584,7 +7589,7 @@ function hi_default() {
 }
 var error21;
 var init_hi = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js"() {
     init_util();
     error21 = () => {
       const Sizable = {
@@ -7694,7 +7699,7 @@ var init_hi = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js
 function hr_default() {
   return {
     localeError: error22()
@@ -7702,7 +7707,7 @@ function hr_default() {
 }
 var error22;
 var init_hr = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js"() {
     init_util();
     error22 = () => {
       const Sizable = {
@@ -7827,7 +7832,7 @@ var init_hr = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js
 function hu_default() {
   return {
     localeError: error23()
@@ -7835,7 +7840,7 @@ function hu_default() {
 }
 var error23;
 var init_hu = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js"() {
     init_util();
     error23 = () => {
       const Sizable = {
@@ -7947,7 +7952,7 @@ var init_hu = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -7965,7 +7970,7 @@ function hy_default() {
 }
 var error24;
 var init_hy = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js"() {
     init_util();
     error24 = () => {
       const Sizable = {
@@ -8112,7 +8117,7 @@ var init_hy = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js
 function id_default() {
   return {
     localeError: error25()
@@ -8120,7 +8125,7 @@ function id_default() {
 }
 var error25;
 var init_id = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js"() {
     init_util();
     error25 = () => {
       const Sizable = {
@@ -8230,7 +8235,7 @@ var init_id = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js
 function is_default() {
   return {
     localeError: error26()
@@ -8238,7 +8243,7 @@ function is_default() {
 }
 var error26;
 var init_is = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js"() {
     init_util();
     error26 = () => {
       const Sizable = {
@@ -8351,7 +8356,7 @@ var init_is = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js
 function it_default() {
   return {
     localeError: error27()
@@ -8359,7 +8364,7 @@ function it_default() {
 }
 var error27;
 var init_it = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js"() {
     init_util();
     error27 = () => {
       const Sizable = {
@@ -8471,7 +8476,7 @@ var init_it = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js
 function ja_default() {
   return {
     localeError: error28()
@@ -8479,7 +8484,7 @@ function ja_default() {
 }
 var error28;
 var init_ja = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js"() {
     init_util();
     error28 = () => {
       const Sizable = {
@@ -8590,7 +8595,7 @@ var init_ja = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js
 function ka_default() {
   return {
     localeError: error29()
@@ -8598,7 +8603,7 @@ function ka_default() {
 }
 var error29;
 var init_ka = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js"() {
     init_util();
     error29 = () => {
       const Sizable = {
@@ -8714,7 +8719,7 @@ var init_ka = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js
 function km_default() {
   return {
     localeError: error30()
@@ -8722,7 +8727,7 @@ function km_default() {
 }
 var error30;
 var init_km = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js"() {
     init_util();
     error30 = () => {
       const Sizable = {
@@ -8836,17 +8841,17 @@ var init_km = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 var init_kh = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js"() {
     init_km();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js
 function kn_default() {
   return {
     localeError: error31()
@@ -8854,7 +8859,7 @@ function kn_default() {
 }
 var error31;
 var init_kn = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js"() {
     init_util();
     error31 = () => {
       const Sizable = {
@@ -8968,7 +8973,7 @@ var init_kn = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js
 function ko_default() {
   return {
     localeError: error32()
@@ -8976,7 +8981,7 @@ function ko_default() {
 }
 var error32;
 var init_ko = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js"() {
     init_util();
     error32 = () => {
       const Sizable = {
@@ -9091,7 +9096,7 @@ var init_ko = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js
 function getUnitTypeFromNumber(number4) {
   const abs = Math.abs(number4);
   const last = abs % 10;
@@ -9109,10 +9114,10 @@ function lt_default() {
 }
 var capitalizeFirstCharacter, error33;
 var init_lt = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js"() {
     init_util();
-    capitalizeFirstCharacter = (text) => {
-      return text.charAt(0).toUpperCase() + text.slice(1);
+    capitalizeFirstCharacter = (text2) => {
+      return text2.charAt(0).toUpperCase() + text2.slice(1);
     };
     error33 = () => {
       const Sizable = {
@@ -9305,7 +9310,7 @@ var init_lt = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js
 function mk_default() {
   return {
     localeError: error34()
@@ -9313,7 +9318,7 @@ function mk_default() {
 }
 var error34;
 var init_mk = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js"() {
     init_util();
     error34 = () => {
       const Sizable = {
@@ -9426,7 +9431,7 @@ var init_mk = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js
 function ms_default() {
   return {
     localeError: error35()
@@ -9434,7 +9439,7 @@ function ms_default() {
 }
 var error35;
 var init_ms = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js"() {
     init_util();
     error35 = () => {
       const Sizable = {
@@ -9545,7 +9550,7 @@ var init_ms = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js
 function ne_default() {
   return {
     localeError: error36()
@@ -9553,7 +9558,7 @@ function ne_default() {
 }
 var error36;
 var init_ne = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js"() {
     init_util();
     error36 = () => {
       const Sizable = {
@@ -9663,7 +9668,7 @@ var init_ne = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js
 function nl_default() {
   return {
     localeError: error37()
@@ -9671,7 +9676,7 @@ function nl_default() {
 }
 var error37;
 var init_nl = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js"() {
     init_util();
     error37 = () => {
       const Sizable = {
@@ -9785,7 +9790,7 @@ var init_nl = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js
 function nn_default() {
   return {
     localeError: error38()
@@ -9793,7 +9798,7 @@ function nn_default() {
 }
 var error38;
 var init_nn = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js"() {
     init_util();
     error38 = () => {
       const Sizable = {
@@ -9905,7 +9910,7 @@ var init_nn = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js
 function no_default() {
   return {
     localeError: error39()
@@ -9913,7 +9918,7 @@ function no_default() {
 }
 var error39;
 var init_no = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js"() {
     init_util();
     error39 = () => {
       const Sizable = {
@@ -10025,7 +10030,7 @@ var init_no = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js
 function ota_default() {
   return {
     localeError: error40()
@@ -10033,7 +10038,7 @@ function ota_default() {
 }
 var error40;
 var init_ota = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js"() {
     init_util();
     error40 = () => {
       const Sizable = {
@@ -10146,7 +10151,7 @@ var init_ota = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js
 function ps_default() {
   return {
     localeError: error41()
@@ -10154,7 +10159,7 @@ function ps_default() {
 }
 var error41;
 var init_ps = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js"() {
     init_util();
     error41 = () => {
       const Sizable = {
@@ -10272,7 +10277,7 @@ var init_ps = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js
 function pl_default() {
   return {
     localeError: error42()
@@ -10280,7 +10285,7 @@ function pl_default() {
 }
 var error42;
 var init_pl = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js"() {
     init_util();
     error42 = () => {
       const Sizable = {
@@ -10393,7 +10398,7 @@ var init_pl = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js
 function pt_default() {
   return {
     localeError: error43()
@@ -10401,7 +10406,7 @@ function pt_default() {
 }
 var error43;
 var init_pt = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js"() {
     init_util();
     error43 = () => {
       const Sizable = {
@@ -10543,7 +10548,7 @@ var init_pt = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js
 function pt_BR_default() {
   return {
     localeError: error44()
@@ -10551,7 +10556,7 @@ function pt_BR_default() {
 }
 var error44;
 var init_pt_BR = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js"() {
     init_util();
     error44 = () => {
       const Sizable = {
@@ -10694,7 +10699,7 @@ var init_pt_BR = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js
 function ro_default() {
   return {
     localeError: error45()
@@ -10702,7 +10707,7 @@ function ro_default() {
 }
 var error45;
 var init_ro = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js"() {
     init_util();
     error45 = () => {
       const Sizable = {
@@ -10823,7 +10828,7 @@ var init_ro = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -10846,7 +10851,7 @@ function ru_default() {
 }
 var error46;
 var init_ru = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js"() {
     init_util();
     error46 = () => {
       const Sizable = {
@@ -10998,7 +11003,7 @@ var init_ru = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js
 function sk_default() {
   return {
     localeError: error47()
@@ -11006,7 +11011,7 @@ function sk_default() {
 }
 var error47;
 var init_sk = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js"() {
     init_util();
     error47 = () => {
       const Sizable = {
@@ -11121,7 +11126,7 @@ var init_sk = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js
 function sl_default() {
   return {
     localeError: error48()
@@ -11129,7 +11134,7 @@ function sl_default() {
 }
 var error48;
 var init_sl = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js"() {
     init_util();
     error48 = () => {
       const Sizable = {
@@ -11242,7 +11247,7 @@ var init_sl = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js
 function sv_default() {
   return {
     localeError: error49()
@@ -11250,7 +11255,7 @@ function sv_default() {
 }
 var error49;
 var init_sv = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js"() {
     init_util();
     error49 = () => {
       const Sizable = {
@@ -11364,7 +11369,7 @@ var init_sv = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js
 function ta_default() {
   return {
     localeError: error50()
@@ -11372,7 +11377,7 @@ function ta_default() {
 }
 var error50;
 var init_ta = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js"() {
     init_util();
     error50 = () => {
       const Sizable = {
@@ -11486,7 +11491,7 @@ var init_ta = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js
 function tg_default() {
   return {
     localeError: error51()
@@ -11494,7 +11499,7 @@ function tg_default() {
 }
 var error51;
 var init_tg = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js"() {
     init_util();
     error51 = () => {
       const Sizable = {
@@ -11609,7 +11614,7 @@ var init_tg = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js
 function th_default() {
   return {
     localeError: error52()
@@ -11617,7 +11622,7 @@ function th_default() {
 }
 var error52;
 var init_th = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js"() {
     init_util();
     error52 = () => {
       const Sizable = {
@@ -11731,7 +11736,7 @@ var init_th = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js
 function tk_default() {
   return {
     localeError: error53()
@@ -11739,7 +11744,7 @@ function tk_default() {
 }
 var error53;
 var init_tk = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js"() {
     init_util();
     error53 = () => {
       const Sizable = {
@@ -11845,7 +11850,7 @@ var init_tk = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js
 function tr_default() {
   return {
     localeError: error54()
@@ -11853,7 +11858,7 @@ function tr_default() {
 }
 var error54;
 var init_tr = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js"() {
     init_util();
     error54 = () => {
       const Sizable = {
@@ -11962,7 +11967,7 @@ var init_tr = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js
 function uk_default() {
   return {
     localeError: error55()
@@ -11970,7 +11975,7 @@ function uk_default() {
 }
 var error55;
 var init_uk = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js"() {
     init_util();
     error55 = () => {
       const Sizable = {
@@ -12082,17 +12087,17 @@ var init_uk = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 var init_ua = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js"() {
     init_uk();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js
 function ur_default() {
   return {
     localeError: error56()
@@ -12100,7 +12105,7 @@ function ur_default() {
 }
 var error56;
 var init_ur = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js"() {
     init_util();
     error56 = () => {
       const Sizable = {
@@ -12214,7 +12219,7 @@ var init_ur = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js
 function uz_default() {
   return {
     localeError: error57()
@@ -12222,7 +12227,7 @@ function uz_default() {
 }
 var error57;
 var init_uz = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js"() {
     init_util();
     error57 = () => {
       const Sizable = {
@@ -12334,7 +12339,7 @@ var init_uz = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js
 function vi_default() {
   return {
     localeError: error58()
@@ -12342,7 +12347,7 @@ function vi_default() {
 }
 var error58;
 var init_vi = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js"() {
     init_util();
     error58 = () => {
       const Sizable = {
@@ -12454,7 +12459,7 @@ var init_vi = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js
 function zh_CN_default() {
   return {
     localeError: error59()
@@ -12462,7 +12467,7 @@ function zh_CN_default() {
 }
 var error59;
 var init_zh_CN = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js"() {
     init_util();
     error59 = () => {
       const Sizable = {
@@ -12575,7 +12580,7 @@ var init_zh_CN = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js
 function zh_TW_default() {
   return {
     localeError: error60()
@@ -12583,7 +12588,7 @@ function zh_TW_default() {
 }
 var error60;
 var init_zh_TW = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js"() {
     init_util();
     error60 = () => {
       const Sizable = {
@@ -12694,7 +12699,7 @@ var init_zh_TW = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js
 function yo_default() {
   return {
     localeError: error61()
@@ -12702,7 +12707,7 @@ function yo_default() {
 }
 var error61;
 var init_yo = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js"() {
     init_util();
     error61 = () => {
       const Sizable = {
@@ -12813,7 +12818,7 @@ var init_yo = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -12881,7 +12886,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 var init_locales = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js"() {
     init_ar();
     init_az();
     init_be();
@@ -12948,13 +12953,13 @@ var init_locales = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
 function registry() {
   return new $ZodRegistry();
 }
 var _a2, $output, $input, $ZodRegistry, globalRegistry;
 var init_registries = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js"() {
     $output = /* @__PURE__ */ Symbol("ZodOutput");
     $input = /* @__PURE__ */ Symbol("ZodInput");
     $ZodRegistry = class {
@@ -13002,7 +13007,7 @@ var init_registries = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js
 function compileValidator(schema, parser) {
   try {
     return compileFn(schema, { assertOnly: true });
@@ -14564,7 +14569,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
 }
 var INVALID, FALLBACK_FLAG, ZodCompileAsyncError, ZodCompileUnsupportedError, WHEN_DEFAULTED_CHECKS, PATTERN_IS_COMPLETE;
 var init_compile = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js"() {
     init_core();
     init_doc();
     init_memoizer();
@@ -14623,7 +14628,7 @@ var init_compile = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -15676,7 +15681,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
 }
 var TimePrecision;
 var init_api = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js"() {
     init_checks();
     init_registries();
     init_schemas();
@@ -15691,7 +15696,7 @@ var init_api = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -16207,7 +16212,7 @@ function isTransforming(_schema, _ctx) {
 }
 var FOLDABLE_KEYS, UNION_KEYS, createToJSONSchemaMethod, createStandardJSONSchemaMethod;
 var init_to_json_schema = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js"() {
     init_registries();
     init_util();
     FOLDABLE_KEYS = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties"]);
@@ -16228,7 +16233,7 @@ var init_to_json_schema = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
 function aggregateChecks(schema) {
   const agg = {};
   const def = schema._zod.def;
@@ -16378,7 +16383,7 @@ function toJSONSchema(input2, params) {
 }
 var narrowMin, narrowMax, narrowBoth, addDivisor, addPattern, intersectMime, setFormat, minContributor, maxContributor, formatContributor, contributors, formatMap, exactPatterns, exactPattern, stringProcessor, numberProcessor, booleanProcessor, bigintProcessor, symbolProcessor, nullProcessor, undefinedProcessor, voidProcessor, neverProcessor, anyProcessor, unknownProcessor, dateProcessor, enumProcessor, literalProcessor, nanProcessor, templateLiteralProcessor, fileProcessor, successProcessor, customProcessor, functionProcessor, transformProcessor, mapProcessor, setProcessor, arrayProcessor, objectProcessor, unionProcessor, intersectionProcessor, tupleProcessor, pendingRecords, recordProcessor, nullableProcessor, nonoptionalProcessor, UNREPRESENTABLE_DEFAULT, defaultProcessor, prefaultProcessor, catchProcessor, pipeProcessor, readonlyProcessor, promiseProcessor, optionalProcessor, lazyProcessor, allProcessors;
 var init_json_schema_processors = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js"() {
     init_regexes();
     init_schemas();
     init_to_json_schema();
@@ -16985,10 +16990,10 @@ var init_json_schema_processors = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator;
 var init_json_schema_generator = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js"() {
     init_json_schema_processors();
     init_to_json_schema();
     JSONSchemaGenerator = class {
@@ -17070,14 +17075,14 @@ var init_json_schema_generator = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 var init_json_schema = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js"() {
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -17394,7 +17399,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 var init_core2 = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js"() {
     init_core();
     init_parse();
     init_errors2();
@@ -17417,7 +17422,7 @@ var init_core2 = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -17452,12 +17457,12 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 var init_checks2 = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js"() {
     init_core2();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
     configurable: true,
@@ -17474,7 +17479,7 @@ function _lazyMethod(proto, key, make) {
 }
 var _installedErrorProtos, initializer2, ZodError, ZodRealError;
 var init_errors3 = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js"() {
     init_core2();
     init_core2();
     init_util();
@@ -17511,10 +17516,10 @@ var init_errors3 = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
 var parse2, parseAsync2, safeParse2, safeParseAsync2, encode2, decode2, encodeAsync2, decodeAsync2, safeEncode2, safeDecode2, safeEncodeAsync2, safeDecodeAsync2;
 var init_parse2 = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js"() {
     init_core2();
     init_errors3();
     init_core2();
@@ -17533,7 +17538,7 @@ var init_parse2 = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -18207,7 +18212,7 @@ function preprocess(fn, schema) {
 }
 var ZodType, _ZodString, ZodString, ZodStringFormat, ZodISODateTime, ZodISODate, ZodISOTime, ZodISODuration, ZodEmail, ZodGUID, ZodUUID, ZodURL, ZodEmoji, ZodNanoID, ZodCUID, ZodCUID2, ZodULID, ZodXID, ZodKSUID, ZodIPv4, ZodMAC, ZodIPv6, ZodCIDRv4, ZodCIDRv6, ZodBase64, ZodBase64URL, ZodE164, ZodCreditCard, ZodIBAN, ZodJWT, ZodCustomStringFormat, ZodNumber, ZodNumberFormat, ZodBoolean, ZodBigInt, ZodBigIntFormat, ZodSymbol, ZodUndefined, ZodNull, ZodAny, ZodUnknown, ZodNever, ZodVoid, ZodDate, ZodArray, ZodObject, ZodUnion, ZodXor, ZodDiscriminatedUnion, ZodIntersection, ZodTuple, ZodRecord, ZodMap, ZodSet, ZodEnum, ZodLiteral, ZodFile, ZodTransform, ZodOptional, ZodExactOptional, ZodNullable, ZodDefault, ZodPrefault, ZodNonOptional, ZodSuccess, ZodCatch, ZodNaN, ZodPipe, ZodCodec, ZodPreprocess, ZodReadonly, ZodTemplateLiteral, ZodLazy, ZodPromise, ZodFunction, ZodCustom, describe2, meta2, ZodInstanceOf, stringbool;
 var init_schemas2 = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js"() {
     init_core2();
     init_core2();
     init_json_schema_processors();
@@ -19190,7 +19195,7 @@ var init_schemas2 = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js
 function setErrorMap(map2) {
   config({
     customError: map2
@@ -19201,7 +19206,7 @@ function getErrorMap() {
 }
 var ZodIssueCode, ZodFirstPartyTypeKind;
 var init_compat = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js"() {
     init_core2();
     ZodIssueCode = {
       invalid_type: "invalid_type",
@@ -19221,7 +19226,7 @@ var init_compat = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -19246,14 +19251,14 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 var init_iso = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js"() {
     init_core2();
     init_schemas2();
     init_schemas2();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js
 function detectVersion(schema, defaultTarget) {
   const $schema = schema.$schema;
   if ($schema === "https://json-schema.org/draft/2020-12/schema") {
@@ -19884,7 +19889,7 @@ function fromJSONSchema(schema, params) {
 }
 var z, RECOGNIZED_KEYS, SCHEMA_KEYWORDS, SCHEMA_MAP_KEYWORDS, fullTime;
 var init_from_json_schema = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js"() {
     init_registries();
     init_util();
     init_checks2();
@@ -19996,7 +20001,7 @@ var init_from_json_schema = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
     const h = fnOrHandlers[node2._zod.def.type];
@@ -20151,14 +20156,14 @@ function visit(schema, fnOrHandlers) {
 }
 var RESOLVING;
 var init_visit = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js"() {
     init_schemas();
     init_util();
     RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -20170,13 +20175,13 @@ function deepPartial(schema) {
   });
 }
 var init_deep_partial = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js"() {
     init_visit();
     init_schemas2();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -20206,14 +20211,14 @@ function output(schema) {
   });
 }
 var init_in_out = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js"() {
     init_util();
     init_visit();
     init_schemas2();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -20238,13 +20243,13 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 var init_coerce = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js"() {
     init_core2();
     init_schemas2();
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -20507,7 +20512,7 @@ __export(external_exports, {
   xor: () => xor
 });
 var init_external = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js"() {
     init_core2();
     init_schemas2();
     init_checks2();
@@ -20526,9 +20531,9 @@ var init_external = __esm({
   }
 });
 
-// node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js
 var init_zod = __esm({
-  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js"() {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js"() {
     init_external();
     init_external();
   }
@@ -20620,6 +20625,18 @@ function normalizeContentLanguages(raw, options = {}) {
     out.push(tag);
   }
   return out;
+}
+function normalizeDeclaredLanguages(raw) {
+  return normalizeContentLanguages(raw, { max: Number.POSITIVE_INFINITY });
+}
+function singleDeclaredLanguage(declared) {
+  if (declared === void 0)
+    return void 0;
+  const languages = normalizeDeclaredLanguages(declared);
+  if (languages.length !== 1)
+    return void 0;
+  const [only] = languages;
+  return only === void 0 || only === UNKNOWN_LANGUAGE_TAG ? void 0 : only;
 }
 function contentLanguageMatches(filter2, candidate) {
   if (filter2 === candidate)
@@ -21275,6 +21292,13 @@ var init_reading_recap = __esm({
   }
 });
 
+// packages/shared/dist/reading-history.js
+var init_reading_history = __esm({
+  "packages/shared/dist/reading-history.js"() {
+    "use strict";
+  }
+});
+
 // packages/shared/dist/release-channel.js
 var init_release_channel = __esm({
   "packages/shared/dist/release-channel.js"() {
@@ -21421,23 +21445,23 @@ function hexValue(code) {
   return -1;
 }
 function parseString(state) {
-  const text = state.text;
+  const text2 = state.text;
   state.index += 1;
   const parts = [];
   let chunkStart = state.index;
-  while (state.index < text.length) {
-    const code = text.charCodeAt(state.index);
+  while (state.index < text2.length) {
+    const code = text2.charCodeAt(state.index);
     if (code === 34) {
-      parts.push(text.slice(chunkStart, state.index));
+      parts.push(text2.slice(chunkStart, state.index));
       state.index += 1;
       return parts.join("");
     }
     if (code === 92) {
-      parts.push(text.slice(chunkStart, state.index));
+      parts.push(text2.slice(chunkStart, state.index));
       state.index += 1;
-      if (state.index >= text.length)
+      if (state.index >= text2.length)
         return fail(state);
-      const escape = text.charCodeAt(state.index);
+      const escape = text2.charCodeAt(state.index);
       state.index += 1;
       if (escape === 34)
         parts.push('"');
@@ -21456,11 +21480,11 @@ function parseString(state) {
       else if (escape === 116)
         parts.push("	");
       else if (escape === 117) {
-        if (state.index + 4 > text.length)
+        if (state.index + 4 > text2.length)
           return fail(state);
         let unit = 0;
         for (let offset = 0; offset < 4; offset += 1) {
-          const digit = hexValue(text.charCodeAt(state.index + offset));
+          const digit = hexValue(text2.charCodeAt(state.index + offset));
           if (digit < 0)
             return fail(state);
           unit = unit * 16 + digit;
@@ -21480,50 +21504,50 @@ function parseString(state) {
   return fail(state);
 }
 function parseNumber(state) {
-  const text = state.text;
+  const text2 = state.text;
   const start = state.index;
-  if (text.charCodeAt(state.index) === 45)
+  if (text2.charCodeAt(state.index) === 45)
     state.index += 1;
-  if (state.index >= text.length)
+  if (state.index >= text2.length)
     return fail(state);
-  const first = text.charCodeAt(state.index);
+  const first = text2.charCodeAt(state.index);
   if (first === 48) {
     state.index += 1;
   } else if (first >= 49 && first <= 57) {
     state.index += 1;
-    while (state.index < text.length && isDigit(text.charCodeAt(state.index))) {
+    while (state.index < text2.length && isDigit(text2.charCodeAt(state.index))) {
       state.index += 1;
     }
   } else {
     return fail(state);
   }
-  if (state.index < text.length && text.charCodeAt(state.index) === 46) {
+  if (state.index < text2.length && text2.charCodeAt(state.index) === 46) {
     state.index += 1;
-    if (state.index >= text.length || !isDigit(text.charCodeAt(state.index))) {
+    if (state.index >= text2.length || !isDigit(text2.charCodeAt(state.index))) {
       return fail(state);
     }
-    while (state.index < text.length && isDigit(text.charCodeAt(state.index))) {
+    while (state.index < text2.length && isDigit(text2.charCodeAt(state.index))) {
       state.index += 1;
     }
   }
-  if (state.index < text.length) {
-    const exponent = text.charCodeAt(state.index);
+  if (state.index < text2.length) {
+    const exponent = text2.charCodeAt(state.index);
     if (exponent === 101 || exponent === 69) {
       state.index += 1;
-      if (state.index < text.length) {
-        const sign = text.charCodeAt(state.index);
+      if (state.index < text2.length) {
+        const sign = text2.charCodeAt(state.index);
         if (sign === 43 || sign === 45)
           state.index += 1;
       }
-      if (state.index >= text.length || !isDigit(text.charCodeAt(state.index))) {
+      if (state.index >= text2.length || !isDigit(text2.charCodeAt(state.index))) {
         return fail(state);
       }
-      while (state.index < text.length && isDigit(text.charCodeAt(state.index))) {
+      while (state.index < text2.length && isDigit(text2.charCodeAt(state.index))) {
         state.index += 1;
       }
     }
   }
-  const value = Number(text.slice(start, state.index));
+  const value = Number(text2.slice(start, state.index));
   return Number.isFinite(value) ? value : fail(state);
 }
 function parseArray(state, depth) {
@@ -21625,14 +21649,14 @@ function parseValue(state, depth) {
   }
   return fail(state);
 }
-function parseBoundedJson(text, maxBytes) {
-  const bytes = utf8ByteLength(text);
+function parseBoundedJson(text2, maxBytes) {
+  const bytes = utf8ByteLength(text2);
   if (bytes > maxBytes)
     return { ok: false, reason: "too_large", offset: 0 };
-  const state = { text, index: 0, failed: false };
+  const state = { text: text2, index: 0, failed: false };
   const value = parseValue(state, 0);
   skipWhitespace(state);
-  if (state.failed || state.index !== text.length) {
+  if (state.failed || state.index !== text2.length) {
     return { ok: false, reason: "invalid", offset: state.index };
   }
   return { ok: true, value };
@@ -21805,6 +21829,7 @@ var init_dist = __esm({
     init_library_shelves();
     init_library_views();
     init_reading_recap();
+    init_reading_history();
     init_release_channel();
     init_release_events();
     init_extension_install();
@@ -21819,9 +21844,9 @@ var init_dist = __esm({
   }
 });
 
-// node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js
 var require_cjs = __commonJS({
-  "node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js"(exports) {
+  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js"(exports) {
     "use strict";
     function shareSameDomainSuffix(hostname3, vhost) {
       if (hostname3.endsWith(vhost)) {
@@ -22394,11 +22419,11 @@ var require_cjs = __commonJS({
       if (hostname3.includes(":")) {
         return false;
       }
-      let ascii = "";
+      let ascii2 = "";
       for (let i = 0; i < hostname3.length; i += 1) {
         const code = hostname3.charCodeAt(i);
         if (code < 128) {
-          ascii += hostname3.charAt(i);
+          ascii2 += hostname3.charAt(i);
         } else {
           let cp = code;
           if (code >= 55296 && code <= 56319) {
@@ -22408,14 +22433,14 @@ var require_cjs = __commonJS({
               i += 1;
             }
           }
-          ascii += mapCodePoint(cp);
+          ascii2 += mapCodePoint(cp);
         }
       }
-      let end = ascii.length;
-      while (end > 1 && ascii.charCodeAt(end - 1) === 46) {
+      let end = ascii2.length;
+      while (end > 1 && ascii2.charCodeAt(end - 1) === 46) {
         end -= 1;
       }
-      return isIp(ascii.slice(0, end));
+      return isIp(ascii2.slice(0, end));
     }
     function isNonAsciiIp(hostname3) {
       for (let i = 0; i < hostname3.length; i += 1) {
@@ -22944,6 +22969,112 @@ var require_cjs = __commonJS({
   }
 });
 
+// packages/platform/dist/gateway.js
+function gatewayFetchEndpoint(baseUrl) {
+  if (!URL.canParse(baseUrl))
+    return void 0;
+  const base = new URL(baseUrl);
+  if (base.protocol !== "https:" && base.protocol !== "http:")
+    return void 0;
+  return new URL("/fetch", base);
+}
+function gatewayFields(target) {
+  const fields = new URLSearchParams({ provider: target.providerId });
+  for (const name of ["version", "digest", "operation"]) {
+    const value = target[name];
+    if (value !== void 0 && value.length > 0)
+      fields.set(name, value);
+  }
+  fields.set("url", target.targetUrl);
+  return fields;
+}
+async function refusesPost(response) {
+  if (response.status !== 405)
+    return false;
+  const body = await response.clone().json().catch(() => void 0);
+  if (typeof body !== "object" || body === null || Array.isArray(body))
+    return false;
+  const keys = Object.keys(body);
+  return keys.length === 1 && keys[0] === "error" && body.error === "method_not_allowed";
+}
+function waitForProbe(probe, signal) {
+  if (signal == null)
+    return probe;
+  if (signal.aborted) {
+    return Promise.reject(signal.reason ?? new Error("Aborted"));
+  }
+  return new Promise((resolve, reject) => {
+    const onAbort = () => {
+      reject(signal.reason ?? new Error("Aborted"));
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+    void probe.finally(() => {
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    });
+  });
+}
+async function fetchThroughGateway(config2, options) {
+  const endpoint = gatewayFetchEndpoint(config2.url);
+  if (endpoint === void 0) {
+    throw new TypeError("Gateway URL is not an http(s) URL.");
+  }
+  const fetchImpl = options.fetchImpl ?? ((input2, init2) => globalThis.fetch(input2, init2));
+  const fields = gatewayFields(options);
+  const init = {
+    headers: new Headers({ authorization: `Bearer ${options.accessToken}` }),
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    cache: "no-store",
+    ...options.signal !== void 0 ? { signal: options.signal } : {}
+  };
+  for (; ; ) {
+    const mode = gatewayMethod.get(endpoint.origin);
+    if (mode === "post") {
+      return fetchImpl(endpoint, { ...init, method: "POST", body: fields });
+    }
+    if (mode === "get") {
+      const legacy2 = new URL(endpoint);
+      legacy2.search = fields.toString();
+      return fetchImpl(legacy2, { ...init, method: "GET" });
+    }
+    const existingProbe = pendingProbe.get(endpoint.origin);
+    if (existingProbe !== void 0) {
+      await waitForProbe(existingProbe, options.signal);
+      continue;
+    }
+    let settleProbe;
+    const probe = new Promise((resolve) => {
+      settleProbe = resolve;
+    });
+    pendingProbe.set(endpoint.origin, probe);
+    let refused = false;
+    let res;
+    try {
+      res = await fetchImpl(endpoint, { ...init, method: "POST", body: fields });
+      refused = await refusesPost(res);
+      gatewayMethod.set(endpoint.origin, refused ? "get" : "post");
+    } finally {
+      pendingProbe.delete(endpoint.origin);
+      settleProbe();
+    }
+    if (!refused)
+      return res;
+    await res.body?.cancel().catch(() => void 0);
+    const legacy = new URL(endpoint);
+    legacy.search = fields.toString();
+    return fetchImpl(legacy, { ...init, method: "GET" });
+  }
+}
+var gatewayMethod, pendingProbe;
+var init_gateway = __esm({
+  "packages/platform/dist/gateway.js"() {
+    "use strict";
+    gatewayMethod = /* @__PURE__ */ new Map();
+    pendingProbe = /* @__PURE__ */ new Map();
+  }
+});
+
 // packages/platform/dist/types.js
 var init_types = __esm({
   "packages/platform/dist/types.js"() {
@@ -23209,7 +23340,12 @@ var init_provider_transport = __esm({
         chapters: providerOperationTransportSchema.optional(),
         pages: providerOperationTransportSchema.optional(),
         browseLatest: providerOperationTransportSchema.optional(),
-        browsePopular: providerOperationTransportSchema.optional()
+        browsePopular: providerOperationTransportSchema.optional(),
+        browseTrending: providerOperationTransportSchema.optional(),
+        browseRecent: providerOperationTransportSchema.optional(),
+        browseTopRated: providerOperationTransportSchema.optional(),
+        browseFinished: providerOperationTransportSchema.optional(),
+        browseGenre: providerOperationTransportSchema.optional()
       })
     });
   }
@@ -23411,13 +23547,6 @@ var init_blob_storage_idb = __esm({
 // packages/platform/dist/network-fetch.js
 var init_network_fetch = __esm({
   "packages/platform/dist/network-fetch.js"() {
-    "use strict";
-  }
-});
-
-// packages/platform/dist/gateway.js
-var init_gateway = __esm({
-  "packages/platform/dist/gateway.js"() {
     "use strict";
   }
 });
@@ -24285,7 +24414,7 @@ function createRequestGate(options) {
 // packages/extensions-sdk/dist/parse-html.js
 init_dist();
 
-// node_modules/.pnpm/node-html-parser@9.0.16/node_modules/node-html-parser/dist/index.mjs
+// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/node-html-parser@9.0.16/node_modules/node-html-parser/dist/index.mjs
 var __create2 = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -26614,13 +26743,13 @@ function getChildFunc(next, adapter) {
   };
 }
 var filters = {
-  contains(next, text, { adapter }) {
+  contains(next, text2, { adapter }) {
     return function contains(elem) {
-      return next(elem) && adapter.getText(elem).includes(text);
+      return next(elem) && adapter.getText(elem).includes(text2);
     };
   },
-  icontains(next, text, { adapter }) {
-    const itext = text.toLowerCase();
+  icontains(next, text2, { adapter }) {
+    const itext = text2.toLowerCase();
     return function icontains(elem) {
       return next(elem) && adapter.getText(elem).toLowerCase().includes(itext);
     };
@@ -27202,8 +27331,8 @@ var TextNode = class TextNode2 extends Node {
   /**
   * Set rawText and invalidate trimmed caches
   */
-  set rawText(text) {
-    this._rawText = text;
+  set rawText(text2) {
+    this._rawText = text2;
     this._trimmedRawText = void 0;
     this._trimmedText = void 0;
   }
@@ -27250,15 +27379,15 @@ var TextNode = class TextNode2 extends Node {
     return this.rawText;
   }
 };
-function trimText(text) {
+function trimText(text2) {
   let i = 0;
   let startPos;
   let endPos;
-  while (i >= 0 && i < text.length) {
-    if (/\S/.test(text[i])) {
+  while (i >= 0 && i < text2.length) {
+    if (/\S/.test(text2[i])) {
       if (startPos === void 0) {
         startPos = i;
-        i = text.length;
+        i = text2.length;
       } else {
         endPos = i;
         i = void 0;
@@ -27268,10 +27397,10 @@ function trimText(text) {
     else i--;
   }
   if (startPos === void 0) startPos = 0;
-  if (endPos === void 0) endPos = text.length - 1;
-  const hasLeadingSpace = startPos > 0 && /[^\S\r\n]/.test(text[startPos - 1]);
-  const hasTrailingSpace = endPos < text.length - 1 && /[^\S\r\n]/.test(text[endPos + 1]);
-  return (hasLeadingSpace ? " " : "") + text.slice(startPos, endPos + 1) + (hasTrailingSpace ? " " : "");
+  if (endPos === void 0) endPos = text2.length - 1;
+  const hasLeadingSpace = startPos > 0 && /[^\S\r\n]/.test(text2[startPos - 1]);
+  const hasTrailingSpace = endPos < text2.length - 1 && /[^\S\r\n]/.test(text2[endPos + 1]);
+  return (hasLeadingSpace ? " " : "") + text2.slice(startPos, endPos + 1) + (hasTrailingSpace ? " " : "");
 }
 function decode3(val) {
   return decodeHTML(val);
@@ -27282,16 +27411,16 @@ function isRawTextElement(el) {
 function textOf(el) {
   if (isRawTextElement(el)) return el.rawText;
   if (/^br$/i.test(el.rawTagName)) return "\n";
-  let text = "";
+  let text2 = "";
   let raw = "";
   for (const child of el.childNodes) if (child instanceof HTMLElement) {
-    text += decode3(raw) + textOf(child);
+    text2 += decode3(raw) + textOf(child);
     raw = "";
   } else if (child.nodeType === 8) {
-    text += decode3(raw);
+    text2 += decode3(raw);
     raw = "";
   } else raw += child.rawText;
-  return text + decode3(raw);
+  return text2 + decode3(raw);
 }
 var hasOwn = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 function decodeAttribute(val) {
@@ -27537,12 +27666,12 @@ var HTMLElement = class HTMLElement2 extends Node {
         if (node2.isWhitespace) {
           if (currentBlock.length > 0) currentBlock.prependWhitespace = true;
         } else {
-          let text = node2.trimmedText;
+          let text2 = node2.trimmedText;
           if (currentBlock.prependWhitespace) {
-            text = ` ${text}`;
+            text2 = ` ${text2}`;
             currentBlock.prependWhitespace = false;
           }
-          currentBlock.push(text);
+          currentBlock.push(text2);
         }
       }
     }
@@ -28634,8 +28763,8 @@ function base_parse(data, options = {}) {
     }
     if (lastTextPos > -1) {
       if (lastTextPos + matchLength < tagEndPos) {
-        const text = data.substring(lastTextPos, tagStartPos);
-        currentParent.appendChild(new TextNode(text, null, createRange(lastTextPos, tagStartPos)));
+        const text2 = data.substring(lastTextPos, tagStartPos);
+        currentParent.appendChild(new TextNode(text2, null, createRange(lastTextPos, tagStartPos)));
       }
     }
     lastTextPos = markupPattern.lastIndex;
@@ -28646,8 +28775,8 @@ function base_parse(data, options = {}) {
     if (tagName === frameflag) continue;
     if (matchText[1] === "!") {
       if (options.comment) {
-        const text = data.substring(tagStartPos + 4, tagEndPos - 3);
-        currentParent.appendChild(new CommentNode(text, null, createRange(tagStartPos, tagEndPos)));
+        const text2 = data.substring(tagStartPos + 4, tagEndPos - 3);
+        currentParent.appendChild(new CommentNode(text2, null, createRange(tagStartPos, tagEndPos)));
       }
       continue;
     }
@@ -28684,8 +28813,8 @@ function base_parse(data, options = {}) {
       currentParent = currentParent.appendChild(element);
       stack.push(currentParent);
       if (kPlaintextElement.test(tagName)) {
-        const text = data.substring(tagEndPos2, dataEndPos);
-        if (text.length > 0) currentParent.appendChild(new TextNode(text, null, createRange(tagEndPos2, dataEndPos)));
+        const text2 = data.substring(tagEndPos2, dataEndPos);
+        if (text2.length > 0) currentParent.appendChild(new TextNode(text2, null, createRange(tagEndPos2, dataEndPos)));
         lastTextPos = markupPattern.lastIndex = data.length + 1;
       } else if (is_block_text_element(tagName)) {
         const normalizedTagName = lowerCaseTagName ? tagName : tagName.toLowerCase();
@@ -28693,8 +28822,8 @@ function base_parse(data, options = {}) {
         const closeTagEnd = closeIndex === -1 ? -1 : data.indexOf(">", closeIndex) + 1;
         const textEndPos = closeIndex === -1 || closeTagEnd === 0 ? dataEndPos : closeIndex;
         if (element_should_be_ignore(normalizedTagName)) {
-          const text = data.substring(tagEndPos2, textEndPos);
-          if (text.length > 0) currentParent.appendChild(new TextNode(text, null, createRange(tagEndPos2, textEndPos)));
+          const text2 = data.substring(tagEndPos2, textEndPos);
+          if (text2.length > 0) currentParent.appendChild(new TextNode(text2, null, createRange(tagEndPos2, textEndPos)));
         }
         if (closeIndex === -1 || closeTagEnd === 0) lastTextPos = markupPattern.lastIndex = data.length + 1;
         else {
@@ -28829,7 +28958,15 @@ var RECIPE_SUPPORTED_SCHEMA_VERSIONS = [
   RECIPE_SCHEMA_VERSION_V1,
   RECIPE_SCHEMA_VERSION
 ];
-var RECIPE_BROWSE_OPERATIONS = ["browseLatest", "browsePopular"];
+var RECIPE_BROWSE_OPERATIONS = [
+  "browseLatest",
+  "browsePopular",
+  "browseTrending",
+  "browseRecent",
+  "browseTopRated",
+  "browseFinished",
+  "browseGenre"
+];
 var RECIPE_OPERATIONS = [
   "search",
   "detail",
@@ -28837,8 +28974,11 @@ var RECIPE_OPERATIONS = [
   "pages",
   ...RECIPE_BROWSE_OPERATIONS
 ];
+function isRecipeBrowseOperation(operation) {
+  return RECIPE_BROWSE_OPERATIONS.includes(operation);
+}
 function isRecipeSearchShapedOperation(operation) {
-  return operation === "search" || operation === "browseLatest" || operation === "browsePopular";
+  return operation === "search" || isRecipeBrowseOperation(operation);
 }
 var RECIPE_TRANSFORMS_V1 = [
   "trim",
@@ -28942,6 +29082,10 @@ var RECIPE_LIMITS = {
   chapterRows: 2e3,
   /** Longest opaque chapter continuation token. */
   continuationLength: 512,
+  /** Most genre items one recipe's `sections.genres` may declare. */
+  genres: 24,
+  /** Longest genre parameter value accepted by `browseGenre`. */
+  genreParamLength: 128,
   /** Longest input string a bounded v2 transform will inspect. */
   transformInputLength: 16 * 1024,
   /** Longest string a bounded v2 transform may produce. */
@@ -28970,6 +29114,11 @@ var RECIPE_MAP_FIELDS = {
   search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
   browseLatest: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
   browsePopular: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseTrending: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseRecent: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseTopRated: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseFinished: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseGenre: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
   detail: {
     required: ["mangaId", "title"],
     optional: ["description", "coverUrl", "contentRating", "tags"]
@@ -29364,7 +29513,7 @@ function readContainsArgument(selector, start) {
   }
   const quote = selector.charCodeAt(start);
   if (quote === 34 || quote === 39) {
-    let text2 = "";
+    let text3 = "";
     let index2 = start + 1;
     while (index2 < selector.length) {
       const code = selector.charCodeAt(index2);
@@ -29374,21 +29523,21 @@ function readContainsArgument(selector, start) {
         if (after >= selector.length || selector.charCodeAt(after) !== 41) {
           return { ok: false, reason: "unterminated :contains argument", at: index2 };
         }
-        if (text2.length === 0) {
+        if (text3.length === 0) {
           return { ok: false, reason: "empty :contains argument", at: start };
         }
-        return { ok: true, text: text2, next: after + 1 };
+        return { ok: true, text: text3, next: after + 1 };
       }
       if (code === 92) {
         index2 += 1;
         if (index2 >= selector.length) {
           return { ok: false, reason: "unterminated :contains escape", at: index2 };
         }
-        text2 += selector.charAt(index2);
+        text3 += selector.charAt(index2);
         index2 += 1;
         continue;
       }
-      text2 += selector.charAt(index2);
+      text3 += selector.charAt(index2);
       index2 += 1;
     }
     return { ok: false, reason: "unterminated :contains argument", at: start };
@@ -29399,11 +29548,11 @@ function readContainsArgument(selector, start) {
   if (index >= selector.length) {
     return { ok: false, reason: "unterminated :contains argument", at: start };
   }
-  const text = selector.slice(start, index).trim();
-  if (text.length === 0) {
+  const text2 = selector.slice(start, index).trim();
+  if (text2.length === 0) {
     return { ok: false, reason: "empty :contains argument", at: start };
   }
-  return { ok: true, text, next: index + 1 };
+  return { ok: true, text: text2, next: index + 1 };
 }
 function parsePseudo(selector, start, state) {
   if (!state.extended) {
@@ -29676,8 +29825,9 @@ function consumeOuterNode(state) {
 }
 function parentElement(element) {
   const parent = element.parentNode;
-  if (parent === null || parent.nodeType !== NodeType.ELEMENT_NODE)
+  if (parent === null || parent.nodeType !== NodeType.ELEMENT_NODE || parent.tagName === null) {
     return null;
+  }
   return parent;
 }
 function elementChildren(element) {
@@ -29692,7 +29842,8 @@ function siblingInfoFor(element, state) {
   const cached2 = state.siblings.get(element);
   if (cached2 !== void 0)
     return cached2;
-  const parent = parentElement(element);
+  const rawParent = element.parentNode;
+  const parent = rawParent !== null && rawParent.nodeType === NodeType.ELEMENT_NODE ? rawParent : null;
   if (parent === null) {
     const info = { elements: [element], index: 0 };
     state.siblings.set(element, info);
@@ -29750,19 +29901,19 @@ function containsText(element, needle, state) {
     if (!consumeNode(state))
       return false;
     if (current.nodeType === NodeType.TEXT_NODE) {
-      const text = current.text;
-      if (text.length === 0)
+      const text2 = current.text;
+      if (text2.length === 0)
         continue;
       if (state.budget.textChars <= 0) {
         state.budget.exhausted = true;
         return false;
       }
-      if (text.length > state.budget.textChars) {
+      if (text2.length > state.budget.textChars) {
         state.budget.exhausted = true;
         return false;
       }
-      state.budget.textChars -= text.length;
-      const windowText = tail + text;
+      state.budget.textChars -= text2.length;
+      const windowText = tail + text2;
       if (windowText.includes(needle))
         return true;
       const keep = needle.length - 1;
@@ -30735,6 +30886,32 @@ var operationV2Schema = discriminatedUnion("response", [
   jsonOperationV2Schema,
   htmlOperationV2Schema
 ]);
+var GENRE_SECTION_ID_PATTERN = /^genre-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function isSafeRecipeGenreValue(value) {
+  if (value.length === 0 || value.length > RECIPE_LIMITS.genreParamLength)
+    return false;
+  if (value.trim() !== value)
+    return false;
+  if (value === "." || value === ".." || value.includes(".."))
+    return false;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const char = value[index];
+    if (code <= 31 || code === 127 || char === "/" || char === "\\" || char === "?" || char === "#" || char === "&" || char === ";" || char === "@" || char === "%" || char === ":") {
+      return false;
+    }
+  }
+  return true;
+}
+var genreSectionItemSchema = strictObject({
+  id: string2({ error: "genre id must be a string" }).min(1).max(64).refine((value) => GENRE_SECTION_ID_PATTERN.test(value), {
+    error: "genre id must be a lowercase slug starting with genre- (for example genre-action)"
+  }),
+  title: string2({ error: "genre title must be a string" }).min(1).max(80),
+  genre: string2({ error: "genre param value must be a string" }).min(1).max(RECIPE_LIMITS.genreParamLength).refine(isSafeRecipeGenreValue, {
+    error: "genre value must not contain slashes, backslashes, URL delimiters, percent signs, control characters or dot segments"
+  })
+});
 var sectionsSchema = strictObject({
   latest: strictObject({
     operation: literal("browseLatest", {
@@ -30744,6 +30921,47 @@ var sectionsSchema = strictObject({
   popular: strictObject({
     operation: literal("browsePopular", {
       error: "popular must reference the browsePopular operation"
+    })
+  }).optional(),
+  trending: strictObject({
+    operation: literal("browseTrending", {
+      error: "trending must reference the browseTrending operation"
+    })
+  }).optional(),
+  recent: strictObject({
+    operation: literal("browseRecent", {
+      error: "recent must reference the browseRecent operation"
+    })
+  }).optional(),
+  topRated: strictObject({
+    operation: literal("browseTopRated", {
+      error: "topRated must reference the browseTopRated operation"
+    })
+  }).optional(),
+  finished: strictObject({
+    operation: literal("browseFinished", {
+      error: "finished must reference the browseFinished operation"
+    })
+  }).optional(),
+  genres: strictObject({
+    operation: literal("browseGenre", {
+      error: "genres must reference the browseGenre operation"
+    }),
+    items: array(genreSectionItemSchema, { error: "genres.items must be an array" }).min(1, { error: "genres.items must not be empty" }).max(RECIPE_LIMITS.genres, {
+      error: `genres.items may declare at most ${RECIPE_LIMITS.genres} entries`
+    }).superRefine((items, ctx) => {
+      const seen = /* @__PURE__ */ new Set();
+      items.forEach((item, index) => {
+        if (seen.has(item.id)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `duplicate genre id "${item.id}"`,
+            path: [index, "id"]
+          });
+          return;
+        }
+        seen.add(item.id);
+      });
     })
   }).optional()
 });
@@ -30857,7 +31075,7 @@ function checkOperation(ctx, operation, op, domains) {
   if (explicitSteps === void 0 && singleRequest === void 0) {
     addOperationIssue(ctx, operation, "an operation needs a request or steps", ["request"]);
   }
-  if ((operation === "browseLatest" || operation === "browsePopular") && explicitSteps !== void 0) {
+  if (isRecipeBrowseOperation(operation) && explicitSteps !== void 0) {
     addOperationIssue(ctx, operation, "browse operations are single-request and cannot declare steps", ["steps"]);
   }
   const steps = explicitSteps !== void 0 ? explicitSteps.map((step, index) => ({
@@ -30867,8 +31085,36 @@ function checkOperation(ctx, operation, op, domains) {
   })) : singleRequest !== void 0 ? [{ request: singleRequest, index: 0, explicit: false }] : [];
   const finalStep = steps[steps.length - 1];
   checkPaginationOperation(ctx, operation, op, finalStep?.request.params);
-  if ((operation === "browseLatest" || operation === "browsePopular") && steps.length > 0 && steps[0].request.method !== "GET") {
+  if (isRecipeBrowseOperation(operation) && steps.length > 0 && steps[0].request.method !== "GET") {
     addOperationIssue(ctx, operation, "browse operations must use GET", ["request", "method"]);
+  }
+  if (operation === "browseGenre" && steps.length > 0) {
+    const genreParam = steps[0].request.params["genre"];
+    if (genreParam === void 0) {
+      addOperationIssue(ctx, operation, 'browseGenre must declare a string "genre" param', [
+        "request",
+        "params",
+        "genre"
+      ]);
+    } else if (genreParam.type !== "string") {
+      addOperationIssue(ctx, operation, 'browseGenre "genre" param must be a string', [
+        "request",
+        "params",
+        "genre",
+        "type"
+      ]);
+    } else {
+      if (typeof genreParam.default === "string" && !isSafeRecipeGenreValue(genreParam.default)) {
+        addOperationIssue(ctx, operation, 'browseGenre "genre" default must be a safe genre value', ["request", "params", "genre", "default"]);
+      }
+      if (genreParam.enum !== void 0) {
+        genreParam.enum.forEach((entry, index) => {
+          if (typeof entry === "string" && !isSafeRecipeGenreValue(entry)) {
+            addOperationIssue(ctx, operation, 'browseGenre "genre" enum entries must be safe genre values', ["request", "params", "genre", "enum", index]);
+          }
+        });
+      }
+    }
   }
   if (op.baseUrl !== void 0) {
     if (!URL.canParse(op.baseUrl)) {
@@ -30992,7 +31238,12 @@ var operationsV2Schema = strictObject({
   chapters: operationV2Schema.optional(),
   pages: operationV2Schema.optional(),
   browseLatest: operationV2Schema.optional(),
-  browsePopular: operationV2Schema.optional()
+  browsePopular: operationV2Schema.optional(),
+  browseTrending: operationV2Schema.optional(),
+  browseRecent: operationV2Schema.optional(),
+  browseTopRated: operationV2Schema.optional(),
+  browseFinished: operationV2Schema.optional(),
+  browseGenre: operationV2Schema.optional()
 });
 var LANGUAGE_SYNTAX = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/;
 var languageAliasesSchema = record(string2().min(1).max(MAX_LANGUAGE_TAG_LENGTH), string2().min(1).max(MAX_LANGUAGE_TAG_LENGTH)).superRefine((aliases2, ctx) => {
@@ -31151,6 +31402,49 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
     };
     sectionOperation("latest");
     sectionOperation("popular");
+    sectionOperation("trending");
+    sectionOperation("recent");
+    sectionOperation("topRated");
+    sectionOperation("finished");
+    const genresSection = recipe.sections.genres;
+    if (genresSection !== void 0) {
+      const reference = genresSection.operation;
+      const genreOp = recipe.operations[reference];
+      if (genreOp === void 0 || !declared.has(reference)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `section "genres" references an undeclared operation "${reference}"`,
+          path: ["sections", "genres", "operation"]
+        });
+      } else {
+        const genreSpec = genreOp.request?.params["genre"];
+        if (genreSpec !== void 0 && genreSpec.type === "string") {
+          genresSection.items.forEach((item, index) => {
+            if (genreSpec.minLength !== void 0 && item.genre.length < genreSpec.minLength) {
+              ctx.addIssue({
+                code: "custom",
+                message: `genre "${item.id}" value is shorter than browseGenre genre minLength`,
+                path: ["sections", "genres", "items", index, "genre"]
+              });
+            }
+            if (genreSpec.maxLength !== void 0 && item.genre.length > genreSpec.maxLength) {
+              ctx.addIssue({
+                code: "custom",
+                message: `genre "${item.id}" value exceeds browseGenre genre maxLength`,
+                path: ["sections", "genres", "items", index, "genre"]
+              });
+            }
+            if (genreSpec.enum !== void 0 && !genreSpec.enum.includes(item.genre)) {
+              ctx.addIssue({
+                code: "custom",
+                message: `genre "${item.id}" value "${item.genre}" is not in browseGenre genre enum`,
+                path: ["sections", "genres", "items", index, "genre"]
+              });
+            }
+          });
+        }
+      }
+    }
   }
 }
 var recipeDocumentV1Schema = strictObject({
@@ -31248,12 +31542,12 @@ function validateRecipeDocument(input2) {
   }
   return ok(parsed.data);
 }
-function parseRecipeDocument(text) {
-  const bytes = utf8ByteLength(text);
+function parseRecipeDocument(text2) {
+  const bytes = utf8ByteLength(text2);
   if (bytes > RECIPE_LIMITS.documentBytes) {
     return err(recipeError(RECIPE_ERROR_CODES.documentTooLarge, `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`, { size: bytes }));
   }
-  const parsed = parseBoundedJson(text, RECIPE_LIMITS.documentBytes);
+  const parsed = parseBoundedJson(text2, RECIPE_LIMITS.documentBytes);
   if (!parsed.ok) {
     if (parsed.reason === "too_large") {
       return err(recipeError(RECIPE_ERROR_CODES.documentTooLarge, `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`, { size: bytes }));
@@ -31362,8 +31656,8 @@ function sortedValue(value) {
 function canonicalDocumentText(document) {
   return JSON.stringify(sortedValue(document));
 }
-async function sha256Hex(text) {
-  const bytes = new TextEncoder().encode(text);
+async function sha256Hex(text2) {
+  const bytes = new TextEncoder().encode(text2);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   const view = new Uint8Array(digest);
   let hex3 = "";
@@ -31371,8 +31665,8 @@ async function sha256Hex(text) {
     hex3 += byte.toString(16).padStart(2, "0");
   return hex3;
 }
-async function canonicalTextHash(text, hexLength = 32) {
-  const digest = await sha256Hex(text);
+async function canonicalTextHash(text2, hexLength = 32) {
+  const digest = await sha256Hex(text2);
   return digest.slice(0, Math.max(1, Math.min(64, Math.trunc(hexLength))));
 }
 
@@ -31672,8 +31966,8 @@ function boundedStringResult(transform2, value, extract) {
   }
   return ok(result);
 }
-function pathSegment(text, index) {
-  let path2 = text.trim();
+function pathSegment(text2, index) {
+  let path2 = text2.trim();
   if (path2.length === 0)
     return void 0;
   if (path2.startsWith("https://") || path2.startsWith("http://")) {
@@ -31709,28 +32003,28 @@ function pathSegment(text, index) {
   }
   return void 0;
 }
-function indexedSplit(text, separator, index) {
+function indexedSplit(text2, separator, index) {
   if (separator.length === 0)
     return void 0;
   let segmentIndex = 0;
   let start = 0;
   while (segmentIndex <= index) {
-    const found = text.indexOf(separator, start);
+    const found = text2.indexOf(separator, start);
     if (found < 0) {
       if (segmentIndex === index)
-        return text.slice(start);
+        return text2.slice(start);
       return void 0;
     }
     if (segmentIndex === index)
-      return text.slice(start, found);
+      return text2.slice(start, found);
     segmentIndex += 1;
     start = found + separator.length;
   }
   return void 0;
 }
 var BASE64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-function base64Encode(text) {
-  const bytes = new TextEncoder().encode(text);
+function base64Encode(text2) {
+  const bytes = new TextEncoder().encode(text2);
   let out = "";
   for (let index = 0; index < bytes.length; index += 3) {
     const b0 = bytes[index] ?? 0;
@@ -31813,14 +32107,14 @@ function decodeUtf8Strict(bytes) {
   return out;
 }
 function base64Decode(raw) {
-  const text = raw.trim();
+  const text2 = raw.trim();
   let padding = 0;
-  while (padding < text.length && text.charCodeAt(text.length - 1 - padding) === 61) {
+  while (padding < text2.length && text2.charCodeAt(text2.length - 1 - padding) === 61) {
     padding += 1;
   }
   if (padding > 2)
     return void 0;
-  const dataLength = text.length - padding;
+  const dataLength = text2.length - padding;
   if (dataLength === 0)
     return void 0;
   if (dataLength % 4 === 1)
@@ -31829,7 +32123,7 @@ function base64Decode(raw) {
     return void 0;
   const digits = [];
   for (let index = 0; index < dataLength; index += 1) {
-    const digit = base64Digit(text.charCodeAt(index));
+    const digit = base64Digit(text2.charCodeAt(index));
     if (digit < 0)
       return void 0;
     digits.push(digit);
@@ -31854,13 +32148,13 @@ function base64Decode(raw) {
   }
   return decodeUtf8Strict(bytes);
 }
-function replaceLiteral(text, pattern, replacement) {
+function replaceLiteral(text2, pattern, replacement) {
   let size = 0;
   let index = 0;
   for (; ; ) {
-    const found = text.indexOf(pattern, index);
+    const found = text2.indexOf(pattern, index);
     if (found < 0) {
-      size += text.length - index;
+      size += text2.length - index;
       break;
     }
     size += found - index + replacement.length;
@@ -31871,12 +32165,12 @@ function replaceLiteral(text, pattern, replacement) {
   let out = "";
   index = 0;
   for (; ; ) {
-    const found = text.indexOf(pattern, index);
+    const found = text2.indexOf(pattern, index);
     if (found < 0) {
-      out += text.slice(index);
+      out += text2.slice(index);
       break;
     }
-    out += text.slice(index, found);
+    out += text2.slice(index, found);
     out += replacement;
     index = found + pattern.length;
   }
@@ -31897,12 +32191,12 @@ function replaceResult(value, pattern, replacement) {
 function applyDescriptorTransform(transform2, value) {
   if (transform2.name === "path-segment") {
     const index = transform2.index ?? 0;
-    return boundedStringResult("path-segment", value, (text) => pathSegment(text, index));
+    return boundedStringResult("path-segment", value, (text2) => pathSegment(text2, index));
   }
   if (transform2.name === "split") {
     if (transform2.separator.length === 0)
       return ok(void 0);
-    return boundedStringResult("split", value, (text) => indexedSplit(text, transform2.separator, transform2.index));
+    return boundedStringResult("split", value, (text2) => indexedSplit(text2, transform2.separator, transform2.index));
   }
   if (transform2.name === "replace") {
     if (transform2.pattern.length === 0)
@@ -31929,7 +32223,7 @@ function applyRecipeTransform(transform2, value, context) {
     case "decode-entities":
       return ok(typeof value === "string" ? decodeEntities(value) : void 0);
     case "path-segment":
-      return boundedStringResult("path-segment", value, (text) => pathSegment(text, 0));
+      return boundedStringResult("path-segment", value, (text2) => pathSegment(text2, 0));
     case "base64":
       return boundedStringResult("base64", value, base64Encode);
     case "base64-decode":
@@ -32214,10 +32508,10 @@ function resolveJsonEntry(entry, item, context) {
   const values = {};
   for (const name of parsed.names) {
     const source = name === "item" ? item : context.contextValues[name];
-    const text = templateText(source);
-    if (text === void 0)
+    const text2 = templateText(source);
+    if (text2 === void 0)
       return ok([]);
-    values[name] = text;
+    values[name] = text2;
   }
   const substituted = substituteTemplateRaw(entry.template, values);
   if (!substituted.ok)
@@ -32298,34 +32592,34 @@ function requiredText(mapper, field, itemIndex) {
   const value = mapper.scalar(field);
   if (!value.ok)
     return value;
-  const text = asText(value.value);
-  if (text === void 0) {
+  const text2 = asText(value.value);
+  if (text2 === void 0) {
     return err(recipeError(RECIPE_ERROR_CODES.parseMissing, `Map field "${field}" is missing for item ${itemIndex}.`, { field, item: itemIndex }));
   }
-  if (text.length > RECIPE_LIMITS.stringLength) {
-    return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Map field "${field}" exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field, size: text.length }));
+  if (text2.length > RECIPE_LIMITS.stringLength) {
+    return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Map field "${field}" exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field, size: text2.length }));
   }
-  return ok(text);
+  return ok(text2);
 }
 function optionalText2(mapper, field, itemIndex) {
   const value = mapper.scalar(field);
   if (!value.ok)
     return value;
-  const text = asText(value.value);
-  if (text === void 0)
+  const text2 = asText(value.value);
+  if (text2 === void 0)
     return ok(void 0);
-  if (text.length > RECIPE_LIMITS.stringLength) {
-    return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Map field "${field}" exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field, size: text.length, item: itemIndex }));
+  if (text2.length > RECIPE_LIMITS.stringLength) {
+    return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Map field "${field}" exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field, size: text2.length, item: itemIndex }));
   }
-  return ok(text);
+  return ok(text2);
 }
-function checkUrl(text, field, domains) {
-  if (!URL.canParse(text)) {
+function checkUrl(text2, field, domains) {
+  if (!URL.canParse(text2)) {
     return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, `Map field "${field}" is not a valid URL.`, {
       field
     }));
   }
-  const url2 = new URL(text);
+  const url2 = new URL(text2);
   if (url2.protocol !== "https:" && url2.protocol !== "http:") {
     return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, `Map field "${field}" must be http(s).`, {
       field
@@ -32340,24 +32634,24 @@ function checkUrl(text, field, domains) {
   return ok(url2.toString());
 }
 function requiredUrl(mapper, field, itemIndex, domains) {
-  const text = requiredText(mapper, field, itemIndex);
-  if (!text.ok)
-    return text;
-  return checkUrl(text.value, field, domains);
+  const text2 = requiredText(mapper, field, itemIndex);
+  if (!text2.ok)
+    return text2;
+  return checkUrl(text2.value, field, domains);
 }
 function optionalUrl(mapper, field, itemIndex, domains) {
-  const text = optionalText2(mapper, field, itemIndex);
-  if (!text.ok)
-    return text;
-  if (text.value === void 0)
+  const text2 = optionalText2(mapper, field, itemIndex);
+  if (!text2.ok)
+    return text2;
+  if (text2.value === void 0)
     return ok(void 0);
-  return checkUrl(text.value, field, domains);
+  return checkUrl(text2.value, field, domains);
 }
 function normalizeContentRating(value) {
-  const text = asText(value);
-  if (text === void 0)
+  const text2 = asText(value);
+  if (text2 === void 0)
     return void 0;
-  switch (text.trim().toLowerCase()) {
+  switch (text2.trim().toLowerCase()) {
     case "safe":
       return "safe";
     case "suggestive":
@@ -32378,10 +32672,10 @@ function collectTagLabels(value, out) {
       collectTagLabels(entry, out);
     return;
   }
-  const text = asText(value);
-  if (text === void 0)
+  const text2 = asText(value);
+  if (text2 === void 0)
     return;
-  const trimmed = text.trim();
+  const trimmed = text2.trim();
   if (trimmed.length > 0)
     out.push(trimmed);
 }
@@ -32421,10 +32715,10 @@ function scoreScaleOf(op) {
   return "scoreScale" in op && typeof op.scoreScale === "number" ? op.scoreScale : 10;
 }
 function positiveNumber(value, max) {
-  const text = asText(value)?.trim();
-  if (text === void 0 || !/^\d+(?:[.,]\d+)?$/.test(text))
+  const text2 = asText(value)?.trim();
+  if (text2 === void 0 || !/^\d+(?:[.,]\d+)?$/.test(text2))
     return void 0;
-  const number4 = Number(text.replace(",", "."));
+  const number4 = Number(text2.replace(",", "."));
   return number4 > 0 && number4 <= max ? number4 : void 0;
 }
 function normalizeSearchItem(mapper, index, domains, scoreScale) {
@@ -32482,7 +32776,7 @@ function normalizeDetail(mapper, domains) {
     ...tags.value.length > 0 ? { tags: tags.value } : {}
   });
 }
-function normalizeChapter(mapper, index, languageAliases) {
+function normalizeChapter(mapper, index, languageAliases, defaultLanguage) {
   const chapterId = requiredText(mapper, "chapterId", index);
   if (!chapterId.ok)
     return chapterId;
@@ -32502,7 +32796,8 @@ function normalizeChapter(mapper, index, languageAliases) {
   const releaseId = mapper.scalar("releaseId");
   if (!releaseId.ok)
     return releaseId;
-  const normalizedLanguage = language.value === void 0 ? void 0 : normalizeLanguageTag(language.value, languageAliases);
+  const mappedLanguage = language.value === void 0 ? void 0 : normalizeLanguageTag(language.value, languageAliases);
+  const normalizedLanguage = mappedLanguage === void 0 || mappedLanguage === UNKNOWN_LANGUAGE_TAG ? defaultLanguage ?? mappedLanguage : mappedLanguage;
   const normalizedRelease = releaseId.value === void 0 ? void 0 : templateText(releaseId.value)?.trim();
   if (normalizedRelease !== void 0 && normalizedRelease.length > RECIPE_LIMITS.releaseIdLength) {
     return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Release id exceeds ${RECIPE_LIMITS.releaseIdLength} characters.`, { field: "releaseId", size: normalizedRelease.length }));
@@ -32646,9 +32941,15 @@ function prepareParams(op, input2) {
   const candidates = { ...input2 };
   const pagination = op.pagination;
   if (pagination?.mode === "offset") {
-    const page = effectiveInteger(specs, input2, pagination.pageParam) ?? 1;
-    const limit = effectiveInteger(specs, input2, pagination.limitParam) ?? 20;
-    candidates[pagination.offsetParam] = Math.max(0, (page - 1) * limit);
+    const hasExplicitPage = readInteger(input2[pagination.pageParam]) !== void 0;
+    const explicitOffset = readInteger(input2[pagination.offsetParam]);
+    if (!hasExplicitPage && explicitOffset !== void 0) {
+      candidates[pagination.offsetParam] = explicitOffset;
+    } else {
+      const page = effectiveInteger(specs, input2, pagination.pageParam) ?? 1;
+      const limit = effectiveInteger(specs, input2, pagination.limitParam) ?? 20;
+      candidates[pagination.offsetParam] = Math.max(0, (page - 1) * limit);
+    }
   }
   return normalizeParamValues(specs, candidates);
 }
@@ -32701,9 +33002,9 @@ function buildRequestUrl(request2, params, domains) {
   const values = {};
   for (const name of Object.keys(request2.params)) {
     const value = params[name];
-    const text = templateText(value);
-    if (text !== void 0)
-      values[name] = text;
+    const text2 = templateText(value);
+    if (text2 !== void 0)
+      values[name] = text2;
   }
   const substituted = substituteTemplate(request2.url, values);
   if (!substituted.ok) {
@@ -32797,6 +33098,11 @@ function emptyHeadResult(operation, params) {
     case "search":
     case "browseLatest":
     case "browsePopular":
+    case "browseTrending":
+    case "browseRecent":
+    case "browseTopRated":
+    case "browseFinished":
+    case "browseGenre":
       return ok({ items: [] });
     case "detail":
       return ok({
@@ -32821,11 +33127,11 @@ function applyLanguagePlan(url2, plan) {
   }
   for (const value of plan.values)
     parsed.searchParams.append(plan.queryParam, value);
-  const text = parsed.toString();
-  if (text.length > RECIPE_LIMITS.urlLength) {
+  const text2 = parsed.toString();
+  if (text2.length > RECIPE_LIMITS.urlLength) {
     return err(recipeError(RECIPE_ERROR_CODES.requestInvalid, `Built request URL exceeds ${RECIPE_LIMITS.urlLength} characters.`, { limit: RECIPE_LIMITS.urlLength }));
   }
-  return ok(text);
+  return ok(text2);
 }
 function resolveContextValues(op, root) {
   const out = {};
@@ -32930,8 +33236,8 @@ function computeHasMore(op, params, root, itemCount) {
     const next = firstRootValue(root, pagination.nextPagePath);
     if (!next.ok)
       return next;
-    const text = templateText(next.value);
-    return ok(text !== void 0 && text.length > 0);
+    const text2 = templateText(next.value);
+    return ok(text2 !== void 0 && text2.length > 0);
   }
   const page = readInteger(params[pagination.pageParam]) ?? 1;
   const limit = pagination.limitParam !== void 0 ? readInteger(params[pagination.limitParam]) : void 0;
@@ -33038,11 +33344,12 @@ async function runJsonOperation(recipe, op, operation, params, requestUrl, bodyT
     });
   }
   if (operation === "chapters") {
+    const defaultLanguage = singleDeclaredLanguage(recipe.languages);
     const mapped2 = [];
     for (let index = 0; index < items.length; index += 1) {
       if (now() > deadline)
         return timeLimited();
-      const result = normalizeChapter(createJsonMapper(op, items[index], context), index, recipe.languageAliases);
+      const result = normalizeChapter(createJsonMapper(op, items[index], context), index, recipe.languageAliases, defaultLanguage);
       if (!result.ok)
         return result;
       mapped2.push(result.value);
@@ -33114,6 +33421,7 @@ function runHtmlOperation(recipe, op, operation, params, requestUrl, bodyText, n
     });
   }
   if (operation === "chapters") {
+    const defaultLanguage = singleDeclaredLanguage(recipe.languages);
     const mapped2 = [];
     for (let index = 0; index < items.length; index += 1) {
       if (now() > deadline)
@@ -33121,7 +33429,7 @@ function runHtmlOperation(recipe, op, operation, params, requestUrl, bodyText, n
       const element = items[index];
       if (element === void 0)
         continue;
-      const result = normalizeChapter(mapperFor(element), index, recipe.languageAliases);
+      const result = normalizeChapter(mapperFor(element), index, recipe.languageAliases, defaultLanguage);
       if (!result.ok)
         return result;
       mapped2.push(result.value);
@@ -33154,6 +33462,12 @@ async function runOperation(recipe, operation, params, deps) {
   const prepared = prepareParams(op, params);
   if (!prepared.ok)
     return prepared;
+  if (operation === "browseGenre") {
+    const genre = prepared.value["genre"];
+    if (typeof genre !== "string" || !isSafeRecipeGenreValue(genre)) {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, 'Param "genre" must be a safe genre identifier without path traversal or URL delimiters.', { param: "genre" }));
+    }
+  }
   const bounds = checkPaginationBounds(op, prepared.value);
   if (!bounds.ok)
     return bounds;
@@ -33199,6 +33513,12 @@ async function runV2SingleOperation(recipe, operation, params, deps) {
   const prepared = prepareParams(op, params);
   if (!prepared.ok)
     return prepared;
+  if (operation === "browseGenre") {
+    const genre = prepared.value["genre"];
+    if (typeof genre !== "string" || !isSafeRecipeGenreValue(genre)) {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, 'Param "genre" must be a safe genre identifier without path traversal or URL delimiters.', { param: "genre" }));
+    }
+  }
   const bounds = checkPaginationBounds(op, prepared.value);
   if (!bounds.ok)
     return bounds;
@@ -33583,11 +33903,12 @@ function mapJsonChapterPage(recipe, op, params, requestUrl, bodyText, now, deadl
     baseUrl: op.baseUrl ?? requestUrl,
     contextValues: contextValues.value
   };
+  const defaultLanguage = singleDeclaredLanguage(recipe.languages);
   const managed = [];
   for (let index = 0; index < selection.value.length; index += 1) {
     if (now() > deadline)
       return timeLimited();
-    const mapped = normalizeChapter(createJsonMapper(op, selection.value[index], context), index, recipe.languageAliases);
+    const mapped = normalizeChapter(createJsonMapper(op, selection.value[index], context), index, recipe.languageAliases, defaultLanguage);
     if (!mapped.ok)
       return mapped;
     managed.push(mapped.value);
@@ -33600,9 +33921,9 @@ function mapJsonChapterPage(recipe, op, params, requestUrl, bodyText, now, deadl
     const next = firstRootValue(root, op.pagination.nextPagePath);
     if (!next.ok)
       return next;
-    const text = templateText(next.value);
-    if (text !== void 0 && text.length > 0)
-      nextCursor = text;
+    const text2 = templateText(next.value);
+    if (text2 !== void 0 && text2.length > 0)
+      nextCursor = text2;
   }
   return ok({
     chapters: managed,
@@ -33621,6 +33942,7 @@ function mapHtmlChapterPage(recipe, op, params, requestUrl, bodyText, now, deadl
   if (!selection.ok)
     return selection;
   const baseUrl = op.baseUrl ?? requestUrl;
+  const defaultLanguage = singleDeclaredLanguage(recipe.languages);
   const managed = [];
   for (let index = 0; index < selection.value.length; index += 1) {
     if (now() > deadline)
@@ -33628,7 +33950,7 @@ function mapHtmlChapterPage(recipe, op, params, requestUrl, bodyText, now, deadl
     const element = selection.value[index];
     if (element === void 0)
       continue;
-    const mapped = normalizeChapter(createHtmlMapper(op, element, baseUrl, true), index, recipe.languageAliases);
+    const mapped = normalizeChapter(createHtmlMapper(op, element, baseUrl, true), index, recipe.languageAliases, defaultLanguage);
     if (!mapped.ok)
       return mapped;
     managed.push(mapped.value);
@@ -34303,6 +34625,94 @@ function validateHeaders(operation, plan, intentHeaders) {
   }
   return ok(void 0);
 }
+function escapeRegExp4(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function decodeSegment(segment) {
+  return new URLSearchParams(`v=${segment.replaceAll("+", "%2B")}`).get("v") ?? "";
+}
+function extractPlaceholderFromText(templateText2, actualText, placeholderName) {
+  let pattern = "^";
+  let last = 0;
+  let captureIndex = 0;
+  let targetGroup = -1;
+  for (const match of templateText2.matchAll(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g)) {
+    const at = match.index ?? 0;
+    pattern += escapeRegExp4(templateText2.slice(last, at));
+    captureIndex += 1;
+    if (match[1] === placeholderName) {
+      targetGroup = captureIndex;
+    }
+    pattern += "(.+?)";
+    last = at + match[0].length;
+  }
+  if (targetGroup < 0)
+    return void 0;
+  pattern += escapeRegExp4(templateText2.slice(last));
+  pattern += "$";
+  const matched = new RegExp(pattern).exec(actualText);
+  return matched?.[targetGroup];
+}
+function validateBrowseGenreIntent(operation, template, url2, params) {
+  if (operation !== "browseGenre")
+    return ok(void 0);
+  const spec = params["genre"];
+  let checked = false;
+  if (template.path.includes("{genre}")) {
+    const templateSegments = template.path.split("/");
+    const actualSegments = url2.pathname.split("/");
+    for (let index = 0; index < templateSegments.length; index += 1) {
+      const templateSegment = templateSegments[index] ?? "";
+      if (!templateSegment.includes("{genre}"))
+        continue;
+      const actualSegment = actualSegments[index] ?? "";
+      const raw = extractPlaceholderFromText(templateSegment, actualSegment, "genre");
+      if (raw === void 0) {
+        return denied(operation, "path", "The browseGenre path segment does not carry a genre.");
+      }
+      const decoded = decodeSegment(raw);
+      if (!isSafeRecipeGenreValue(decoded)) {
+        return denied(operation, "path", "The browseGenre path genre value is not safe.");
+      }
+      const problem = stringParamProblem(spec, decoded);
+      if (problem !== void 0) {
+        return denied(operation, "path", `The browseGenre genre ${problem}.`);
+      }
+      checked = true;
+    }
+  }
+  if (template.query.includes("{genre}")) {
+    for (const part of template.query.split("&")) {
+      if (part.length === 0)
+        continue;
+      const equals = part.indexOf("=");
+      if (equals < 0)
+        continue;
+      const rawName = part.slice(0, equals);
+      const rawValue = part.slice(equals + 1);
+      if (!rawValue.includes("{genre}"))
+        continue;
+      const name = decodeQueryPart(rawName);
+      const values = queryValues(url2, name);
+      if (values.length !== 1) {
+        return denied(operation, "query", `The browseGenre query parameter "${name}" must appear exactly once.`);
+      }
+      const extracted = extractPlaceholderFromText(rawValue, values[0] ?? "", "genre");
+      if (extracted === void 0 || !isSafeRecipeGenreValue(extracted)) {
+        return denied(operation, "query", "The browseGenre query genre value is not safe.");
+      }
+      const problem = stringParamProblem(spec, extracted);
+      if (problem !== void 0) {
+        return denied(operation, "query", `The browseGenre genre ${problem}.`);
+      }
+      checked = true;
+    }
+  }
+  if (!checked) {
+    return denied(operation, "path", "The browseGenre template must declare a {genre} placeholder.");
+  }
+  return ok(void 0);
+}
 function validateRecipeRequestIntent(recipe, operation, intent, options = {}) {
   const surface = options.surface ?? "web";
   if (recipe.schemaVersion !== 2) {
@@ -34387,6 +34797,9 @@ function validateRecipeRequestIntent(recipe, operation, intent, options = {}) {
       }
     }
   }
+  const genreCheck = validateBrowseGenreIntent(operation, template, url2, request2.params);
+  if (!genreCheck.ok)
+    return genreCheck;
   const headers = validateHeaders(operation, request2, intent.headers);
   if (!headers.ok)
     return headers;
@@ -34441,6 +34854,101 @@ var RECIPE_RPC_LIMITS = {
   idLength: 96
 };
 
+// scripts/recipe-test.mjs
+init_gateway();
+
+// packages/extensions-sdk/dist/image-header.js
+var ascii = (bytes, start, end) => String.fromCharCode(...bytes.subarray(start, end));
+var isFrameMarker = (marker) => marker >= 192 && marker <= 207 && ![196, 200, 204].includes(marker);
+function readJpeg(bytes, view) {
+  let at = 2;
+  while (at + 9 < bytes.length) {
+    if (bytes[at] !== 255)
+      return null;
+    const marker = bytes[at + 1] ?? 0;
+    if (marker === 255) {
+      at += 1;
+      continue;
+    }
+    if (isFrameMarker(marker)) {
+      return {
+        format: "jpeg",
+        height: view.getUint16(at + 5),
+        width: view.getUint16(at + 7),
+        // Some servers add bytes after the end mark, so it is looked for near the end.
+        isComplete: bytes.subarray(-64).some((byte, index, tail) => {
+          return byte === 255 && tail[index + 1] === 217;
+        })
+      };
+    }
+    at += 2 + view.getUint16(at + 2);
+  }
+  return null;
+}
+function readWebp(bytes, view) {
+  const isComplete = bytes.length >= view.getUint32(4, true) + 8;
+  const base = { format: "webp", isComplete };
+  const kind = ascii(bytes, 12, 16);
+  if (kind === "VP8 ") {
+    return {
+      ...base,
+      width: view.getUint16(26, true) & 16383,
+      height: view.getUint16(28, true) & 16383
+    };
+  }
+  if (kind === "VP8L") {
+    const bits = view.getUint32(21, true);
+    return { ...base, width: (bits & 16383) + 1, height: (bits >> 14 & 16383) + 1 };
+  }
+  if (kind !== "VP8X")
+    return null;
+  return {
+    ...base,
+    width: (view.getUint32(24, true) & 16777215) + 1,
+    height: (view.getUint32(26, true) >>> 8) + 1
+  };
+}
+function readAvif(bytes, view) {
+  const at = ascii(bytes, 0, Math.min(bytes.length, 4096)).indexOf("ispe");
+  if (at === -1 || at + 16 > bytes.length)
+    return null;
+  return {
+    format: "avif",
+    width: view.getUint32(at + 8),
+    height: view.getUint32(at + 12),
+    isComplete: true
+  };
+}
+function readImageHeader(bytes) {
+  if (bytes.length < 32)
+    return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  if (bytes[0] === 255 && bytes[1] === 216)
+    return readJpeg(bytes, view);
+  if (ascii(bytes, 1, 4) === "PNG") {
+    return {
+      format: "png",
+      width: view.getUint32(16),
+      height: view.getUint32(20),
+      isComplete: ascii(bytes.subarray(-8), 0, 4) === "IEND"
+    };
+  }
+  if (ascii(bytes, 0, 3) === "GIF") {
+    return {
+      format: "gif",
+      width: view.getUint16(6, true),
+      height: view.getUint16(8, true),
+      isComplete: bytes.at(-1) === 59
+    };
+  }
+  if (ascii(bytes, 0, 4) === "RIFF" && ascii(bytes, 8, 12) === "WEBP")
+    return readWebp(bytes, view);
+  if (ascii(bytes, 4, 8) === "ftyp" && /avi[fs]/.test(ascii(bytes, 8, 32))) {
+    return readAvif(bytes, view);
+  }
+  return null;
+}
+
 // packages/extensions-sdk/dist/recipe-test.js
 init_dist();
 var RECIPE_TEST_PACE_MS = 2e3;
@@ -34454,8 +34962,24 @@ var RECIPE_CAUSED_TRANSPORT_CODES = /* @__PURE__ */ new Set([
   "network.redirect-refused",
   "network.redirect-limit",
   "network.body-too-large",
-  "recipe-test.not-recorded"
+  "recipe-test.not-recorded",
+  "gateway.bad_url",
+  "gateway.plan_required",
+  "gateway.plan_not_found",
+  "gateway.plan_mismatch",
+  "gateway.plan_denied",
+  "gateway.route_disabled",
+  "gateway.not_available",
+  "gateway.blocked_address",
+  "gateway.redirect_not_allowed",
+  "gateway.invalid_redirect",
+  "gateway.too_many_redirects",
+  "gateway.content_type_not_allowed",
+  "gateway.body_too_large"
 ]);
+function isRecipeCausedTransportCode(code) {
+  return RECIPE_CAUSED_TRANSPORT_CODES.has(code);
+}
 function isSiteStatus(status) {
   return [401, 403, 408, 425, 429, 451].includes(status) || status >= 500;
 }
@@ -34521,7 +35045,16 @@ function planOperations(recipe, only) {
   }
   if (only !== void 0 && isRecipeSearchShapedOperation(only))
     return ok([only]);
-  const finders = ["search", "browseLatest", "browsePopular"];
+  const finders = [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseTrending",
+    "browseRecent",
+    "browseTopRated",
+    "browseFinished",
+    "browseGenre"
+  ];
   const finder = finders.find(declared);
   if (finder === void 0) {
     return unsupported2("The recipe declares no search or browse operation, so no title is found.");
@@ -34549,17 +35082,22 @@ function textField(item, field) {
   const value = isRecord3(item) ? item[field] : void 0;
   return typeof value === "string" ? value : void 0;
 }
+function createRecipeTestGate(options) {
+  const { paceMs = RECIPE_TEST_PACE_MS, ...rest } = options;
+  return createRequestGate({ defaultRequestsPerMinute: 1, windowMs: paceMs, ...rest });
+}
+var waitForRecipeTestTurn = (gate) => gate.acquire({ maxWaitMs: MAX_RETRY_AFTER_MS });
 async function runRecipeTest(recipe, options) {
   const now = options.now ?? Date.now;
   const paceMs = options.paceMs ?? RECIPE_TEST_PACE_MS;
-  const gate = paceMs > 0 ? createRequestGate({
-    defaultRequestsPerMinute: 1,
-    windowMs: paceMs,
+  const gate = options.gate ?? (paceMs > 0 ? createRecipeTestGate({
+    paceMs,
     now,
     ...options.sleep !== void 0 ? { sleep: options.sleep } : {}
-  }) : void 0;
+  }) : void 0);
   const waitForTurn = async () => {
-    await gate?.acquire({ maxWaitMs: MAX_RETRY_AFTER_MS });
+    if (gate !== void 0)
+      await waitForRecipeTestTurn(gate);
   };
   const requests = [];
   const operations = [];
@@ -34609,7 +35147,7 @@ async function runRecipeTest(recipe, options) {
         timeoutMs,
         ...input2.headers !== void 0 ? { headers: input2.headers } : {},
         ...body !== void 0 ? { body } : {}
-      }, { surface: "desktop", stepIndex });
+      }, { surface: options.surface ?? "desktop", stepIndex });
       if (!intent.ok) {
         const { code, message } = intent.error;
         return refuse({ cause: "recipe", code, message });
@@ -34756,7 +35294,8 @@ async function runRecipeTest(recipe, options) {
       operation,
       ok: problems.every((problem) => problem.severity !== "error"),
       count: items.length,
-      results: items.slice(0, SAMPLE_SIZE),
+      results: items.slice(0, options.sampleSize ?? SAMPLE_SIZE),
+      ...incomplete !== void 0 ? { incomplete } : {},
       problems
     };
   };
@@ -34786,12 +35325,27 @@ async function runRecipeTest(recipe, options) {
     });
     return finish([]);
   }
+  const defaultGenreValue = () => {
+    if (recipe.schemaVersion !== 2)
+      return void 0;
+    const sectionGenre = recipe.sections?.genres?.items[0]?.genre;
+    if (sectionGenre !== void 0)
+      return sectionGenre;
+    const genreParam = recipe.operations.browseGenre?.request?.params["genre"];
+    if (typeof genreParam?.default === "string")
+      return genreParam.default;
+    const firstEnum = genreParam?.enum?.[0];
+    if (typeof firstEnum === "string")
+      return firstEnum;
+    return options.query;
+  };
   let mangaId;
   let chapterId;
   for (const [index, operation] of planned.value.entries()) {
     const finder = isRecipeSearchShapedOperation(operation);
     const query = options.query ?? RECIPE_TEST_DEFAULT_QUERY;
-    const params = finder ? operation === "search" && declaresParam(recipe, operation, "query") ? { query } : {} : operation === "pages" ? { mangaId, chapterId } : { mangaId };
+    const genre = operation === "browseGenre" ? defaultGenreValue() : void 0;
+    const params = finder ? operation === "search" && declaresParam(recipe, operation, "query") ? { query } : operation === "browseGenre" && genre !== void 0 ? { genre } : {} : operation === "pages" ? declaresParam(recipe, operation, "mangaId") ? { mangaId, chapterId } : { chapterId } : { mangaId };
     const report = await runOperation2(operation, params);
     record2(report);
     if (finder)
@@ -34806,21 +35360,315 @@ async function runRecipeTest(recipe, options) {
   return finish([]);
 }
 
+// packages/extensions-sdk/dist/recipe-parity.js
+var good = (message) => ({ status: "ok", message });
+var doubt = (message) => ({ status: "warning", message });
+var bad = (message, extra) => ({
+  status: "failed",
+  message,
+  ...extra?.code !== void 0 ? { code: extra.code } : {},
+  ...extra?.httpStatus !== void 0 ? { httpStatus: extra.httpStatus } : {}
+});
+var SMALLEST_SIDE = 60;
+var PAGE_SIZES = /* @__PURE__ */ new Set([10, 12, 15, 20, 24, 25, 30, 40, 48, 50, 60, 75, 96, 100, 200, 250]);
+var text = (row, field) => {
+  const value = row?.[field];
+  return typeof value === "string" && value !== "" ? value : void 0;
+};
+var rowsOf = (report) => report?.results ?? [];
+var texts = (rows, field) => rows.map((row) => text(row, field)).filter((value) => value !== void 0);
+var CORE_PARITY_OPERATIONS = [
+  "search",
+  "detail",
+  "chapters",
+  "pages",
+  "browseLatest",
+  "browsePopular"
+];
+function checkOperations(recipe) {
+  const declared = recipe.operations;
+  const missing = CORE_PARITY_OPERATIONS.filter((name) => declared[name] === void 0);
+  return missing.length === 0 ? good("Search, latest, popular, details, chapters and pages are all there.") : bad(`The recipe has no ${missing.join(", ")}.`);
+}
+function misnumbered(rows) {
+  return rows.filter((row) => {
+    const inTitle = /\d+(?:\.\d+)?/.exec(text(row, "title") ?? "")?.[0];
+    return inTitle !== void 0 && Number(inTitle) !== row["index"];
+  }).length;
+}
+function checkChapters(recipe, report) {
+  const rows = rowsOf(report);
+  const numbers = rows.map((row) => row["index"]).filter(Number.isFinite);
+  const lowest = Math.min(...numbers);
+  const count = `${rows.length} chapters`;
+  if (report?.incomplete === "partial" || report?.incomplete === "no-progress") {
+    return bad(`Only part of the chapter list loads (${report.incomplete}).`);
+  }
+  const wrong = misnumbered(rows);
+  if (wrong * 2 > rows.length) {
+    return bad(`${wrong} of ${count} have another number than their title: check \`index\`.`);
+  }
+  if (report?.incomplete !== void 0) {
+    return good(`${count} in the first part; the app loads the rest when asked.`);
+  }
+  const chapters = recipe.operations["chapters"];
+  const hasPages = typeof chapters === "object" && chapters !== null && "pagination" in chapters;
+  if (!hasPages && PAGE_SIZES.has(rows.length)) {
+    return doubt(`Exactly ${count} and no paging in the recipe: look for a second page.`);
+  }
+  if (lowest > 2 && Number.isFinite(lowest)) {
+    return doubt(`${count}, but the first one is number ${lowest}: look for older ones.`);
+  }
+  return good(`${count}, from number ${lowest}.`);
+}
+function checkLanguages(recipe, chapters) {
+  const used = [...new Set(texts(chapters, "language"))];
+  const unknown2 = used.filter((language) => !recipe.languages.includes(language));
+  if (unknown2.length > 0) {
+    return bad(`Chapters come in ${unknown2.join(", ")}, which the recipe does not list.`);
+  }
+  if (recipe.languages.length > 1 && used.length === 0) {
+    return doubt("The recipe lists several languages, but chapters do not say theirs.");
+  }
+  return good(`Chapters are in ${(used.length > 0 ? used : recipe.languages).join(", ")}.`);
+}
+function idProblem(kind, ids) {
+  const address = ids.find((id) => id.includes("://") || id.startsWith("/"));
+  if (address !== void 0)
+    return `A ${kind} id is an address: ${address}`;
+  const seen = /* @__PURE__ */ new Set();
+  const repeated = ids.find((id) => seen.size === seen.add(id).size);
+  return repeated === void 0 ? void 0 : `Two ${kind}s have the id ${repeated}.`;
+}
+function coverReferer(recipe) {
+  if (!("imageReferer" in recipe) || recipe.imageReferer !== "origin")
+    return void 0;
+  return `${new URL(recipe.source).origin}/`;
+}
+function pick2(items) {
+  const places = /* @__PURE__ */ new Set([0, Math.floor((items.length - 1) / 2), items.length - 1]);
+  return [...places].flatMap((place) => items[place] ?? []);
+}
+function gateFor(options) {
+  return options.gate ?? (options.paceMs === 0 ? void 0 : createRecipeTestGate({
+    ...options.paceMs !== void 0 ? { paceMs: options.paceMs } : {},
+    ...options.now !== void 0 ? { now: options.now } : {},
+    ...options.sleep !== void 0 ? { sleep: options.sleep } : {}
+  }));
+}
+async function checkImages(kind, images, { fetchImage, userAgent: userAgent2, waitForTurn }) {
+  if (images.length === 0) {
+    return { verdict: bad("No picture to download.", { code: "recipe-parity.no-image" }) };
+  }
+  const sizes = [];
+  const bodies = /* @__PURE__ */ new Set();
+  for (const { url: url2, referer } of images) {
+    await waitForTurn();
+    const answer = await fetchImage({
+      kind,
+      url: url2,
+      headers: {
+        "user-agent": userAgent2,
+        ...referer !== void 0 ? { referer } : {}
+      },
+      timeoutMs: RECIPE_DEFAULT_TIMEOUT_MS
+    }, waitForTurn);
+    if (!answer.ok) {
+      return {
+        verdict: bad(`${url2} did not download: ${answer.error.message}`, {
+          code: answer.error.code
+        }),
+        unreachable: !isRecipeCausedTransportCode(answer.error.code)
+      };
+    }
+    const { status, body } = answer.value;
+    if (status === 429 || status >= 500) {
+      return {
+        verdict: bad(`${url2} answered HTTP ${status}: the site is busy. Run it again later.`, {
+          code: "extensions.sdk.request.http_error",
+          httpStatus: status
+        }),
+        unreachable: true
+      };
+    }
+    if (status !== 200) {
+      const hint = referer === void 0 ? " It may need `imageReferer`." : "";
+      return {
+        verdict: bad(`${url2} answered HTTP ${status}.${status === 403 ? hint : ""}`, {
+          code: "extensions.sdk.request.http_error",
+          httpStatus: status
+        })
+      };
+    }
+    const image = readImageHeader(body);
+    if (image === null) {
+      return {
+        verdict: bad(`${url2} is not a picture the app can show.`, {
+          code: "recipe-parity.not-an-image"
+        })
+      };
+    }
+    if (!image.isComplete) {
+      return {
+        verdict: bad(`${url2} is cut short.`, { code: "recipe-parity.truncated-image" })
+      };
+    }
+    if (Math.min(image.width, image.height) < SMALLEST_SIDE) {
+      return {
+        verdict: bad(`${url2} is only ${image.width}\xD7${image.height}.`, {
+          code: "recipe-parity.image-too-small"
+        })
+      };
+    }
+    sizes.push(`${image.format} ${image.width}\xD7${image.height}`);
+    bodies.add(`${body.byteLength}:${body.subarray(0, 4096).join()}`);
+  }
+  if (images.length > 1 && bodies.size === 1) {
+    return {
+      verdict: bad("Every picture is the same one, so the site may be refusing them.", {
+        code: "recipe-parity.duplicate-images"
+      })
+    };
+  }
+  return { verdict: good(`Downloaded ${sizes.join(", ")}.`) };
+}
+async function runRecipePageImageCheck(recipe, { fetchImage, onCheck, ...options }) {
+  const gate = gateFor(options);
+  const waitForTurn = async () => {
+    if (gate !== void 0)
+      await waitForRecipeTestTurn(gate);
+  };
+  const test = await runRecipeTest(recipe, {
+    ...options,
+    ...gate !== void 0 ? { gate } : {}
+  });
+  const checks = [];
+  if (test.outcome !== "pass")
+    return { outcome: test.outcome, test, checks };
+  const pagesOp = test.operations.find(({ operation }) => operation === "pages");
+  if (pagesOp === void 0)
+    return { outcome: "pass", test, checks };
+  const firstPage = rowsOf(pagesOp).slice(0, 1);
+  const pageResult = await checkImages("page", firstPage.map((page) => ({
+    url: text(page, "imageUrl") ?? "",
+    referer: text(page, "referer")
+  })), { fetchImage, userAgent: options.userAgent, waitForTurn });
+  const check2 = { name: "pages", ...pageResult.verdict };
+  checks.push(check2);
+  onCheck?.(check2);
+  const outcome = pageResult.unreachable === true ? "site-unreachable" : pageResult.verdict.status === "failed" ? "recipe-problem" : "pass";
+  return { outcome, test, checks };
+}
+async function runRecipeParity(recipe, { fetchImage, onCheck, ...options }) {
+  const gate = gateFor(options);
+  const waitForTurn = async () => {
+    if (gate !== void 0)
+      await waitForRecipeTestTurn(gate);
+  };
+  const run = (operation) => runRecipeTest(recipe, {
+    ...options,
+    ...gate !== void 0 ? { gate } : {},
+    ...operation !== void 0 ? { operation } : {},
+    sampleSize: Number.POSITIVE_INFINITY
+  });
+  const checks = [];
+  const add = (name, verdict) => {
+    const check2 = { name, ...verdict };
+    checks.push(check2);
+    onCheck?.(check2);
+  };
+  const outcomeOf = (reports2) => {
+    if (reports2.some(({ outcome }) => outcome === "recipe-problem"))
+      return "recipe-problem";
+    if (reports2.some(({ outcome }) => outcome === "site-unreachable"))
+      return "site-unreachable";
+    return checks.some(({ status }) => status === "failed") ? "recipe-problem" : "pass";
+  };
+  const imageDeps = { fetchImage, userAgent: options.userAgent, waitForTurn };
+  const test = await run();
+  add("operations", checkOperations(recipe));
+  if (test.outcome !== "pass")
+    return { outcome: outcomeOf([test]), test, checks };
+  const found = (report, name) => report.operations.find(({ operation }) => operation === name);
+  const titles = rowsOf(test.operations[0]);
+  const chapters = rowsOf(found(test, "chapters"));
+  const pages = rowsOf(found(test, "pages"));
+  add("chapters", checkChapters(recipe, found(test, "chapters")));
+  add("languages", checkLanguages(recipe, chapters));
+  const reports = [test];
+  const declared = recipe.operations;
+  const sections = "sections" in recipe ? recipe.sections : void 0;
+  for (const [name, operation] of [
+    ["latest", "browseLatest"],
+    ["popular", "browsePopular"]
+  ]) {
+    if (declared[operation] === void 0 || sections?.[name] === void 0) {
+      add(name, bad(`Discover has no ${name} list from this source.`, { code: `recipe-parity.no-${name}` }));
+      continue;
+    }
+    const list = await run(operation);
+    reports.push(list);
+    const problem2 = list.operations.flatMap(({ problems }) => problems)[0];
+    const request2 = list.requests.filter((item) => item.operation === operation).at(-1);
+    add(name, list.outcome === "pass" ? good(`${list.operations[0]?.count ?? 0} titles.`) : bad(problem2?.message ?? "The list did not load.", {
+      ...problem2?.code !== void 0 ? { code: problem2.code } : {},
+      ...request2?.status !== void 0 ? { httpStatus: request2.status } : {}
+    }));
+    if (list.outcome === "site-unreachable")
+      return { outcome: "site-unreachable", test, checks };
+  }
+  const covers = texts(titles, "coverUrl").slice(0, 2);
+  const coverResult = await checkImages("cover", covers.map((url2) => ({ url: url2, referer: coverReferer(recipe) })), imageDeps);
+  add("covers", coverResult.verdict);
+  if (coverResult.unreachable === true)
+    return { outcome: "site-unreachable", test, checks };
+  const pageResult = await checkImages("page", pick2(pages).map((page) => ({
+    url: text(page, "imageUrl") ?? "",
+    referer: text(page, "referer")
+  })), imageDeps);
+  add("pages", pageResult.verdict);
+  if (pageResult.unreachable === true)
+    return { outcome: "site-unreachable", test, checks };
+  const titleIds = texts(titles, "providerMangaId");
+  const chapterIds = texts(chapters, "id");
+  const problem = idProblem("title", titleIds) ?? idProblem("chapter", chapterIds);
+  if (problem !== void 0)
+    add("ids", bad(problem, { code: "recipe-parity.invalid-ids" }));
+  else {
+    const again = await run("chapters");
+    reports.push(again);
+    const later = new Set(texts(rowsOf(found(again, "chapters")), "id"));
+    const lost = chapterIds.filter((id) => !later.has(id));
+    add("ids", again.outcome === "pass" && lost.length > 0 ? bad(`A second look changed ${lost.length} chapter ids, like ${lost[0]}.`, {
+      code: "recipe-parity.unstable-ids"
+    }) : good("The same after a second look."));
+  }
+  return { outcome: outcomeOf(reports), test, checks };
+}
+
 // scripts/recipe-test.mjs
 var EXIT = { pass: 0, "recipe-problem": 1, "site-unreachable": 2 };
 var GATEWAY_NOTE = "This ran from your computer's IP address. It does not prove the site works through the web gateway.";
 var RECORDING_NOTE = "Responses are saved as the site sent them. They may hold your IP address, a session token or a nonce. Check the files before you commit them.";
+var NIGHTLY_GATEWAY = "https://gateway-nightly.mangaverse.moe";
+var GATEWAY_TOKEN = "MANGAVERSE_GATEWAY_TOKEN";
 var INDEX_FILE = "recording.json";
 var BODY_FILE = /^\d{2,3}-[A-Za-z]+\.(?:json|html)$/;
 var COMMAND = true ? "node scripts/recipe-test.mjs" : "pnpm recipe:test";
 var USAGE = `Usage: ${COMMAND} <file> [options]
 
-  --query <text>   What to search for (default: "${RECIPE_TEST_DEFAULT_QUERY}")
-  --op <name>      Test one operation; the steps it needs run first
-                   (${RECIPE_OPERATIONS.join(", ")})
-  --record <dir>   Save the responses of a run that passes
-  --replay <dir>   Use saved responses instead of the network
-  --json           Print one JSON report
+  --query <text>             What to search for (default: "${RECIPE_TEST_DEFAULT_QUERY}")
+  --op <name>                Test one operation; the steps it needs run first
+                             (${RECIPE_OPERATIONS.join(", ")})
+  --record <dir>             Save the responses of a run that passes
+  --replay <dir>             Use saved responses instead of the network
+  --image                    Also download and check one page image
+  --parity                   Also check that it works like the built-in source
+  --gateway <url>            Ask through the web gateway; "nightly" is the nightly one.
+                             Needs a sign-in token in ${GATEWAY_TOKEN}
+  --gateway-version <ver>    Pin a gateway policy entry version (with --gateway)
+  --gateway-digest <sha256>  Pin a gateway policy entry digest (with --gateway)
+  --json                     Print one JSON report
 
 Exit codes: 0 pass, 1 recipe problem, 2 site unreachable`;
 var CommandError = class extends Error {
@@ -34840,6 +35688,11 @@ function parseCommand(argv) {
         record: { type: "string" },
         replay: { type: "string" },
         json: { type: "boolean", default: false },
+        image: { type: "boolean", default: false },
+        parity: { type: "boolean", default: false },
+        gateway: { type: "string" },
+        "gateway-version": { type: "string" },
+        "gateway-digest": { type: "string" },
         help: { type: "boolean", short: "h", default: false }
       }
     });
@@ -34852,6 +35705,33 @@ function parseCommand(argv) {
   if (values.record !== void 0 && values.replay !== void 0) {
     throw new CommandError("Use --record or --replay, not both.");
   }
+  if (values.parity && (values.op ?? values.record ?? values.replay) !== void 0) {
+    throw new CommandError("--parity runs every step on the real site. Use it alone.");
+  }
+  if (values.image && values.parity) {
+    throw new CommandError("--parity already checks page images. Use one or the other.");
+  }
+  if (values.image && (values.op ?? values.record ?? values.replay) !== void 0) {
+    throw new CommandError("--image runs every step on the real site. Use it alone.");
+  }
+  if (values.gateway !== void 0 && values.replay !== void 0) {
+    throw new CommandError("Use --gateway or --replay, not both.");
+  }
+  const gateway = values.gateway === "nightly" ? NIGHTLY_GATEWAY : values.gateway;
+  if (gateway !== void 0 && !/^https:\/\/[a-z0-9.-]+\/?$/i.test(gateway)) {
+    throw new CommandError("--gateway takes an https address, or nightly.");
+  }
+  const gatewayVersion = values["gateway-version"];
+  const gatewayDigest = values["gateway-digest"];
+  if ((gatewayVersion !== void 0 || gatewayDigest !== void 0) && gateway === void 0) {
+    throw new CommandError("--gateway-version and --gateway-digest require --gateway.");
+  }
+  if (gatewayVersion !== void 0 && !/^[0-9A-Za-z][0-9A-Za-z._-]{0,63}$/.test(gatewayVersion)) {
+    throw new CommandError("--gateway-version must be a valid version string.");
+  }
+  if (gatewayDigest !== void 0 && !/^[a-f0-9]{64}$/i.test(gatewayDigest)) {
+    throw new CommandError("--gateway-digest must be a 64-character hex SHA-256 digest.");
+  }
   if (values.op !== void 0 && !RECIPE_OPERATIONS.includes(values.op)) {
     throw new CommandError(
       `Unknown operation "${values.op}". Use one of: ${RECIPE_OPERATIONS.join(", ")}.`
@@ -34861,6 +35741,9 @@ function parseCommand(argv) {
   const resolve = (value) => value === void 0 ? void 0 : path.resolve(base, value);
   return {
     ...values,
+    gateway,
+    gatewayVersion,
+    gatewayDigest: gatewayDigest?.toLowerCase(),
     file: resolve(positionals[0]),
     record: resolve(values.record),
     replay: resolve(values.replay)
@@ -34880,7 +35763,7 @@ async function createLiveSend(domains, overrides = {}) {
     const { protocol, hostname: hostname3 } = new URL(url2);
     return protocol === "https:" && isDeclaredRecipeHost(domains, hostname3);
   };
-  return async (request2, waitForTurn) => {
+  const load = async (request2, waitForTurn) => {
     const startedAt = Date.now();
     let hops = 0;
     let waitedMs = 0;
@@ -34899,28 +35782,115 @@ async function createLiveSend(domains, overrides = {}) {
     const deadline = startedAt + request2.timeoutMs + 5 * RECIPE_TEST_PACE_MS;
     try {
       const response = await fetchNetworkResponse2(request2.url, allowed, deps, deadline, {
-        method: request2.method,
+        method: request2.method ?? "GET",
         headers: request2.headers,
         ...request2.body !== void 0 ? { body: request2.body } : {}
       });
-      if (response.body.byteLength > RECIPE_LIMITS.responseBytes) {
-        return failure2("network.body-too-large", "The response is larger than the app allows.");
-      }
-      return {
-        ok: true,
-        value: {
-          status: response.status,
-          headers: Object.fromEntries(
-            Object.entries(response.headers).map(([name, value]) => [name, [value].flat()[0]])
-          ),
-          bodyText: new TextDecoder().decode(response.body)
-        }
-      };
+      return { ok: true, value: response };
     } catch (error62) {
       const code = typeof error62?.code === "string" ? error62.code : "network.transport-error";
       return failure2(code, error62 instanceof Error ? error62.message : "Network request failed.");
     }
   };
+  const send = async (request2, waitForTurn) => {
+    const answer = await load(request2, waitForTurn);
+    return answer.ok ? toTextAnswer(answer.value) : answer;
+  };
+  send.fetchImage = load;
+  return send;
+}
+function toTextAnswer({ status, headers, body, finalUrl }) {
+  if (body.byteLength > RECIPE_LIMITS.responseBytes) {
+    return failure2("network.body-too-large", "The response is larger than the app allows.");
+  }
+  return {
+    ok: true,
+    value: {
+      status,
+      headers: Object.fromEntries(
+        Object.entries(headers).map(([name, value]) => [name, [value].flat()[0]])
+      ),
+      bodyText: new TextDecoder().decode(body),
+      finalUrl
+    }
+  };
+}
+async function createGatewaySend(recipe, { url: url2, accessToken, version: version2, digest, fetchImpl }) {
+  const load = async (request2, operation) => {
+    try {
+      const response = await fetchThroughGateway(
+        { url: url2 },
+        {
+          providerId: recipe.id,
+          ...version2 !== void 0 ? { version: version2 } : {},
+          ...digest !== void 0 ? { digest } : {},
+          operation,
+          targetUrl: request2.url,
+          accessToken,
+          signal: AbortSignal.timeout(request2.timeoutMs),
+          ...fetchImpl !== void 0 ? { fetchImpl } : {}
+        }
+      );
+      const body = new Uint8Array(await response.arrayBuffer());
+      const refusal = gatewayRefusal(response, body);
+      if (refusal !== void 0) {
+        return failure2(`gateway.${refusal}`, `The gateway answered "${refusal}".`);
+      }
+      return {
+        ok: true,
+        value: { status: response.status, headers: Object.fromEntries(response.headers), body }
+      };
+    } catch {
+      return failure2("network.transport-error", "The gateway did not answer.");
+    }
+  };
+  const send = async (request2) => {
+    const answer = await load(request2, request2.operation);
+    return answer.ok ? toTextAnswer(answer.value) : answer;
+  };
+  send.fetchImage = (request2) => load(request2, request2.kind);
+  return send;
+}
+var KNOWN_GATEWAY_ERRORS = /* @__PURE__ */ new Set([
+  "bad_url",
+  "unauthenticated",
+  "not_invited",
+  "session_revoked",
+  "auth_unavailable",
+  "not_configured",
+  "plan_required",
+  "plan_not_found",
+  "plan_mismatch",
+  "plan_denied",
+  "route_disabled",
+  "blocked_address",
+  "redirect_not_allowed",
+  "invalid_redirect",
+  "too_many_redirects",
+  "not_available",
+  "method_not_allowed",
+  "rate_limited",
+  "upstream_error",
+  "upstream_timeout",
+  "body_too_large",
+  "content_type_not_allowed",
+  "budget_reached",
+  "limiter_unavailable",
+  "gateway_unavailable",
+  "gateway_disabled",
+  "policy_unavailable",
+  "plan_verification_failed",
+  "crypto_unsupported",
+  "internal_error"
+]);
+function gatewayRefusal(response, body) {
+  if (response.ok || !response.headers.get("content-type")?.includes("json")) return void 0;
+  try {
+    const { error: error62 } = JSON.parse(new TextDecoder().decode(body));
+    return typeof error62 === "string" && KNOWN_GATEWAY_ERRORS.has(error62) ? error62 : void 0;
+  } catch {
+    return void 0;
+  }
 }
 function requestKey({ operation, stepIndex, method, url: url2, body }) {
   return JSON.stringify([operation, stepIndex, method, url2, body ?? null]);
@@ -34945,15 +35915,15 @@ async function readRegularFile(file2) {
   return readFile(file2, "utf8");
 }
 async function readIndex(directory) {
-  let text;
+  let text2;
   try {
-    text = await readRegularFile(path.join(directory, INDEX_FILE));
+    text2 = await readRegularFile(path.join(directory, INDEX_FILE));
   } catch {
     throw new CommandError(`No recording found in ${directory}. Make one with --record.`);
   }
   let index;
   try {
-    index = JSON.parse(text);
+    index = JSON.parse(text2);
   } catch {
     throw new CommandError(`${path.join(directory, INDEX_FILE)} is not valid JSON.`);
   }
@@ -35023,8 +35993,8 @@ function createReplaySend(directory, index) {
     }
   };
 }
-function plain(text) {
-  return String(text).replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ");
+function plain(text2) {
+  return String(text2).replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ");
 }
 function formatBytes(bytes) {
   return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
@@ -35041,7 +36011,7 @@ function requestLine(report) {
 function operationLines(report) {
   const lines = [];
   if (report.count > 0) {
-    const names = report.results.map(resultLabel).join(" | ");
+    const names = report.results.slice(0, 5).map(resultLabel).join(" | ");
     lines.push(`${report.operation}: ${report.count} found: ${names}`);
   }
   for (const { severity, message } of report.problems) {
@@ -35049,19 +36019,30 @@ function operationLines(report) {
   }
   return lines;
 }
+var CHECK_MARK = { ok: "ok", warning: "LOOK", failed: "FAIL" };
+var checkLine = ({ name, status, message }) => plain(`parity ${name}: ${CHECK_MARK[status]}: ${message}`);
+var withSamples = (report) => ({
+  ...report,
+  operations: report.operations.map((entry) => ({ ...entry, results: entry.results.slice(0, 5) }))
+});
+function gatewayToken() {
+  const token = process.env[GATEWAY_TOKEN]?.trim();
+  if (token) return token;
+  throw new CommandError(`Set ${GATEWAY_TOKEN} to the sign-in token of an invited account.`);
+}
 var VERDICT = {
   pass: "PASS",
   "recipe-problem": "FAIL: the recipe has a problem",
   "site-unreachable": "FAIL: the site could not be reached"
 };
 async function loadRecipe(file2) {
-  let text;
+  let text2;
   try {
-    text = await readFile(file2, "utf8");
+    text2 = await readFile(file2, "utf8");
   } catch {
     throw new CommandError(`Cannot read ${file2}.`);
   }
-  return parseRecipeDocument(text);
+  return parseRecipeDocument(text2);
 }
 async function main(argv, { print = console.log, printError = console.error, transport } = {}) {
   try {
@@ -35082,15 +36063,21 @@ ${VERDICT["recipe-problem"]}`);
     const recipe = parsed.value;
     const recording = command.replay !== void 0 ? await readIndex(command.replay) : void 0;
     if (command.record !== void 0) await checkRecordDirectory(command.record);
-    const source = recording !== void 0 ? createReplaySend(command.replay, recording) : await createLiveSend(recipe.domains, transport);
+    const source = recording !== void 0 ? createReplaySend(command.replay, recording) : command.gateway !== void 0 ? await createGatewaySend(recipe, {
+      url: command.gateway,
+      accessToken: gatewayToken(),
+      version: command.gatewayVersion,
+      digest: command.gatewayDigest,
+      fetchImpl: transport?.fetchImpl
+    }) : transport?.send ?? await createLiveSend(recipe.domains, transport);
     const recorder = command.record !== void 0 ? createRecorder(source) : void 0;
     const say = command.json ? () => void 0 : print;
     say(
-      `${plain(recipe.name)} ${recipe.version}, ${recording !== void 0 ? "from recorded responses" : "live, one request every 2 seconds"}`
+      `${plain(recipe.name)} ${recipe.version}, ${recording !== void 0 ? "from recorded responses" : `live${command.gateway === void 0 ? "" : ` through ${command.gateway}`}, one request every 2 seconds`}`
     );
     const query = command.query ?? recording?.query;
     const operation = command.op ?? recording?.op;
-    const report = await runRecipeTest(recipe, {
+    const options = {
       send: recorder?.send ?? source,
       userAgent: userAgent(),
       ...query !== void 0 ? { query } : {},
@@ -35098,8 +36085,20 @@ ${VERDICT["recipe-problem"]}`);
       ...recording !== void 0 ? { paceMs: 0 } : {},
       ...transport?.paceMs !== void 0 ? { paceMs: transport.paceMs } : {},
       onRequest: (request2) => say(requestLine(request2)),
-      onOperation: (result) => operationLines(result).forEach((line) => say(line))
-    });
+      onOperation: (result) => operationLines(result).forEach((line) => say(line)),
+      ...transport?.gate !== void 0 ? { gate: transport.gate } : {},
+      ...command.gateway !== void 0 ? { surface: "web" } : {}
+    };
+    const checked = command.parity ? await runRecipeParity(recipe, {
+      ...options,
+      fetchImage: source.fetchImage,
+      onCheck: (check2) => say(checkLine(check2))
+    }) : command.image ? await runRecipePageImageCheck(recipe, {
+      ...options,
+      fetchImage: source.fetchImage,
+      onCheck: (check2) => say(checkLine(check2))
+    }) : void 0;
+    const report = checked === void 0 ? await runRecipeTest(recipe, options) : { ...withSamples(checked.test), outcome: checked.outcome, checks: checked.checks };
     let recorded = false;
     if (recorder !== void 0 && report.outcome === "pass") {
       await writeRecording(command.record, recipe, command, recorder.responses);
@@ -35113,9 +36112,10 @@ ${VERDICT["recipe-problem"]}`);
           {
             recipe: { id: recipe.id, name: recipe.name, version: recipe.version },
             mode: live ? "live" : "replay",
+            ...command.gateway !== void 0 ? { via: "gateway" } : {},
             exitCode,
             ...report,
-            ...live ? { note: GATEWAY_NOTE } : {}
+            ...live && command.gateway === void 0 ? { note: GATEWAY_NOTE } : {}
           },
           null,
           2
@@ -35132,7 +36132,7 @@ ${VERDICT["recipe-problem"]}`);
       if (recorded) say(RECORDING_NOTE);
     }
     say(VERDICT[report.outcome]);
-    if (live) say(GATEWAY_NOTE);
+    if (live && command.gateway === void 0) say(GATEWAY_NOTE);
     return exitCode;
   } catch (error62) {
     if (!(error62 instanceof CommandError)) throw error62;
@@ -35149,8 +36149,10 @@ export {
   EXIT,
   GATEWAY_NOTE,
   RECORDING_NOTE,
+  createGatewaySend,
   createLiveSend,
   createRecorder,
   main,
-  parseCommand
+  parseCommand,
+  userAgent
 };

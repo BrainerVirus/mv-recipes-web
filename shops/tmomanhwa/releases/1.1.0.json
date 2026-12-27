@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 2,
+  "id": "tmomanhwa",
+  "name": "TmoManhwa",
+  "version": "1.1.0",
+  "source": "https://tmomanhwa.com",
+  "imageReferer": "origin",
+  "domains": [
+    "tmomanhwa.com",
+    "*.tmomanhwa.com"
+  ],
+  "languages": [
+    "es"
+  ],
+  "contentFlags": {
+    "nsfw": true,
+    "suggestive": true,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseRecent",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "recent": {
+      "operation": "browseRecent"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-accion",
+          "title": "Acción",
+          "genre": "accion"
+        },
+        {
+          "id": "genre-aventura",
+          "title": "Aventura",
+          "genre": "aventura"
+        },
+        {
+          "id": "genre-comedia",
+          "title": "Comedia",
+          "genre": "comedia"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "drama"
+        },
+        {
+          "id": "genre-ecchi",
+          "title": "Ecchi",
+          "genre": "ecchi"
+        },
+        {
+          "id": "genre-fantasia",
+          "title": "Fantasía",
+          "genre": "fantasia"
+        },
+        {
+          "id": "genre-harem",
+          "title": "Harem",
+          "genre": "harem"
+        },
+        {
+          "id": "genre-maduro",
+          "title": "Maduro",
+          "genre": "maduro"
+        },
+        {
+          "id": "genre-misterio",
+          "title": "Misterio",
+          "genre": "misterio"
+        },
+        {
+          "id": "genre-psicologico",
+          "title": "Psicológico",
+          "genre": "psicologico"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "romance"
+        },
+        {
+          "id": "genre-seinen",
+          "title": "Seinen",
+          "genre": "seinen"
+        },
+        {
+          "id": "genre-shoujo",
+          "title": "Shoujo",
+          "genre": "shoujo"
+        },
+        {
+          "id": "genre-smut",
+          "title": "Smut",
+          "genre": "smut"
+        },
+        {
+          "id": "genre-sobrenatural",
+          "title": "Sobrenatural",
+          "genre": "sobrenatural"
+        },
+        {
+          "id": "genre-vida-escolar",
+          "title": "Vida Escolar",
+          "genre": "vida-escolar"
+        },
+        {
+          "id": "genre-yaoi",
+          "title": "Yaoi",
+          "genre": "yaoi"
+        },
+        {
+          "id": "genre-yuri",
+          "title": "Yuri",
+          "genre": "yuri"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/search/?s={query}",
+        "params": {
+          "query": {
+            "type": "string",
+            "required": false,
+            "default": "",
+            "maxLength": 200
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".latest-list > .latest-item",
+      "map": {
+        "mangaId": {
+          "selector": ".mm-name > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".mm-name > a > h3",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.img-latest",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/biblioteca/page/{page}/",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": ".latest-list > .latest-item",
+      "map": {
+        "mangaId": {
+          "selector": ".mm-name > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".mm-name > a > h3",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.img-latest",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/leer-manhwa-18/",
+        "params": {},
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".latest-list > .latest-item",
+      "map": {
+        "mangaId": {
+          "selector": ".mm-name > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".mm-name > a > h3",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.img-latest",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseRecent": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/",
+        "params": {},
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".recently-items .recently-item",
+      "map": {
+        "mangaId": {
+          "selector": ".mm-name > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".mm-name > a > h3",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.img-latest",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseGenre": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/genero/{genre}/page/{page}/",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": ".latest-list > .latest-item",
+      "map": {
+        "mangaId": {
+          "selector": ".mm-name > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".mm-name > a > h3",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.img-latest",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "detail": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/manhwa/{mangaId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "html",
+      "map": {
+        "mangaId": {
+          "selector": "link[rel=\"canonical\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "h1.main-info-title",
+          "transform": "strip-html"
+        },
+        "description": {
+          "selector": ".short-desc-content",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img.img-cover",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "tags": {
+          "selector": "a[rel=\"tag\"]",
+          "transform": "trim"
+        }
+      }
+    },
+    "chapters": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/manhwa/{mangaId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "ul.chapter-list > li",
+      "map": {
+        "chapterId": {
+          "selector": "a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 2
+          }
+        },
+        "title": {
+          "selector": ".chapter-name",
+          "transform": "trim"
+        },
+        "index": {
+          "selector": ".chapter-name",
+          "transform": {
+            "name": "split",
+            "separator": " ",
+            "index": 1
+          }
+        }
+      }
+    },
+    "pages": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://tmomanhwa.com/manhwa/{mangaId}/{chapterId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "imageReferer": "origin",
+      "items": "img.loading[data-src]",
+      "map": {
+        "imageUrl": {
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}

@@ -18,7 +18,7 @@
     "ink": "#1a0b05"
   },
   "publishedAt": "2026-12-20T00:00:00Z",
-  "updatedAt": "2026-12-21T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "channels": {
     "stable": {
       "status": "available",
@@ -26,7 +26,7 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.1"
+      "release": "1.1.0"
     }
   },
   "releases": {
@@ -35,6 +35,14 @@
       "releaseNotes": {
         "en": "Covers load correctly.",
         "es": "Las portadas cargan bien."
+      }
+    },
+    "1.1.0": {
+      "revision": 3,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "Adds newly added, completed, and 20 genre Discover sections.",
+        "es": "Añade secciones de recién añadidos, completados y 20 géneros en Explorar."
       }
     }
   }
