@@ -18,7 +18,7 @@
     "ink": "#0d0918"
   },
   "publishedAt": "2026-12-20T00:00:00Z",
-  "updatedAt": "2026-12-26T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "channels": {
     "stable": {
       "status": "available",
@@ -26,7 +26,7 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.1.0"
+      "release": "1.2.0"
     }
   },
   "releases": {
@@ -43,6 +43,14 @@
       "releaseNotes": {
         "en": "Uses the JSON API for title details and chapter pages so chapters open reliably.",
         "es": "Usa la API JSON para los detalles y páginas de los capítulos para abrirlos sin fallos."
+      }
+    },
+    "1.2.0": {
+      "revision": 3,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "Adds top rated, completed, and 20 genre Discover sections.",
+        "es": "Añade secciones de mejor valorados, completados y 20 géneros en Explorar."
       }
     }
   }

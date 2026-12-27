@@ -676,14 +676,22 @@ function readOnlyGraphqlDocumentProblem(document, operationName) {
   return void 0;
 }
 
-// packages/extensions-sdk/src/recipe/constants.ts
+// packages/extensions-sdk/dist/recipe/constants.js
 var RECIPE_SCHEMA_VERSION = 2;
 var RECIPE_SCHEMA_VERSION_V1 = 1;
 var RECIPE_SUPPORTED_SCHEMA_VERSIONS = [
   RECIPE_SCHEMA_VERSION_V1,
   RECIPE_SCHEMA_VERSION
 ];
-var RECIPE_BROWSE_OPERATIONS = ["browseLatest", "browsePopular"];
+var RECIPE_BROWSE_OPERATIONS = [
+  "browseLatest",
+  "browsePopular",
+  "browseTrending",
+  "browseRecent",
+  "browseTopRated",
+  "browseFinished",
+  "browseGenre"
+];
 var RECIPE_OPERATIONS = [
   "search",
   "detail",
@@ -691,6 +699,9 @@ var RECIPE_OPERATIONS = [
   "pages",
   ...RECIPE_BROWSE_OPERATIONS
 ];
+function isRecipeBrowseOperation(operation) {
+  return RECIPE_BROWSE_OPERATIONS.includes(operation);
+}
 var RECIPE_TRANSFORMS_V1 = [
   "trim",
   "absolute-url",
@@ -788,6 +799,10 @@ var RECIPE_LIMITS = {
   chapterRows: 2e3,
   /** Longest opaque chapter continuation token. */
   continuationLength: 512,
+  /** Most genre items one recipe's `sections.genres` may declare. */
+  genres: 24,
+  /** Longest genre parameter value accepted by `browseGenre`. */
+  genreParamLength: 128,
   /** Longest input string a bounded v2 transform will inspect. */
   transformInputLength: 16 * 1024,
   /** Longest string a bounded v2 transform may produce. */
@@ -815,6 +830,11 @@ var RECIPE_MAP_FIELDS = {
   search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
   browseLatest: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
   browsePopular: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseTrending: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseRecent: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseTopRated: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseFinished: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseGenre: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
   detail: {
     required: ["mangaId", "title"],
     optional: ["description", "coverUrl", "contentRating", "tags"]
@@ -826,36 +846,46 @@ var RECIPE_MAP_FIELDS = {
   pages: { required: ["imageUrl"], optional: [] }
 };
 
-// packages/extensions-sdk/src/recipe/domain.ts
+// packages/extensions-sdk/dist/recipe/domain.js
 import { parse as parseHost } from "tldts";
 function isAsciiLabel(label) {
-  if (label.length === 0 || label.length > 63) return false;
+  if (label.length === 0 || label.length > 63)
+    return false;
   const first = label.charCodeAt(0);
   const last = label.charCodeAt(label.length - 1);
   const isAlnum = (code) => code >= 97 && code <= 122 || code >= 48 && code <= 57;
-  if (!isAlnum(first) || !isAlnum(last)) return false;
+  if (!isAlnum(first) || !isAlnum(last))
+    return false;
   for (let index = 0; index < label.length; index += 1) {
     const code = label.charCodeAt(index);
-    if (isAlnum(code) || code === 45) continue;
+    if (isAlnum(code) || code === 45)
+      continue;
     return false;
   }
   return true;
 }
 function isPublicHostname(raw) {
-  if (raw.length === 0 || raw.length > 253) return false;
-  if (raw.endsWith(".")) return false;
+  if (raw.length === 0 || raw.length > 253)
+    return false;
+  if (raw.endsWith("."))
+    return false;
   const labels = raw.split(".");
-  if (labels.length < 2) return false;
+  if (labels.length < 2)
+    return false;
   for (const label of labels) {
-    if (!isAsciiLabel(label)) return false;
+    if (!isAsciiLabel(label))
+      return false;
   }
   const parsed = parseHost(raw, { allowPrivateDomains: true });
-  if (parsed.isIp === true) return false;
+  if (parsed.isIp === true)
+    return false;
   return parsed.domain !== null;
 }
 function normalizeRecipeDomain(raw) {
-  if (typeof raw !== "string") return { ok: false, reason: "must be a string" };
-  if (raw.trim() !== raw) return { ok: false, reason: "must not have surrounding whitespace" };
+  if (typeof raw !== "string")
+    return { ok: false, reason: "must be a string" };
+  if (raw.trim() !== raw)
+    return { ok: false, reason: "must not have surrounding whitespace" };
   const value = raw.toLowerCase();
   if (value.startsWith("*.")) {
     const base = value.slice(2);
@@ -879,7 +909,7 @@ function isDeclaredRecipeHost(domains, host) {
   return providerDomainsAllowHost(domains, host);
 }
 
-// packages/extensions-sdk/src/recipe/errors.ts
+// packages/extensions-sdk/dist/recipe/errors.js
 var RECIPE_ERROR_CODES = {
   invalid: "extensions.recipe.invalid",
   unsupportedVersion: "extensions.recipe.unsupported_version",
@@ -925,10 +955,10 @@ function recipeError(code, message, details) {
   });
 }
 
-// packages/extensions-sdk/src/recipe/schema.ts
+// packages/extensions-sdk/dist/recipe/schema.js
 import * as z3 from "zod";
 
-// packages/extensions-sdk/src/recipe/path.ts
+// packages/extensions-sdk/dist/recipe/path.js
 function isKeyStart(code) {
   return code >= 65 && code <= 90 || code >= 97 && code <= 122 || code === 95 || code === 36;
 }
@@ -939,13 +969,15 @@ function isDigit2(code) {
   return code >= 48 && code <= 57;
 }
 function parseJsonPath(expression, root) {
-  if (expression.length === 0) return { ok: false, reason: "syntax", at: 0 };
+  if (expression.length === 0)
+    return { ok: false, reason: "syntax", at: 0 };
   if (expression.length > RECIPE_LIMITS.templateLength) {
     return { ok: false, reason: "too_long", at: 0 };
   }
   let index = 0;
   if (root) {
-    if (!expression.startsWith("json")) return { ok: false, reason: "root", at: 0 };
+    if (!expression.startsWith("json"))
+      return { ok: false, reason: "root", at: 0 };
     index = 4;
   }
   const steps = [];
@@ -972,7 +1004,8 @@ function parseJsonPath(expression, root) {
       steps.push({ kind: "key", key: expression.slice(start, index) });
     } else if (code === 91) {
       index += 1;
-      if (index >= expression.length) return { ok: false, reason: "syntax", at: index };
+      if (index >= expression.length)
+        return { ok: false, reason: "syntax", at: index };
       if (expression.charCodeAt(index) === 93) {
         steps.push({ kind: "flatten" });
         index += 1;
@@ -1021,7 +1054,7 @@ function isJsonItemPath(expression) {
   return parseJsonPath(expression, false).ok;
 }
 
-// packages/extensions-sdk/src/recipe/selectors.ts
+// packages/extensions-sdk/dist/recipe/selectors.js
 function isIdentStart(code) {
   return code >= 65 && code <= 90 || code >= 97 && code <= 122 || code === 95 || code === 45;
 }
@@ -1033,7 +1066,8 @@ function isWhitespace2(code) {
 }
 function skipWhitespace2(selector, start) {
   let index = start;
-  while (index < selector.length && isWhitespace2(selector.charCodeAt(index))) index += 1;
+  while (index < selector.length && isWhitespace2(selector.charCodeAt(index)))
+    index += 1;
   return index;
 }
 function readIdent(selector, start) {
@@ -1041,34 +1075,43 @@ function readIdent(selector, start) {
     return { ok: false, at: start };
   }
   let index = start + 1;
-  while (index < selector.length && isIdentPart(selector.charCodeAt(index))) index += 1;
+  while (index < selector.length && isIdentPart(selector.charCodeAt(index)))
+    index += 1;
   return { ok: true, value: selector.slice(start, index).toLowerCase(), next: index };
 }
 function readAttributeValue(selector, start) {
-  if (start >= selector.length) return { ok: false, at: start };
+  if (start >= selector.length)
+    return { ok: false, at: start };
   const quote = selector.charCodeAt(start);
   if (quote === 34 || quote === 39) {
     let index2 = start + 1;
-    while (index2 < selector.length && selector.charCodeAt(index2) !== quote) index2 += 1;
-    if (index2 >= selector.length) return { ok: false, at: start };
+    while (index2 < selector.length && selector.charCodeAt(index2) !== quote)
+      index2 += 1;
+    if (index2 >= selector.length)
+      return { ok: false, at: start };
     return { ok: true, value: selector.slice(start + 1, index2), next: index2 + 1 };
   }
   let index = start;
   while (index < selector.length && !isWhitespace2(selector.charCodeAt(index)) && selector.charCodeAt(index) !== 93) {
     index += 1;
   }
-  if (index === start) return { ok: false, at: start };
+  if (index === start)
+    return { ok: false, at: start };
   return { ok: true, value: selector.slice(start, index), next: index };
 }
 function parseNthFormula(raw) {
   let formula = "";
   for (let index = 0; index < raw.length; index += 1) {
     const code = raw.charCodeAt(index);
-    if (!isWhitespace2(code)) formula += raw.charAt(index).toLowerCase();
+    if (!isWhitespace2(code))
+      formula += raw.charAt(index).toLowerCase();
   }
-  if (formula.length === 0) return void 0;
-  if (formula === "odd") return { kind: "odd" };
-  if (formula === "even") return { kind: "even" };
+  if (formula.length === 0)
+    return void 0;
+  if (formula === "odd")
+    return { kind: "odd" };
+  if (formula === "even")
+    return { kind: "even" };
   let allDigits = true;
   for (let index = 0; index < formula.length; index += 1) {
     const code = formula.charCodeAt(index);
@@ -1078,45 +1121,59 @@ function parseNthFormula(raw) {
     }
   }
   if (allDigits) {
-    if (formula.length > 9) return void 0;
+    if (formula.length > 9)
+      return void 0;
     const index = Number(formula);
-    if (!Number.isSafeInteger(index) || index < 1) return void 0;
+    if (!Number.isSafeInteger(index) || index < 1)
+      return void 0;
     return { kind: "index", index };
   }
   const nIndex = formula.indexOf("n");
-  if (nIndex < 0 || formula.indexOf("n", nIndex + 1) >= 0) return void 0;
+  if (nIndex < 0 || formula.indexOf("n", nIndex + 1) >= 0)
+    return void 0;
   const aText = formula.slice(0, nIndex);
   const bText = formula.slice(nIndex + 1);
   let a;
-  if (aText === "" || aText === "+") a = 1;
-  else if (aText === "-") a = -1;
+  if (aText === "" || aText === "+")
+    a = 1;
+  else if (aText === "-")
+    a = -1;
   else {
-    if (aText.length > 5) return void 0;
+    if (aText.length > 5)
+      return void 0;
     const digits = aText.startsWith("+") || aText.startsWith("-") ? aText.slice(1) : aText;
-    if (digits.length === 0) return void 0;
+    if (digits.length === 0)
+      return void 0;
     for (let index = 0; index < digits.length; index += 1) {
       const code = digits.charCodeAt(index);
-      if (code < 48 || code > 57) return void 0;
+      if (code < 48 || code > 57)
+        return void 0;
     }
     a = Number(aText);
-    if (!Number.isSafeInteger(a) || a === 0) return void 0;
+    if (!Number.isSafeInteger(a) || a === 0)
+      return void 0;
   }
   let b = 0;
   if (bText.length > 0) {
-    if (bText.charCodeAt(0) !== 43 && bText.charCodeAt(0) !== 45) return void 0;
-    if (bText.length > 6) return void 0;
+    if (bText.charCodeAt(0) !== 43 && bText.charCodeAt(0) !== 45)
+      return void 0;
+    if (bText.length > 6)
+      return void 0;
     for (let index = 1; index < bText.length; index += 1) {
       const code = bText.charCodeAt(index);
-      if (code < 48 || code > 57) return void 0;
+      if (code < 48 || code > 57)
+        return void 0;
     }
     b = Number(bText);
-    if (!Number.isSafeInteger(b)) return void 0;
+    if (!Number.isSafeInteger(b))
+      return void 0;
   }
   return { kind: "anb", a, b };
 }
 function parseRestrictedCompound(selector, start, state) {
   const parsed = parseCompound(selector, start, state, false);
-  if (!parsed.ok) return parsed;
+  if (!parsed.ok)
+    return parsed;
   if (parsed.compound.tag === null && parsed.compound.id === null && parsed.compound.classes.length === 0 && parsed.compound.attributes.length === 0) {
     return { ok: false, reason: "empty pseudo-class argument", at: start };
   }
@@ -1158,7 +1215,8 @@ function readContainsArgument(selector, start) {
     return { ok: false, reason: "unterminated :contains argument", at: start };
   }
   let index = start;
-  while (index < selector.length && selector.charCodeAt(index) !== 41) index += 1;
+  while (index < selector.length && selector.charCodeAt(index) !== 41)
+    index += 1;
   if (index >= selector.length) {
     return { ok: false, reason: "unterminated :contains argument", at: start };
   }
@@ -1173,7 +1231,8 @@ function parsePseudo(selector, start, state) {
     return { ok: false, reason: "unsupported selector syntax", at: start };
   }
   const ident = readIdent(selector, start + 1);
-  if (!ident.ok) return { ok: false, reason: "invalid pseudo-class", at: ident.at };
+  if (!ident.ok)
+    return { ok: false, reason: "invalid pseudo-class", at: ident.at };
   let index = ident.next;
   if (index >= selector.length || selector.charCodeAt(index) !== 40) {
     return { ok: false, reason: "pseudo-class requires parentheses", at: index };
@@ -1183,7 +1242,8 @@ function parsePseudo(selector, start, state) {
   let pseudo;
   if (ident.value === "not") {
     const inner = parseRestrictedCompound(selector, index, state);
-    if (!inner.ok) return inner;
+    if (!inner.ok)
+      return inner;
     index = skipWhitespace2(selector, inner.next);
     if (index >= selector.length || selector.charCodeAt(index) !== 41) {
       return { ok: false, reason: "unterminated :not argument", at: index };
@@ -1192,7 +1252,8 @@ function parsePseudo(selector, start, state) {
     pseudo = { kind: "not", compound: inner.compound };
   } else if (ident.value === "has") {
     const inner = parseRestrictedCompound(selector, index, state);
-    if (!inner.ok) return inner;
+    if (!inner.ok)
+      return inner;
     index = skipWhitespace2(selector, inner.next);
     if (index >= selector.length || selector.charCodeAt(index) !== 41) {
       return { ok: false, reason: "unterminated :has argument", at: index };
@@ -1212,7 +1273,8 @@ function parsePseudo(selector, start, state) {
     pseudo = { kind: "nth-child", formula };
   } else if (ident.value === "contains") {
     const argument = readContainsArgument(selector, index);
-    if (!argument.ok) return argument;
+    if (!argument.ok)
+      return argument;
     index = argument.next;
     pseudo = { kind: "contains", text: argument.text };
   } else {
@@ -1238,7 +1300,8 @@ function parseCompound(selector, start, state, allowPseudos) {
     index += 1;
   } else if (isIdentStart(code)) {
     const ident = readIdent(selector, index);
-    if (!ident.ok) return { ok: false, reason: "invalid tag name", at: ident.at };
+    if (!ident.ok)
+      return { ok: false, reason: "invalid tag name", at: ident.at };
     tag = ident.value;
     index = ident.next;
   }
@@ -1246,9 +1309,12 @@ function parseCompound(selector, start, state, allowPseudos) {
     const marker = selector.charCodeAt(index);
     if (marker === 46 || marker === 35) {
       const ident = readIdent(selector, index + 1);
-      if (!ident.ok) return { ok: false, reason: "invalid class or id", at: ident.at };
-      if (marker === 46) classes.push(ident.value);
-      else id = ident.value;
+      if (!ident.ok)
+        return { ok: false, reason: "invalid class or id", at: ident.at };
+      if (marker === 46)
+        classes.push(ident.value);
+      else
+        id = ident.value;
       index = ident.next;
       continue;
     }
@@ -1256,7 +1322,8 @@ function parseCompound(selector, start, state, allowPseudos) {
       index += 1;
       index = skipWhitespace2(selector, index);
       const name = readIdent(selector, index);
-      if (!name.ok) return { ok: false, reason: "invalid attribute name", at: name.at };
+      if (!name.ok)
+        return { ok: false, reason: "invalid attribute name", at: name.at };
       index = skipWhitespace2(selector, name.next);
       if (index >= selector.length) {
         return { ok: false, reason: "unterminated attribute selector", at: index };
@@ -1279,7 +1346,8 @@ function parseCompound(selector, start, state, allowPseudos) {
       }
       index = skipWhitespace2(selector, index);
       const value = readAttributeValue(selector, index);
-      if (!value.ok) return { ok: false, reason: "invalid attribute value", at: value.at };
+      if (!value.ok)
+        return { ok: false, reason: "invalid attribute value", at: value.at };
       index = skipWhitespace2(selector, value.next);
       if (index >= selector.length || selector.charCodeAt(index) !== 93) {
         return { ok: false, reason: "unterminated attribute selector", at: index };
@@ -1293,7 +1361,8 @@ function parseCompound(selector, start, state, allowPseudos) {
         return { ok: false, reason: "unsupported selector syntax", at: index };
       }
       const pseudo = parsePseudo(selector, index, state);
-      if (!pseudo.ok) return pseudo;
+      if (!pseudo.ok)
+        return pseudo;
       compoundPseudos += 1;
       if (compoundPseudos > RECIPE_LIMITS.selectorPseudosPerCompound) {
         return { ok: false, reason: "compound has too many pseudo-classes", at: index };
@@ -1314,7 +1383,8 @@ function parseCompound(selector, start, state, allowPseudos) {
   };
 }
 function parseSelector(selector, options = {}) {
-  if (selector.length === 0) return { ok: false, reason: "empty selector", at: 0 };
+  if (selector.length === 0)
+    return { ok: false, reason: "empty selector", at: 0 };
   if (selector.length > RECIPE_LIMITS.selectorLength) {
     return { ok: false, reason: "selector too long", at: 0 };
   }
@@ -1326,12 +1396,14 @@ function parseSelector(selector, options = {}) {
   let steps = 0;
   while (index < selector.length) {
     index = skipWhitespace2(selector, index);
-    if (index >= selector.length) break;
+    if (index >= selector.length)
+      break;
     if (selector.charCodeAt(index) === 44) {
       return { ok: false, reason: "empty selector group", at: index };
     }
     const compound = parseCompound(selector, index, state, true);
-    if (!compound.ok) return compound;
+    if (!compound.ok)
+      return compound;
     compounds.push(compound.compound);
     steps += 1;
     if (steps > RECIPE_LIMITS.selectorSteps) {
@@ -1341,7 +1413,8 @@ function parseSelector(selector, options = {}) {
     const beforeWhitespace = index;
     index = skipWhitespace2(selector, index);
     const hadWhitespace = index > beforeWhitespace;
-    if (index >= selector.length) break;
+    if (index >= selector.length)
+      break;
     const code = selector.charCodeAt(index);
     if (code === 44) {
       groups.push({ compounds, combinators });
@@ -1353,19 +1426,22 @@ function parseSelector(selector, options = {}) {
     if (code === 62) {
       combinators.push("child");
       index = skipWhitespace2(selector, index + 1);
-      if (index >= selector.length) return { ok: false, reason: "dangling combinator", at: index };
+      if (index >= selector.length)
+        return { ok: false, reason: "dangling combinator", at: index };
       continue;
     }
     if (state.extended && code === 43) {
       combinators.push("adjacent");
       index = skipWhitespace2(selector, index + 1);
-      if (index >= selector.length) return { ok: false, reason: "dangling combinator", at: index };
+      if (index >= selector.length)
+        return { ok: false, reason: "dangling combinator", at: index };
       continue;
     }
     if (state.extended && code === 126) {
       combinators.push("sibling");
       index = skipWhitespace2(selector, index + 1);
-      if (index >= selector.length) return { ok: false, reason: "dangling combinator", at: index };
+      if (index >= selector.length)
+        return { ok: false, reason: "dangling combinator", at: index };
       continue;
     }
     if (hadWhitespace) {
@@ -1374,12 +1450,13 @@ function parseSelector(selector, options = {}) {
     }
     return { ok: false, reason: "unsupported selector syntax", at: index };
   }
-  if (compounds.length === 0) return { ok: false, reason: "empty selector", at: index };
+  if (compounds.length === 0)
+    return { ok: false, reason: "empty selector", at: index };
   groups.push({ compounds, combinators });
   return { ok: true, groups };
 }
 
-// packages/extensions-sdk/src/recipe/template.ts
+// packages/extensions-sdk/dist/recipe/template.js
 function isParamStart(code) {
   return code >= 65 && code <= 90 || code >= 97 && code <= 122 || code === 95;
 }
@@ -1394,15 +1471,19 @@ function parseTemplate(template) {
     const open = template.indexOf("{", index);
     if (open < 0) {
       const stray2 = template.indexOf("}", index);
-      if (stray2 >= 0) return { ok: false, reason: "stray }", at: stray2 };
+      if (stray2 >= 0)
+        return { ok: false, reason: "stray }", at: stray2 };
       break;
     }
     const stray = template.indexOf("}", index);
-    if (stray >= 0 && stray < open) return { ok: false, reason: "stray }", at: stray };
+    if (stray >= 0 && stray < open)
+      return { ok: false, reason: "stray }", at: stray };
     const close = template.indexOf("}", open + 1);
-    if (close < 0) return { ok: false, reason: "unterminated {", at: open };
+    if (close < 0)
+      return { ok: false, reason: "unterminated {", at: open };
     const name = template.slice(open + 1, close);
-    if (name.length === 0) return { ok: false, reason: "empty placeholder", at: open };
+    if (name.length === 0)
+      return { ok: false, reason: "empty placeholder", at: open };
     if (!isParamStart(name.charCodeAt(0))) {
       return { ok: false, reason: "placeholder must start with a letter or _", at: open + 1 };
     }
@@ -1411,7 +1492,8 @@ function parseTemplate(template) {
         return { ok: false, reason: "placeholder has an invalid character", at: open + 1 + offset };
       }
     }
-    if (name.includes("{")) return { ok: false, reason: "nested {", at: open };
+    if (name.includes("{"))
+      return { ok: false, reason: "nested {", at: open };
     if (!seen.has(name)) {
       seen.add(name);
       names.push(name);
@@ -1421,7 +1503,7 @@ function parseTemplate(template) {
   return { ok: true, names };
 }
 
-// packages/extensions-sdk/src/recipe/step-ref.ts
+// packages/extensions-sdk/dist/recipe/step-ref.js
 var STEP_REF = /^\$\{step([0-9]{1,3})\.body\.([^{}]+)\}$/;
 function parseRecipeStepRef(value) {
   const match = STEP_REF.exec(value);
@@ -1449,7 +1531,7 @@ function parseRecipeStepRef(value) {
   return { ok: true, stepIndex, path };
 }
 
-// packages/extensions-sdk/src/recipe/schema.ts
+// packages/extensions-sdk/dist/recipe/schema.js
 var httpsUrlSchema = z3.url({
   protocol: /^https$/,
   error: "must be an https URL"
@@ -1493,25 +1575,21 @@ var transformDescriptorV2Schema = z3.union([
   })
 ]);
 var transformSchemaV2 = z3.union([transformNameV2Schema, transformDescriptorV2Schema]);
-var paramNameSchema = z3.string().min(1).max(64).refine(
-  (name) => {
-    const parsed = parseTemplate(`{${name}}`);
-    return parsed.ok && parsed.names.length === 1 && parsed.names[0] === name;
-  },
-  { error: "must be a placeholder name (letters, digits and _, starting with a letter or _)" }
-);
-var contextNameSchema = z3.string().min(1).max(32).refine(
-  (name) => {
-    const parsed = parseTemplate(`{${name}}`);
-    return parsed.ok && parsed.names.length === 1 && parsed.names[0] === name;
-  },
-  { error: "must be a placeholder name (letters, digits and _, starting with a letter or _)" }
-);
+var paramNameSchema = z3.string().min(1).max(64).refine((name) => {
+  const parsed = parseTemplate(`{${name}}`);
+  return parsed.ok && parsed.names.length === 1 && parsed.names[0] === name;
+}, { error: "must be a placeholder name (letters, digits and _, starting with a letter or _)" });
+var contextNameSchema = z3.string().min(1).max(32).refine((name) => {
+  const parsed = parseTemplate(`{${name}}`);
+  return parsed.ok && parsed.names.length === 1 && parsed.names[0] === name;
+}, { error: "must be a placeholder name (letters, digits and _, starting with a letter or _)" });
 function isAllDigits(value) {
-  if (value.length === 0) return false;
+  if (value.length === 0)
+    return false;
   for (let index = 0; index < value.length; index += 1) {
     const code = value.charCodeAt(index);
-    if (code < 48 || code > 57) return false;
+    if (code < 48 || code > 57)
+      return false;
   }
   return true;
 }
@@ -1520,7 +1598,8 @@ function isSemver(value) {
   return parts.length === 3 && parts.every(isAllDigits);
 }
 function isSlug(value) {
-  if (value.length === 0 || value.length > 64) return false;
+  if (value.length === 0 || value.length > 64)
+    return false;
   let previousHyphen = true;
   for (let index = 0; index < value.length; index += 1) {
     const code = value.charCodeAt(index);
@@ -1625,7 +1704,8 @@ var paramSpecSchemaV2 = z3.strictObject({
       });
     }
   }
-  if (spec.from === void 0) return;
+  if (spec.from === void 0)
+    return;
   const ref = parseRecipeStepRef(spec.from);
   if (!ref.ok) {
     ctx.addIssue({ code: "custom", message: ref.reason, path: ["from"] });
@@ -1675,7 +1755,8 @@ var headersSchema = z3.record(z3.string(), z3.string().max(RECIPE_LIMITS.headerL
     let hasControl = false;
     for (let index = 0; index < value.length; index += 1) {
       const code = value.charCodeAt(index);
-      if (code < 32 || code === 127) hasControl = true;
+      if (code < 32 || code === 127)
+        hasControl = true;
     }
     if (hasControl) {
       ctx.addIssue({
@@ -1845,12 +1926,7 @@ function refineRequestV2(request, ctx) {
   }
   if (body !== void 0) {
     if (body.kind === "graphql") {
-      checkBodyValueParams(
-        body.variables ?? {},
-        request.params,
-        ctx,
-        ["body", "variables"]
-      );
+      checkBodyValueParams(body.variables ?? {}, request.params, ctx, ["body", "variables"]);
     } else {
       checkBodyValueParams(body.fields, request.params, ctx, [
         "body",
@@ -2044,6 +2120,32 @@ var operationV2Schema = z3.discriminatedUnion("response", [
   jsonOperationV2Schema,
   htmlOperationV2Schema
 ]);
+var GENRE_SECTION_ID_PATTERN = /^genre-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+function isSafeRecipeGenreValue(value) {
+  if (value.length === 0 || value.length > RECIPE_LIMITS.genreParamLength)
+    return false;
+  if (value.trim() !== value)
+    return false;
+  if (value === "." || value === ".." || value.includes(".."))
+    return false;
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const char = value[index];
+    if (code <= 31 || code === 127 || char === "/" || char === "\\" || char === "?" || char === "#" || char === "&" || char === ";" || char === "@" || char === "%" || char === ":") {
+      return false;
+    }
+  }
+  return true;
+}
+var genreSectionItemSchema = z3.strictObject({
+  id: z3.string({ error: "genre id must be a string" }).min(1).max(64).refine((value) => GENRE_SECTION_ID_PATTERN.test(value), {
+    error: "genre id must be a lowercase slug starting with genre- (for example genre-action)"
+  }),
+  title: z3.string({ error: "genre title must be a string" }).min(1).max(80),
+  genre: z3.string({ error: "genre param value must be a string" }).min(1).max(RECIPE_LIMITS.genreParamLength).refine(isSafeRecipeGenreValue, {
+    error: "genre value must not contain slashes, backslashes, URL delimiters, percent signs, control characters or dot segments"
+  })
+});
 var sectionsSchema = z3.strictObject({
   latest: z3.strictObject({
     operation: z3.literal("browseLatest", {
@@ -2053,6 +2155,47 @@ var sectionsSchema = z3.strictObject({
   popular: z3.strictObject({
     operation: z3.literal("browsePopular", {
       error: "popular must reference the browsePopular operation"
+    })
+  }).optional(),
+  trending: z3.strictObject({
+    operation: z3.literal("browseTrending", {
+      error: "trending must reference the browseTrending operation"
+    })
+  }).optional(),
+  recent: z3.strictObject({
+    operation: z3.literal("browseRecent", {
+      error: "recent must reference the browseRecent operation"
+    })
+  }).optional(),
+  topRated: z3.strictObject({
+    operation: z3.literal("browseTopRated", {
+      error: "topRated must reference the browseTopRated operation"
+    })
+  }).optional(),
+  finished: z3.strictObject({
+    operation: z3.literal("browseFinished", {
+      error: "finished must reference the browseFinished operation"
+    })
+  }).optional(),
+  genres: z3.strictObject({
+    operation: z3.literal("browseGenre", {
+      error: "genres must reference the browseGenre operation"
+    }),
+    items: z3.array(genreSectionItemSchema, { error: "genres.items must be an array" }).min(1, { error: "genres.items must not be empty" }).max(RECIPE_LIMITS.genres, {
+      error: `genres.items may declare at most ${RECIPE_LIMITS.genres} entries`
+    }).superRefine((items, ctx) => {
+      const seen = /* @__PURE__ */ new Set();
+      items.forEach((item, index) => {
+        if (seen.has(item.id)) {
+          ctx.addIssue({
+            code: "custom",
+            message: `duplicate genre id "${item.id}"`,
+            path: [index, "id"]
+          });
+          return;
+        }
+        seen.add(item.id);
+      });
     })
   }).optional()
 });
@@ -2079,7 +2222,8 @@ function checkMapOperation(ctx, operation, op) {
   if (op.response === "json") {
     const contextKeys = new Set(Object.keys(op.context ?? {}));
     for (const [key, entry] of Object.entries(op.map)) {
-      if (typeof entry === "string" || !("template" in entry)) continue;
+      if (typeof entry === "string" || !("template" in entry))
+        continue;
       const parsed = parseTemplate(entry.template);
       if (!parsed.ok) {
         addOperationIssue(ctx, operation, parsed.reason, ["map", key, "template"]);
@@ -2087,25 +2231,23 @@ function checkMapOperation(ctx, operation, op) {
       }
       for (const name of parsed.names) {
         if (name !== "item" && !contextKeys.has(name)) {
-          addOperationIssue(
-            ctx,
-            operation,
-            `template placeholder {${name}} is not "item" or a declared context entry`,
-            ["map", key, "template"]
-          );
+          addOperationIssue(ctx, operation, `template placeholder {${name}} is not "item" or a declared context entry`, ["map", key, "template"]);
         }
       }
     }
   }
 }
 function checkScoreScale(ctx, operation, op) {
-  if (op.scoreScale === void 0 || "communityScore" in op.map) return;
+  if (op.scoreScale === void 0 || "communityScore" in op.map)
+    return;
   addOperationIssue(ctx, operation, "scoreScale needs a communityScore map field", ["scoreScale"]);
 }
 function checkPaginationOperation(ctx, operation, op, declared) {
   const pagination = op.pagination;
-  if (pagination === void 0) return;
-  if (declared === void 0) return;
+  if (pagination === void 0)
+    return;
+  if (declared === void 0)
+    return;
   const requireParam = (name, expected) => {
     const spec = declared[name];
     if (spec === void 0) {
@@ -2122,7 +2264,8 @@ function checkPaginationOperation(ctx, operation, op, declared) {
   };
   if (pagination.mode === "page") {
     requireParam(pagination.pageParam, "integer");
-    if (pagination.limitParam !== void 0) requireParam(pagination.limitParam, "integer");
+    if (pagination.limitParam !== void 0)
+      requireParam(pagination.limitParam, "integer");
     return;
   }
   if (pagination.mode === "offset") {
@@ -2143,13 +2286,8 @@ function checkOperation(ctx, operation, op, domains) {
   if (explicitSteps === void 0 && singleRequest === void 0) {
     addOperationIssue(ctx, operation, "an operation needs a request or steps", ["request"]);
   }
-  if ((operation === "browseLatest" || operation === "browsePopular") && explicitSteps !== void 0) {
-    addOperationIssue(
-      ctx,
-      operation,
-      "browse operations are single-request and cannot declare steps",
-      ["steps"]
-    );
+  if (isRecipeBrowseOperation(operation) && explicitSteps !== void 0) {
+    addOperationIssue(ctx, operation, "browse operations are single-request and cannot declare steps", ["steps"]);
   }
   const steps = explicitSteps !== void 0 ? explicitSteps.map((step, index) => ({
     request: step,
@@ -2158,8 +2296,36 @@ function checkOperation(ctx, operation, op, domains) {
   })) : singleRequest !== void 0 ? [{ request: singleRequest, index: 0, explicit: false }] : [];
   const finalStep = steps[steps.length - 1];
   checkPaginationOperation(ctx, operation, op, finalStep?.request.params);
-  if ((operation === "browseLatest" || operation === "browsePopular") && steps.length > 0 && steps[0].request.method !== "GET") {
+  if (isRecipeBrowseOperation(operation) && steps.length > 0 && steps[0].request.method !== "GET") {
     addOperationIssue(ctx, operation, "browse operations must use GET", ["request", "method"]);
+  }
+  if (operation === "browseGenre" && steps.length > 0) {
+    const genreParam = steps[0].request.params["genre"];
+    if (genreParam === void 0) {
+      addOperationIssue(ctx, operation, 'browseGenre must declare a string "genre" param', [
+        "request",
+        "params",
+        "genre"
+      ]);
+    } else if (genreParam.type !== "string") {
+      addOperationIssue(ctx, operation, 'browseGenre "genre" param must be a string', [
+        "request",
+        "params",
+        "genre",
+        "type"
+      ]);
+    } else {
+      if (typeof genreParam.default === "string" && !isSafeRecipeGenreValue(genreParam.default)) {
+        addOperationIssue(ctx, operation, 'browseGenre "genre" default must be a safe genre value', ["request", "params", "genre", "default"]);
+      }
+      if (genreParam.enum !== void 0) {
+        genreParam.enum.forEach((entry, index) => {
+          if (typeof entry === "string" && !isSafeRecipeGenreValue(entry)) {
+            addOperationIssue(ctx, operation, 'browseGenre "genre" enum entries must be safe genre values', ["request", "params", "genre", "enum", index]);
+          }
+        });
+      }
+    }
   }
   if (op.baseUrl !== void 0) {
     if (!URL.canParse(op.baseUrl)) {
@@ -2198,61 +2364,37 @@ function checkOperation(ctx, operation, op, domains) {
         if (typeof from === "string") {
           const ref = parseRecipeStepRef(from);
           if (ref.ok && ref.stepIndex >= step.index) {
-            addOperationIssue(
-              ctx,
-              operation,
-              `param "${name}" must reference an earlier declared step (no self or forward references)`,
-              step.explicit ? ["steps", step.index, "params", name, "from"] : ["request", "params", name, "from"]
-            );
+            addOperationIssue(ctx, operation, `param "${name}" must reference an earlier declared step (no self or forward references)`, step.explicit ? ["steps", step.index, "params", name, "from"] : ["request", "params", name, "from"]);
           }
         }
         if (!parsed.names.includes(name) && !derived.has(name)) {
-          addOperationIssue(
-            ctx,
-            operation,
-            `declared param "${name}" is not used in the url template`,
-            step.explicit ? ["steps", step.index, "params", name] : ["request", "params", name]
-          );
+          addOperationIssue(ctx, operation, `declared param "${name}" is not used in the url template`, step.explicit ? ["steps", step.index, "params", name] : ["request", "params", name]);
         }
       }
     }
     if (parsed.ok && parsed.names.length === 0 && URL.canParse(step.request.url)) {
       const host = new URL(step.request.url).hostname;
       if (!isDeclaredRecipeHost(domains, host)) {
-        addOperationIssue(
-          ctx,
-          operation,
-          `request host "${host}" is not in domains`,
-          step.explicit ? ["steps", step.index, "url"] : ["request", "url"]
-        );
+        addOperationIssue(ctx, operation, `request host "${host}" is not in domains`, step.explicit ? ["steps", step.index, "url"] : ["request", "url"]);
       }
     }
   }
 }
 function checkLanguagePlanFor(ctx, operation, plan, request, path) {
-  if (plan === void 0 || plan.mode === "none") return;
+  if (plan === void 0 || plan.mode === "none")
+    return;
   if (plan.mode === "full-feed") {
     if (operation !== "chapters") {
       addOperationIssue(ctx, operation, "full-feed is only supported for chapters", path);
       return;
     }
     if (plan.localFilter === void 0) {
-      addOperationIssue(
-        ctx,
-        operation,
-        "a full-feed chapters operation must declare localFilter: chapter-language",
-        path
-      );
+      addOperationIssue(ctx, operation, "a full-feed chapters operation must declare localFilter: chapter-language", path);
     }
     return;
   }
   if (Object.prototype.hasOwnProperty.call(request.params, plan.queryParam)) {
-    addOperationIssue(
-      ctx,
-      operation,
-      `language query param "${plan.queryParam}" is also a declared request param`,
-      [...path, "queryParam"]
-    );
+    addOperationIssue(ctx, operation, `language query param "${plan.queryParam}" is also a declared request param`, [...path, "queryParam"]);
     return;
   }
   const queryStart = request.url.indexOf("?");
@@ -2261,12 +2403,7 @@ function checkLanguagePlanFor(ctx, operation, plan, request, path) {
     const names = new URLSearchParams(query).keys();
     for (const name of names) {
       if (name === plan.queryParam) {
-        addOperationIssue(
-          ctx,
-          operation,
-          `language query param "${plan.queryParam}" already appears in the URL template`,
-          [...path, "queryParam"]
-        );
+        addOperationIssue(ctx, operation, `language query param "${plan.queryParam}" already appears in the URL template`, [...path, "queryParam"]);
         return;
       }
     }
@@ -2286,12 +2423,7 @@ function checkLanguagePlan(ctx, operation, op) {
     }
     if (op.language !== void 0) {
       if (op.steps[last]?.language !== void 0) {
-        addOperationIssue(
-          ctx,
-          operation,
-          "language is already declared by the final step; declare it once",
-          ["language"]
-        );
+        addOperationIssue(ctx, operation, "language is already declared by the final step; declare it once", ["language"]);
       } else {
         const { ...finalRequest } = op.steps[last];
         checkLanguagePlanFor(ctx, operation, op.language, finalRequest, [
@@ -2301,7 +2433,8 @@ function checkLanguagePlan(ctx, operation, op) {
     }
     return;
   }
-  if (op.request === void 0) return;
+  if (op.request === void 0)
+    return;
   checkLanguagePlanFor(ctx, operation, op.language, op.request, ["language"]);
 }
 var operationsSchema = z3.strictObject({
@@ -2316,13 +2449,15 @@ var operationsV2Schema = z3.strictObject({
   chapters: operationV2Schema.optional(),
   pages: operationV2Schema.optional(),
   browseLatest: operationV2Schema.optional(),
-  browsePopular: operationV2Schema.optional()
+  browsePopular: operationV2Schema.optional(),
+  browseTrending: operationV2Schema.optional(),
+  browseRecent: operationV2Schema.optional(),
+  browseTopRated: operationV2Schema.optional(),
+  browseFinished: operationV2Schema.optional(),
+  browseGenre: operationV2Schema.optional()
 });
 var LANGUAGE_SYNTAX = /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/;
-var languageAliasesSchema = z3.record(
-  z3.string().min(1).max(MAX_LANGUAGE_TAG_LENGTH),
-  z3.string().min(1).max(MAX_LANGUAGE_TAG_LENGTH)
-).superRefine((aliases, ctx) => {
+var languageAliasesSchema = z3.record(z3.string().min(1).max(MAX_LANGUAGE_TAG_LENGTH), z3.string().min(1).max(MAX_LANGUAGE_TAG_LENGTH)).superRefine((aliases, ctx) => {
   const entries = Object.entries(aliases);
   if (entries.length > 32) {
     ctx.addIssue({ code: "custom", message: "languageAliases has too many entries" });
@@ -2449,7 +2584,8 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
   }
   for (const name of operationNames) {
     const operation = recipe.operations[name];
-    if (operation === void 0) continue;
+    if (operation === void 0)
+      continue;
     checkOperation(ctx, name, operation, recipe.domains);
     if (languagePlan) {
       checkLanguagePlan(ctx, name, operation);
@@ -2465,7 +2601,8 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
   if (languagePlan && recipe.sections !== void 0) {
     const sectionOperation = (section) => {
       const reference = recipe.sections?.[section]?.operation;
-      if (reference === void 0) return;
+      if (reference === void 0)
+        return;
       if (recipe.operations[reference] === void 0 || !declared.has(reference)) {
         ctx.addIssue({
           code: "custom",
@@ -2476,6 +2613,49 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
     };
     sectionOperation("latest");
     sectionOperation("popular");
+    sectionOperation("trending");
+    sectionOperation("recent");
+    sectionOperation("topRated");
+    sectionOperation("finished");
+    const genresSection = recipe.sections.genres;
+    if (genresSection !== void 0) {
+      const reference = genresSection.operation;
+      const genreOp = recipe.operations[reference];
+      if (genreOp === void 0 || !declared.has(reference)) {
+        ctx.addIssue({
+          code: "custom",
+          message: `section "genres" references an undeclared operation "${reference}"`,
+          path: ["sections", "genres", "operation"]
+        });
+      } else {
+        const genreSpec = genreOp.request?.params["genre"];
+        if (genreSpec !== void 0 && genreSpec.type === "string") {
+          genresSection.items.forEach((item, index) => {
+            if (genreSpec.minLength !== void 0 && item.genre.length < genreSpec.minLength) {
+              ctx.addIssue({
+                code: "custom",
+                message: `genre "${item.id}" value is shorter than browseGenre genre minLength`,
+                path: ["sections", "genres", "items", index, "genre"]
+              });
+            }
+            if (genreSpec.maxLength !== void 0 && item.genre.length > genreSpec.maxLength) {
+              ctx.addIssue({
+                code: "custom",
+                message: `genre "${item.id}" value exceeds browseGenre genre maxLength`,
+                path: ["sections", "genres", "items", index, "genre"]
+              });
+            }
+            if (genreSpec.enum !== void 0 && !genreSpec.enum.includes(item.genre)) {
+              ctx.addIssue({
+                code: "custom",
+                message: `genre "${item.id}" value "${item.genre}" is not in browseGenre genre enum`,
+                path: ["sections", "genres", "items", index, "genre"]
+              });
+            }
+          });
+        }
+      }
+    }
   }
 }
 var recipeDocumentV1Schema = z3.strictObject({
@@ -2506,10 +2686,12 @@ function estimateDocumentBytes(value) {
     } else if (entry === null || typeof entry === "number" || typeof entry === "boolean") {
       bytes += 8;
     } else if (typeof entry === "object") {
-      if (seen.has(entry)) return "cycle";
+      if (seen.has(entry))
+        return "cycle";
       seen.add(entry);
       if (Array.isArray(entry)) {
-        for (const item of entry) stack.push(item);
+        for (const item of entry)
+          stack.push(item);
       } else {
         for (const [key, item] of Object.entries(entry)) {
           bytes += utf8ByteLength(key) + 4;
@@ -2519,7 +2701,8 @@ function estimateDocumentBytes(value) {
     } else {
       bytes += 8;
     }
-    if (bytes > RECIPE_LIMITS.documentBytes) return bytes;
+    if (bytes > RECIPE_LIMITS.documentBytes)
+      return bytes;
   }
   return bytes;
 }
@@ -2527,7 +2710,8 @@ function flattenIssues(issues) {
   const out = [];
   for (const issue of issues) {
     if (issue.code === "invalid_union") {
-      for (const group of issue.errors) out.push(...flattenIssues(group));
+      for (const group of issue.errors)
+        out.push(...flattenIssues(group));
       out.push(issue);
       continue;
     }
@@ -2538,93 +2722,62 @@ function flattenIssues(issues) {
 function firstIssue(error) {
   let best;
   for (const issue of flattenIssues(error.issues)) {
-    if (best === void 0 || issue.path.length > best.path.length) best = issue;
+    if (best === void 0 || issue.path.length > best.path.length)
+      best = issue;
   }
-  if (best === void 0) return { path: "", message: "recipe is invalid" };
+  if (best === void 0)
+    return { path: "", message: "recipe is invalid" };
   const parts = best.path.map(String);
-  if (best.code === "unrecognized_keys") parts.push(...best.keys);
+  if (best.code === "unrecognized_keys")
+    parts.push(...best.keys);
   return { path: parts.join("."), message: best.message };
 }
 function validateRecipeDocument(input) {
   const schemaVersion = typeof input === "object" && input !== null && !Array.isArray(input) ? input.schemaVersion : void 0;
   if (typeof input === "object" && input !== null && !Array.isArray(input) && "schemaVersion" in input && !RECIPE_SUPPORTED_SCHEMA_VERSIONS.includes(schemaVersion)) {
-    return err(
-      recipeError(
-        RECIPE_ERROR_CODES.unsupportedVersion,
-        `Recipe schemaVersion ${String(schemaVersion)} is not supported (expected ${RECIPE_SUPPORTED_SCHEMA_VERSIONS.join(" or ")}).`,
-        { path: "schemaVersion" }
-      )
-    );
+    return err(recipeError(RECIPE_ERROR_CODES.unsupportedVersion, `Recipe schemaVersion ${String(schemaVersion)} is not supported (expected ${RECIPE_SUPPORTED_SCHEMA_VERSIONS.join(" or ")}).`, { path: "schemaVersion" }));
   }
   const size = estimateDocumentBytes(input);
   if (size === "cycle") {
-    return err(
-      recipeError(RECIPE_ERROR_CODES.invalid, "Recipe document contains a cycle.", {
-        path: "$"
-      })
-    );
+    return err(recipeError(RECIPE_ERROR_CODES.invalid, "Recipe document contains a cycle.", {
+      path: "$"
+    }));
   }
   if (size > RECIPE_LIMITS.documentBytes) {
-    return err(
-      recipeError(
-        RECIPE_ERROR_CODES.documentTooLarge,
-        `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`,
-        { size }
-      )
-    );
+    return err(recipeError(RECIPE_ERROR_CODES.documentTooLarge, `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`, { size }));
   }
   const parsed = schemaVersion === RECIPE_SCHEMA_VERSION_V1 ? recipeDocumentV1Schema.safeParse(input) : schemaVersion === RECIPE_SCHEMA_VERSION ? recipeDocumentV2Schema.safeParse(input) : recipeDocumentV1Schema.safeParse(input);
   if (!parsed.success) {
     const issue = firstIssue(parsed.error);
-    return err(
-      recipeError(
-        RECIPE_ERROR_CODES.invalid,
-        `Recipe is invalid${issue.path.length > 0 ? ` at ${issue.path}` : ""}: ${issue.message}`,
-        { path: issue.path, reason: issue.message }
-      )
-    );
+    return err(recipeError(RECIPE_ERROR_CODES.invalid, `Recipe is invalid${issue.path.length > 0 ? ` at ${issue.path}` : ""}: ${issue.message}`, { path: issue.path, reason: issue.message }));
   }
   return ok(parsed.data);
 }
 function parseRecipeDocument(text) {
   const bytes = utf8ByteLength(text);
   if (bytes > RECIPE_LIMITS.documentBytes) {
-    return err(
-      recipeError(
-        RECIPE_ERROR_CODES.documentTooLarge,
-        `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`,
-        { size: bytes }
-      )
-    );
+    return err(recipeError(RECIPE_ERROR_CODES.documentTooLarge, `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`, { size: bytes }));
   }
   const parsed = parseBoundedJson(text, RECIPE_LIMITS.documentBytes);
   if (!parsed.ok) {
     if (parsed.reason === "too_large") {
-      return err(
-        recipeError(
-          RECIPE_ERROR_CODES.documentTooLarge,
-          `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`,
-          { size: bytes }
-        )
-      );
+      return err(recipeError(RECIPE_ERROR_CODES.documentTooLarge, `Recipe document exceeds ${RECIPE_LIMITS.documentBytes} bytes.`, { size: bytes }));
     }
-    return err(
-      recipeError(RECIPE_ERROR_CODES.invalid, "Recipe document is not valid JSON.", {
-        path: "$",
-        offset: parsed.offset
-      })
-    );
+    return err(recipeError(RECIPE_ERROR_CODES.invalid, "Recipe document is not valid JSON.", {
+      path: "$",
+      offset: parsed.offset
+    }));
   }
   return validateRecipeDocument(parsed.value);
 }
 
-// packages/extensions-sdk/src/recipe/canonical.ts
+// packages/extensions-sdk/dist/recipe/canonical.js
 function sortedValue(value) {
-  if (Array.isArray(value)) return value.map(sortedValue);
-  if (value === null || typeof value !== "object") return value;
-  return Object.fromEntries(
-    Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0).map(([key, entry]) => [key, sortedValue(entry)])
-  );
+  if (Array.isArray(value))
+    return value.map(sortedValue);
+  if (value === null || typeof value !== "object")
+    return value;
+  return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0).map(([key, entry]) => [key, sortedValue(entry)]));
 }
 function canonicalDocumentText(document) {
   return JSON.stringify(sortedValue(document));
@@ -2634,165 +2787,16 @@ async function sha256Hex(text) {
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   const view = new Uint8Array(digest);
   let hex = "";
-  for (const byte of view) hex += byte.toString(16).padStart(2, "0");
+  for (const byte of view)
+    hex += byte.toString(16).padStart(2, "0");
   return hex;
 }
 function recipeDocumentDigest(document) {
   return sha256Hex(canonicalDocumentText(document));
 }
 
-// packages/extensions/src/core/registry-signatures.ts
+// packages/extensions/dist/core/registry-signatures.js
 import * as z4 from "zod";
-
-// packages/extensions-sdk/dist/recipe/constants.js
-var RECIPE_BROWSE_OPERATIONS2 = ["browseLatest", "browsePopular"];
-var RECIPE_OPERATIONS2 = [
-  "search",
-  "detail",
-  "chapters",
-  "pages",
-  ...RECIPE_BROWSE_OPERATIONS2
-];
-var RECIPE_TRANSFORMS_V12 = [
-  "trim",
-  "absolute-url",
-  "number",
-  "date-iso",
-  "strip-html",
-  "decode-entities"
-];
-var RECIPE_TRANSFORMS2 = [
-  ...RECIPE_TRANSFORMS_V12,
-  "path-segment",
-  "split",
-  "replace",
-  "base64",
-  "base64-decode"
-];
-var RECIPE_TRANSFORM_STRING_NAMES_V22 = [
-  ...RECIPE_TRANSFORMS_V12,
-  "path-segment",
-  "base64",
-  "base64-decode"
-];
-var RECIPE_LIMITS2 = {
-  /** Serialized recipe documents larger than this are rejected before parsing. */
-  documentBytes: 64 * 1024,
-  /** A response body larger than this is not parsed at all. */
-  responseBytes: 4 * 1024 * 1024,
-  /** Items a browse/search operation may return. More means the recipe selected wrong. */
-  items: 250,
-  /** Chapters one response may return (single-page HTML chapter lists can exceed 250). */
-  chaptersItems: 2e3,
-  /** Page images one chapter response may return (long webtoons can exceed 250 slices). */
-  pagesItems: 1e3,
-  /** Longest string a map field may produce. */
-  stringLength: 8 * 1024,
-  /** Longest stable release id a chapter map may produce. */
-  releaseIdLength: 256,
-  /** Path steps (`.key`, `[0]`, `[]`) in one expression. */
-  pathSteps: 24,
-  /** Characters in a CSS selector. */
-  selectorLength: 512,
-  /** Compounds (+ separators) in one selector. */
-  selectorSteps: 16,
-  /** DOM elements a selector walk may visit before it stops. */
-  selectorNodes: 1e5,
-  /** Total characters a bounded `:contains` predicate may inspect per walk. */
-  selectorTextChars: 1e6,
-  /** Pseudo-classes allowed in one v2 selector / one compound. */
-  selectorPseudos: 8,
-  selectorPseudosPerCompound: 4,
-  /** Elements a relationship/selection list (`firstWhere`/`sortBy`) may inspect. */
-  selectionList: 1e3,
-  /** Path/key comparisons one selection expression may make before it fails. */
-  selectionComparisons: 2e4,
-  /** Characters in a map template. */
-  templateLength: 2048,
-  /** Named context entries one operation may declare. */
-  contextEntries: 16,
-  /** Most ordered request steps one v2 operation page may declare (default one). */
-  steps: 3,
-  /** Longest request URL built from a template. */
-  urlLength: 2048,
-  /** Longest request header value. */
-  headerLength: 512,
-  /** Largest POST body a reviewed v2 operation may send. */
-  requestBodyBytes: 16 * 1024,
-  /** Most fields or GraphQL variables a declared POST body may carry. */
-  requestBodyFields: 32,
-  /** Longest body field literal or GraphQL document. */
-  bodyValueLength: 1024,
-  graphqlDocumentLength: 8 * 1024,
-  /** Requested result page. */
-  page: 1e4,
-  /** Requested results per page. */
-  pageLimit: 100,
-  /**
-   * Most repeated values one v2 language grant may put on a request. A larger
-   * selection is a typed unsupported mode before any request is made.
-   */
-  languageValues: 16,
-  /**
-   * Chapter pages one v2 feed job may fetch. It is the proposal's 20-request
-   * per-pass budget and shares the same host request accounting.
-   */
-  chapterPages: 20,
-  /**
-   * Raw chapter rows one v2 feed job may map across pages, before release
-   * dedupe. An explicit cap is not an error and never permanently disables the
-   * provider; the feed reports `complete: false` with a continuation.
-   */
-  chapterRows: 2e3,
-  /** Longest opaque chapter continuation token. */
-  continuationLength: 512,
-  /** Longest input string a bounded v2 transform will inspect. */
-  transformInputLength: 16 * 1024,
-  /** Longest string a bounded v2 transform may produce. */
-  transformOutputLength: 8 * 1024,
-  /** Longest separator literal an indexed `split` transform may declare. */
-  transformSeparatorLength: 32,
-  /** Longest literal search pattern a `replace` transform may declare. */
-  transformPatternLength: 64,
-  /** Longest literal replacement text a `replace` transform may declare. */
-  transformReplacementLength: 1024,
-  /** Most indexed parts (`split` / `path-segment` index bound, 0-based). */
-  transformParts: 64,
-  /**
-   * Cooperative budget for the synchronous part of one operation (JSON parse,
-   * selection, mapping). It is checked between steps; the network wait is
-   * bounded separately by `request.timeoutMs`.
-   */
-  timeBudgetMs: 1500
-};
-var RECIPE_V2_MAP_FIELDS2 = ["communityScore", "chapterCount"];
-var SEARCH_OPTIONAL_FIELDS2 = ["coverUrl", ...RECIPE_V2_MAP_FIELDS2];
-
-// packages/extensions-sdk/dist/recipe/canonical.js
-function sortedValue2(value) {
-  if (Array.isArray(value))
-    return value.map(sortedValue2);
-  if (value === null || typeof value !== "object")
-    return value;
-  return Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0).map(([key, entry]) => [key, sortedValue2(entry)]));
-}
-function canonicalDocumentText2(document) {
-  return JSON.stringify(sortedValue2(document));
-}
-async function sha256Hex2(text) {
-  const bytes = new TextEncoder().encode(text);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  const view = new Uint8Array(digest);
-  let hex = "";
-  for (const byte of view)
-    hex += byte.toString(16).padStart(2, "0");
-  return hex;
-}
-function recipeDocumentDigest2(document) {
-  return sha256Hex2(canonicalDocumentText2(document));
-}
-
-// packages/extensions/src/core/registry-signatures.ts
 var DESCRIPTOR_FORMAT_VERSION = 2;
 var CATALOG_TRUST_FORMAT_VERSION = 1;
 var DESCRIPTOR_SIGNING_DOMAIN = "mangaverse.descriptor.v2";
@@ -2816,14 +2820,12 @@ var base64UrlBytesSchema = (byteLength) => z4.string().min(1).max(512).refine((v
 var publicKeySchema = base64UrlBytesSchema(32);
 var signatureSchema = base64UrlBytesSchema(64);
 var domainSchema = z4.string().min(1).max(253).refine(isProviderDomainPattern, { error: "must be a bare hostname or *.wildcard" });
-var httpsLocatorSchema = z4.string().min(1).max(2048).refine(
-  (value) => {
-    if (!URL.canParse(value)) return false;
-    const url2 = new URL(value);
-    return url2.protocol === "https:" && url2.username === "" && url2.password === "" && url2.hostname.length > 0;
-  },
-  { error: "must be a public HTTPS locator without credentials" }
-);
+var httpsLocatorSchema = z4.string().min(1).max(2048).refine((value) => {
+  if (!URL.canParse(value))
+    return false;
+  const url2 = new URL(value);
+  return url2.protocol === "https:" && url2.username === "" && url2.password === "" && url2.hostname.length > 0;
+}, { error: "must be a public HTTPS locator without credentials" });
 var contentFlagsSchema2 = z4.strictObject({
   nsfw: z4.boolean(),
   suggestive: z4.boolean(),
@@ -2883,7 +2885,7 @@ var signedRecipeDescriptorSchema = z4.strictObject({
   validUntil: timestampSchema.optional(),
   declaredDomains: z4.array(domainSchema).min(1).max(32),
   permissions: z4.array(identifierSchema).min(1).max(16),
-  operations: z4.array(z4.enum(RECIPE_OPERATIONS2)).min(1).max(RECIPE_OPERATIONS2.length),
+  operations: z4.array(z4.enum(RECIPE_OPERATIONS)).min(1).max(RECIPE_OPERATIONS.length),
   languages: z4.array(z4.string().min(1).max(35)).min(1).max(64),
   contentFlags: contentFlagsSchema2,
   signature: signatureSchema
@@ -2911,41 +2913,41 @@ var catalogTrustStateSchema = z4.strictObject({
 });
 function parseSignedRecipeDescriptor(input) {
   if (isPlainObject(input) && (input["signature"] === void 0 || input["signature"] === "")) {
-    return err(
-      createAppError({
-        code: "extensions.catalog.signature_required",
-        message: "A signed descriptor requires a publisher signature."
-      })
-    );
+    return err(createAppError({
+      code: "extensions.catalog.signature_required",
+      message: "A signed descriptor requires a publisher signature."
+    }));
   }
   const parsed = signedRecipeDescriptorSchema.safeParse(input);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
     const path = issue?.path.join(".") ?? "";
-    return err(
-      createAppError({
-        code: "extensions.catalog.descriptor_invalid",
-        message: path.length > 0 ? `Signed descriptor is invalid at ${path}: ${issue?.message ?? "invalid value"}.` : "Signed descriptor is invalid.",
-        details: { path }
-      })
-    );
+    return err(createAppError({
+      code: "extensions.catalog.descriptor_invalid",
+      message: path.length > 0 ? `Signed descriptor is invalid at ${path}: ${issue?.message ?? "invalid value"}.` : "Signed descriptor is invalid.",
+      details: { path }
+    }));
   }
   return ok(parsed.data);
 }
 function base64UrlByteLength(value) {
-  if (value.length === 0 || !BASE64URL_PATTERN.test(value)) return void 0;
+  if (value.length === 0 || !BASE64URL_PATTERN.test(value))
+    return void 0;
   const remainder = value.length % 4;
-  if (remainder === 1) return void 0;
+  if (remainder === 1)
+    return void 0;
   return Math.floor(value.length * 6 / 8);
 }
 function decodeBase64Url(value) {
-  if (value.length === 0 || !BASE64URL_PATTERN.test(value) || value.length % 4 === 1) return null;
+  if (value.length === 0 || !BASE64URL_PATTERN.test(value) || value.length % 4 === 1)
+    return null;
   const out = [];
   let accumulator = 0;
   let bits = 0;
   for (const char of value) {
     const index = BASE64URL_ALPHABET.indexOf(char);
-    if (index < 0) return null;
+    if (index < 0)
+      return null;
     accumulator = accumulator << 6 | index;
     bits += 6;
     if (bits >= 8) {
@@ -2955,7 +2957,8 @@ function decodeBase64Url(value) {
   }
   if (bits > 0) {
     const mask = (1 << bits) - 1;
-    if ((accumulator & mask) !== 0) return null;
+    if ((accumulator & mask) !== 0)
+      return null;
   }
   return Uint8Array.from(out);
 }
@@ -2967,16 +2970,18 @@ function encodeBase64Url(bytes) {
     const b2 = bytes[index + 2];
     out += BASE64URL_ALPHABET.charAt(b0 >> 2);
     out += BASE64URL_ALPHABET.charAt((b0 & 3) << 4 | (b1 ?? 0) >> 4);
-    if (b1 === void 0) break;
+    if (b1 === void 0)
+      break;
     out += BASE64URL_ALPHABET.charAt((b1 & 15) << 2 | (b2 ?? 0) >> 6);
-    if (b2 === void 0) break;
+    if (b2 === void 0)
+      break;
     out += BASE64URL_ALPHABET.charAt(b2 & 63);
   }
   return out;
 }
 function domainPrefix(domain, payload) {
   return `${domain}
-${canonicalDocumentText2(payload)}`;
+${canonicalDocumentText(payload)}`;
 }
 function publisherKeyFingerprintText(record3) {
   return domainPrefix(PUBLISHER_KEY_FINGERPRINT_DOMAIN, {
@@ -2992,28 +2997,14 @@ function publisherKeyFingerprintBytes(record3) {
 function publisherKeyFingerprint(record3, subtleOption) {
   const subtle = subtleOption === void 0 ? globalThis.crypto?.subtle : subtleOption ?? void 0;
   if (subtle === void 0 || typeof subtle.digest !== "function") {
-    return Promise.resolve(
-      err(
-        catalogError(
-          "extensions.catalog.crypto_unsupported",
-          "SHA-256 key fingerprinting is not supported by this runtime."
-        )
-      )
-    );
+    return Promise.resolve(err(catalogError("extensions.catalog.crypto_unsupported", "SHA-256 key fingerprinting is not supported by this runtime.")));
   }
-  return subtle.digest("SHA-256", toBufferSource(publisherKeyFingerprintBytes(record3))).then(
-    (hash) => ok(encodeBase64Url(new Uint8Array(hash))),
-    () => err(
-      catalogError(
-        "extensions.catalog.crypto_unsupported",
-        "SHA-256 key fingerprinting is not supported by this runtime."
-      )
-    )
-  );
+  return subtle.digest("SHA-256", toBufferSource(publisherKeyFingerprintBytes(record3))).then((hash) => ok(encodeBase64Url(new Uint8Array(hash))), () => err(catalogError("extensions.catalog.crypto_unsupported", "SHA-256 key fingerprinting is not supported by this runtime.")));
 }
 function displayPublisherKeyFingerprint(fingerprint) {
   const bytes = decodeBase64Url(fingerprint);
-  if (bytes === null) return fingerprint;
+  if (bytes === null)
+    return fingerprint;
   const display = encodeBase64Url(bytes.slice(0, 16));
   const groups = display.match(/.{1,4}/g);
   return groups === null ? display : groups.join(" ");
@@ -3038,69 +3029,35 @@ function catalogError(code, message, details) {
   });
 }
 function sameStringSet(left, right) {
-  if (left.length !== right.length) return false;
+  if (left.length !== right.length)
+    return false;
   const a = [...new Set(left)].sort();
   const b = [...new Set(right)].sort();
   return a.length === b.length && a.every((value, index) => value === b[index]);
 }
 function verifyDescriptorAgainstRecipe(descriptor, recipe) {
-  return recipeDocumentDigest2(recipe).then((digest) => {
+  return recipeDocumentDigest(recipe).then((digest) => {
     if (descriptor.digest !== digest) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_digest_mismatch",
-          "The recipe artifact does not match the signed descriptor digest."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_digest_mismatch", "The recipe artifact does not match the signed descriptor digest."));
     }
     if (descriptor.providerId !== recipe.id || descriptor.version !== recipe.version) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_mismatch",
-          "The recipe identity does not match the signed descriptor."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_mismatch", "The recipe identity does not match the signed descriptor."));
     }
     if (!sameStringSet(descriptor.declaredDomains, recipe.domains)) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_mismatch",
-          "The recipe domains do not match the signed descriptor."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_mismatch", "The recipe domains do not match the signed descriptor."));
     }
     if (!sameStringSet(descriptor.languages, recipe.languages)) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_mismatch",
-          "The recipe languages do not match the signed descriptor."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_mismatch", "The recipe languages do not match the signed descriptor."));
     }
     if (!sameStringSet(descriptor.operations, recipe.capabilities)) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_mismatch",
-          "The recipe capabilities do not match the signed descriptor."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_mismatch", "The recipe capabilities do not match the signed descriptor."));
     }
     if (!sameStringSet(descriptor.permissions, RECIPE_PERMISSIONS)) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_mismatch",
-          "The signed descriptor permissions are not the recipe permission set."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_mismatch", "The signed descriptor permissions are not the recipe permission set."));
     }
     const flags = recipe.contentFlags;
     if (descriptor.contentFlags.nsfw !== flags.nsfw || descriptor.contentFlags.suggestive !== flags.suggestive || descriptor.contentFlags.violence !== flags.violence) {
-      return err(
-        catalogError(
-          "extensions.catalog.artifact_mismatch",
-          "The recipe content flags do not match the signed descriptor."
-        )
-      );
+      return err(catalogError("extensions.catalog.artifact_mismatch", "The recipe content flags do not match the signed descriptor."));
     }
     return ok(void 0);
   });

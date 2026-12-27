@@ -18,11 +18,11 @@
     "ink": "#090f19"
   },
   "publishedAt": "2026-12-27T00:00:00Z",
-  "updatedAt": "2026-12-27T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "channels": {
     "nightly": {
       "status": "available",
-      "release": "1.0.0"
+      "release": "1.1.0"
     }
   },
   "releases": {
@@ -31,6 +31,14 @@
       "releaseNotes": {
         "en": "First web-ready GET-only v2 recipe.",
         "es": "Primera receta v2 solo GET lista para web."
+      }
+    },
+    "1.1.0": {
+      "revision": 2,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "Adds trending, recently added, completed, and 20 genre Discover sections.",
+        "es": "Añade secciones de tendencias, recién añadidos, completados y 20 géneros en Explorar."
       }
     }
   }

@@ -1,0 +1,681 @@
+{
+  "schemaVersion": 2,
+  "id": "weebcentral",
+  "name": "Weeb Central",
+  "version": "1.1.0",
+  "source": "https://weebcentral.com",
+  "imageReferer": "origin",
+  "domains": [
+    "weebcentral.com",
+    "*.compsci88.com",
+    "*.planeptune.us",
+    "*.lowee.us",
+    "*.lastation.us",
+    "*.leanbox.us",
+    "*.ndadd.us"
+  ],
+  "languages": [
+    "en"
+  ],
+  "contentFlags": {
+    "nsfw": false,
+    "suggestive": true,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseTrending",
+    "browseRecent",
+    "browseFinished",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "trending": {
+      "operation": "browseTrending"
+    },
+    "recent": {
+      "operation": "browseRecent"
+    },
+    "finished": {
+      "operation": "browseFinished"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-action",
+          "title": "Action",
+          "genre": "Action"
+        },
+        {
+          "id": "genre-adventure",
+          "title": "Adventure",
+          "genre": "Adventure"
+        },
+        {
+          "id": "genre-comedy",
+          "title": "Comedy",
+          "genre": "Comedy"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "Drama"
+        },
+        {
+          "id": "genre-fantasy",
+          "title": "Fantasy",
+          "genre": "Fantasy"
+        },
+        {
+          "id": "genre-historical",
+          "title": "Historical",
+          "genre": "Historical"
+        },
+        {
+          "id": "genre-horror",
+          "title": "Horror",
+          "genre": "Horror"
+        },
+        {
+          "id": "genre-isekai",
+          "title": "Isekai",
+          "genre": "Isekai"
+        },
+        {
+          "id": "genre-josei",
+          "title": "Josei",
+          "genre": "Josei"
+        },
+        {
+          "id": "genre-martial-arts",
+          "title": "Martial Arts",
+          "genre": "Martial Arts"
+        },
+        {
+          "id": "genre-mystery",
+          "title": "Mystery",
+          "genre": "Mystery"
+        },
+        {
+          "id": "genre-psychological",
+          "title": "Psychological",
+          "genre": "Psychological"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "Romance"
+        },
+        {
+          "id": "genre-school-life",
+          "title": "School Life",
+          "genre": "School Life"
+        },
+        {
+          "id": "genre-sci-fi",
+          "title": "Sci-Fi",
+          "genre": "Sci-fi"
+        },
+        {
+          "id": "genre-seinen",
+          "title": "Seinen",
+          "genre": "Seinen"
+        },
+        {
+          "id": "genre-shoujo",
+          "title": "Shoujo",
+          "genre": "Shoujo"
+        },
+        {
+          "id": "genre-shounen",
+          "title": "Shounen",
+          "genre": "Shounen"
+        },
+        {
+          "id": "genre-slice-of-life",
+          "title": "Slice of Life",
+          "genre": "Slice of Life"
+        },
+        {
+          "id": "genre-supernatural",
+          "title": "Supernatural",
+          "genre": "Supernatural"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?text={query}&sort=Best%20Match&order=Descending&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "query": {
+            "type": "string",
+            "required": false,
+            "default": "",
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?sort=Latest%20Updates&order=Descending&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?sort=Popularity&order=Descending&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseTrending": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?sort=Subscribers&order=Descending&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseRecent": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?sort=Recently%20Added&order=Descending&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseFinished": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?sort=Popularity&order=Descending&included_status=Complete&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseGenre": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/search/data?sort=Popularity&order=Descending&included_tag={genre}&display_mode=Full%20Display&limit={limit}&offset={offset}",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          },
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 32,
+            "default": 20
+          },
+          "offset": {
+            "type": "integer",
+            "min": 0,
+            "default": 0
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "offset",
+        "pageParam": "page",
+        "limitParam": "limit",
+        "offsetParam": "offset"
+      },
+      "items": "article.bg-base-300",
+      "map": {
+        "mangaId": {
+          "selector": "a[href*=\"/series/\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.link-hover[href*=\"/series/\"]",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "detail": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/series/{mangaId}",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "html",
+      "map": {
+        "mangaId": {
+          "selector": "link[rel=\"canonical\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "h1",
+          "transform": "strip-html"
+        },
+        "description": {
+          "selector": "p.whitespace-pre-wrap",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "picture > img",
+          "attr": "src",
+          "transform": "absolute-url"
+        },
+        "tags": {
+          "selector": "a[href*=\"included_tag=\"]",
+          "transform": "trim"
+        }
+      }
+    },
+    "chapters": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/series/{mangaId}/full-chapter-list",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "a[href*=\"/chapters/\"]",
+      "map": {
+        "chapterId": {
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "span.grow > span:nth-child(1)",
+          "transform": "trim"
+        },
+        "index": {
+          "selector": "span.grow > span:nth-child(1)",
+          "transform": {
+            "name": "split",
+            "separator": " ",
+            "index": 1
+          }
+        },
+        "publishedAt": {
+          "selector": "time",
+          "attr": "datetime",
+          "transform": "date-iso"
+        }
+      }
+    },
+    "pages": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://weebcentral.com/chapters/{chapterId}/images?is_prev=False&current_page=1&reading_style=long_strip",
+        "params": {
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "imageReferer": "origin",
+      "items": "section#chapter-images > img",
+      "map": {
+        "imageUrl": {
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}

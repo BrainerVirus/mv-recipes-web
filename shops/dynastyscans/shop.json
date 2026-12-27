@@ -1,0 +1,39 @@
+{
+  "id": "dynastyscans",
+  "name": "Dynasty Scans",
+  "kind": "manga",
+  "healthQuery": "sasameki",
+  "pitch": {
+    "en": "Curated English yuri and romance manga archive with rich tagging",
+    "es": "Archivo curado de manga yuri y romance en inglés con etiquetas detalladas"
+  },
+  "description": {
+    "en": "Long-running English manga archive specializing in yuri, romance, and slice-of-life series.\nIncludes release-date and newly added lists, completed series, 20 tag filters, and clean JSON chapter pages.",
+    "es": "Archivo de manga en inglés especializado en yuri, romance y recuentos de la vida.\nIncluye estrenos recientes, series recién añadidas, completadas, 20 filtros de género y páginas limpias vía JSON."
+  },
+  "palette": {
+    "sky": "#0d2420",
+    "glow": "#34d399",
+    "light": "#d1fae5",
+    "mid": "#1f6f5b",
+    "ink": "#061310"
+  },
+  "publishedAt": "2026-12-27T17:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
+  "channels": {
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0"
+    }
+  },
+  "releases": {
+    "1.0.0": {
+      "revision": 1,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "First web-ready GET-only v2 recipe with latest, recent, completed, and 20 genre Discover sections.",
+        "es": "Primera receta v2 solo GET lista para web con novedades, recientes, completadas y 20 géneros en Explorar."
+      }
+    }
+  }
+}
