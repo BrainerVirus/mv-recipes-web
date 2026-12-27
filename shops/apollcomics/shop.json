@@ -1,0 +1,41 @@
+{
+  "id": "apollcomics",
+  "name": "ApollComics",
+  "kind": "manhwa",
+  "pitch": {
+    "en": "Manhwa in Spanish, some of it for adults",
+    "es": "Manhwa en español, parte solo para adultos"
+  },
+  "description": {
+    "en": "Comics translated into Spanish by ApollComics. Some series are for adults only.\nSearch, latest and popular lists, and full chapters.",
+    "es": "Cómics traducidos al español por ApollComics. Algunas series son solo para adultos.\nBúsqueda, novedades, populares y capítulos completos."
+  },
+  "palette": {
+    "sky": "#0f2233",
+    "glow": "#ffb347",
+    "light": "#fff0d6",
+    "mid": "#2f6285",
+    "ink": "#08121b"
+  },
+  "publishedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.0"
+    },
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0"
+    }
+  },
+  "releases": {
+    "1.0.0": {
+      "revision": 1,
+      "releaseNotes": {
+        "en": "First version.",
+        "es": "Primera versión."
+      }
+    }
+  }
+}

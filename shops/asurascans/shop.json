@@ -1,0 +1,49 @@
+{
+  "id": "asurascans",
+  "name": "Asura Scans",
+  "kind": "manhwa",
+  "pitch": {
+    "en": "Action and fantasy manhwa in English",
+    "es": "Manhwa de acción y fantasía en inglés"
+  },
+  "description": {
+    "en": "Korean comics in English from Asura Scans, mostly action and fantasy series.\nSearch, latest and popular lists, and full chapters.",
+    "es": "Cómics coreanos en inglés de Asura Scans, sobre todo series de acción y fantasía.\nBúsqueda, novedades, populares y capítulos completos."
+  },
+  "palette": {
+    "sky": "#1b1430",
+    "glow": "#8f5bff",
+    "light": "#e6dcff",
+    "mid": "#4b2f86",
+    "ink": "#0d0918"
+  },
+  "publishedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00Z",
+  "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.0"
+    },
+    "nightly": {
+      "status": "available",
+      "release": "1.1.0"
+    }
+  },
+  "releases": {
+    "1.0.0": {
+      "revision": 1,
+      "releaseNotes": {
+        "en": "First version.",
+        "es": "Primera versión."
+      }
+    },
+    "1.1.0": {
+      "revision": 2,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "Uses the JSON API for title details and chapter pages so chapters open reliably.",
+        "es": "Usa la API JSON para los detalles y páginas de los capítulos para abrirlos sin fallos."
+      }
+    }
+  }
+}

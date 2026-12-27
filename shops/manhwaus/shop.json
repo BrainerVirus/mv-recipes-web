@@ -1,0 +1,41 @@
+{
+  "id": "manhwaus",
+  "name": "Manhwaus",
+  "kind": "manhwa",
+  "pitch": {
+    "en": "Manhwa for adults in English",
+    "es": "Manhwa para adultos en inglés"
+  },
+  "description": {
+    "en": "Korean comics in English from Manhwaus. Many series are for adults only.\nSearch, latest and popular lists, and full chapters.",
+    "es": "Cómics coreanos en inglés de Manhwaus. Muchas series son solo para adultos.\nBúsqueda, novedades, populares y capítulos completos."
+  },
+  "palette": {
+    "sky": "#2b1020",
+    "glow": "#ff5c8a",
+    "light": "#ffdce7",
+    "mid": "#8a2f4f",
+    "ink": "#16070f"
+  },
+  "publishedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.0"
+    },
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0"
+    }
+  },
+  "releases": {
+    "1.0.0": {
+      "revision": 1,
+      "releaseNotes": {
+        "en": "First version.",
+        "es": "Primera versión."
+      }
+    }
+  }
+}

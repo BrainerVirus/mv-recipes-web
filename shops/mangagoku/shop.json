@@ -1,0 +1,41 @@
+{
+  "id": "mangagoku",
+  "name": "MangaGoku",
+  "kind": "manga",
+  "pitch": {
+    "en": "A broad manga collection in English",
+    "es": "Una colección amplia de manga en inglés"
+  },
+  "description": {
+    "en": "Manga in English from MangaGoku, across many genres. Some series are for adults only.\nSearch, latest and popular lists, and full chapters.",
+    "es": "Manga en inglés de MangaGoku, de muchos géneros. Algunas series son solo para adultos.\nBúsqueda, novedades, populares y capítulos completos."
+  },
+  "palette": {
+    "sky": "#33180c",
+    "glow": "#ff8a3d",
+    "light": "#ffe6d2",
+    "mid": "#a34a1c",
+    "ink": "#1a0b05"
+  },
+  "publishedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-21T00:00:00Z",
+  "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.1"
+    },
+    "nightly": {
+      "status": "available",
+      "release": "1.0.1"
+    }
+  },
+  "releases": {
+    "1.0.1": {
+      "revision": 2,
+      "releaseNotes": {
+        "en": "Covers load correctly.",
+        "es": "Las portadas cargan bien."
+      }
+    }
+  }
+}

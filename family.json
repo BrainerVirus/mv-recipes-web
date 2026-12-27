@@ -1,0 +1,8 @@
+{
+  "name": "MangaVerse Official Web Recipes",
+  "platform": "web",
+  "registryId": "mangaverse-web",
+  "publisherId": "brainervirus",
+  "keyId": "mangaverse-web-key-1",
+  "baseUrl": "https://brainervirus.github.io/mv-recipes-web/"
+}

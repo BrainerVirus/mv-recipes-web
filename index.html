@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add to MangaVerse</title>
+<style>
+  :root {color-scheme:light dark; --accent:light-dark(#4733ad,#bcb4ff); --line:light-dark(#d7d5df,#46454f); --badge-bg:light-dark(#ece9fb,#2a2640); --nightly-bg:light-dark(#fff2d6,#3d2e0d); --nightly-fg:light-dark(#8a5500,#ffd27d)}
+  body {font:1rem/1.55 system-ui; margin:auto; max-width:50rem; padding:5vh 5vw; overflow-wrap:anywhere}
+  h1 {font-size:clamp(2rem,6vw,3.5rem); line-height:1.1; letter-spacing:-.045em}
+  h2 {margin:0; display:flex; align-items:center; gap:.5rem; flex-wrap:wrap}
+  a, strong {color:var(--accent)}
+  article {margin-block:2rem; border-top:1px solid var(--line); padding-top:1.5rem}
+  nav {display:flex; gap:.75rem; flex-wrap:wrap; margin-top:.75rem}
+  nav a {padding:.65rem 1rem; border:1px solid var(--accent); border-radius:.6rem; text-decoration:none; font-weight:600}
+  nav a:first-child {background:var(--accent); color:Canvas}
+  a:hover, a:focus-visible {text-decoration:underline; text-underline-offset:.25em}
+  code {font-size:.95rem}
+  .badge {font-size:.75rem; font-weight:700; padding:.18rem .55rem; border-radius:999px; background:var(--badge-bg); color:var(--accent)}
+  .badge.nightly {background:var(--nightly-bg); color:var(--nightly-fg)}
+  ul.releases {margin:.5rem 0 0; padding-left:1.2rem; font-size:.92rem}
+</style>
+<main>
+  <strong id="family">Provider registry</strong>
+  <h1>Add to MangaVerse</h1>
+  <p>Compare the fingerprint with the publisher through a separate channel before confirming. The app shows a review screen (domains, permissions, languages, content flags) before anything installs.</p>
+  <p>Publisher fingerprint · <code id="fp">…</code></p>
+  <a href="index.json">Registry JSON</a>
+  <div id="list" aria-live="polite">Loading shops…</div>
+</main>
+<script type="module">
+  const list = document.querySelector('#list');
+  function add(parent, tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  }
+  try {
+    const response = await fetch('index.json', {cache:'no-cache'});
+    if (!response.ok) throw Error();
+    const {name, platform, displayFingerprint, entries, shops} = await response.json();
+    document.querySelector('#family').textContent = name;
+    document.querySelector('#fp').textContent = displayFingerprint;
+    list.replaceChildren();
+    for (const {name, installUrl, descriptor:d} of entries) {
+      const meta = shops?.[d.providerId];
+      const row = add(list, 'article', '');
+      const h2 = add(row, 'h2', name);
+      if (meta?.channels?.stable) add(h2, 'span', `Stable v${meta.channels.stable.release}`, 'badge');
+      if (meta?.channels?.nightly) {
+        const label = meta.nightlyOnly
+          ? (meta.channels.nightly.status === 'draft' ? `Nightly draft v${meta.channels.nightly.release}` : `Nightly only v${meta.channels.nightly.release}`)
+          : `Nightly v${meta.channels.nightly.release}`;
+        add(h2, 'span', label, 'badge nightly');
+      }
+      add(row, 'code', `${d.providerId} · latest v${d.version}${d.minHostVersion ? ` (min app ${d.minHostVersion})` : ''}`);
+      add(row, 'p', `Domains: ${d.declaredDomains.join(', ')} · Languages: ${d.languages.join(', ')}`);
+      add(row, 'p', 'Content flags: ' + Object.entries(d.contentFlags).map(([k,v]) => `${k}: ${v?'yes':'no'}`).join(' · '));
+      if (meta?.releases && Object.keys(meta.releases).length > 1) {
+        const ul = add(row, 'ul', '', 'releases');
+        for (const [ver, rel] of Object.entries(meta.releases)) {
+          const li = add(ul, 'li', `v${ver} (rev ${rel.revision}${rel.minHostVersion ? `, min app ${rel.minHostVersion}` : ''}) · `);
+          const a = add(li, 'a', 'Signed bundle JSON');
+          a.href = rel.installUrl;
+        }
+      }
+      const nav = add(row, 'nav', '');
+      nav.setAttribute('aria-label', name);
+      const query = encodeURIComponent(new URL(installUrl).href) + '&fp=' + encodeURIComponent(displayFingerprint);
+      if (platform === 'web') {
+        add(nav, 'a', 'Add to web app').href = 'https://mangaverse-web.vercel.app/providers/add?recipe=' + query;
+      }
+      add(nav, 'a', 'Add to desktop app').href = 'mangaverse://install-extension?url=' + query;
+    }
+  } catch {
+    list.textContent = 'Could not load the registry. Reload this page or contact its publisher.';
+  }
+</script>
+</html>
