@@ -20,6 +20,10 @@
   "publishedAt": "2026-12-27T00:00:00Z",
   "updatedAt": "2026-12-27T17:00:00Z",
   "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.1.0"
+    },
     "nightly": {
       "status": "available",
       "release": "1.1.0"
