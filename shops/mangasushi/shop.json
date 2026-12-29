@@ -1,0 +1,39 @@
+{
+  "id": "mangasushi",
+  "name": "MangaSushi",
+  "kind": "manga",
+  "healthQuery": "lonely",
+  "pitch": {
+    "en": "English fantasy and isekai manga scanlations with full chapter feeds",
+    "es": "Scanlations en inglés de manga de fantasía e isekai con listas completas de capítulos"
+  },
+  "description": {
+    "en": "Independent English manga scanlation group focused on fantasy, action, adventure, and isekai series.\nIncludes latest, popular, trending, recently added, top-rated, completed, and 21 genre Discover sections plus full AJAX chapter feeds.",
+    "es": "Grupo independiente de scanlation de manga en inglés centrado en fantasía, acción, aventura e isekai.\nIncluye novedades, populares, en tendencia, recién añadidos, mejor valorados, completados y 21 géneros en Explorar junto con listas completas de capítulos vía AJAX."
+  },
+  "palette": {
+    "sky": "#191e20",
+    "glow": "#f96b5b",
+    "light": "#ffe4df",
+    "mid": "#b84239",
+    "ink": "#0d1012"
+  },
+  "publishedAt": "2026-12-29T08:40:00Z",
+  "updatedAt": "2026-12-29T08:40:00Z",
+  "channels": {
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0"
+    }
+  },
+  "releases": {
+    "1.0.0": {
+      "revision": 1,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "First web-ready v2 recipe with reviewed POST AJAX chapters, 5-star scores, and latest, popular, trending, recent, top-rated, completed, and 21 genre Discover sections.",
+        "es": "Primera receta v2 lista para web con capítulos AJAX vía POST revisado, puntuaciones de 5 estrellas y secciones de novedades, populares, en tendencia, recientes, mejor valorados, completados y 21 géneros en Explorar."
+      }
+    }
+  }
+}

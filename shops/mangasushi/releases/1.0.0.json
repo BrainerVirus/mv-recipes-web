@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 2,
+  "id": "mangasushi",
+  "name": "MangaSushi",
+  "version": "1.0.0",
+  "source": "https://mangasushi.org",
+  "domains": [
+    "mangasushi.org",
+    "*.mangasushi.org"
+  ],
+  "languages": [
+    "en"
+  ],
+  "contentFlags": {
+    "nsfw": true,
+    "suggestive": true,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseTrending",
+    "browseRecent",
+    "browseTopRated",
+    "browseFinished",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "trending": {
+      "operation": "browseTrending"
+    },
+    "recent": {
+      "operation": "browseRecent"
+    },
+    "topRated": {
+      "operation": "browseTopRated"
+    },
+    "finished": {
+      "operation": "browseFinished"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-fantasy",
+          "title": "Fantasy",
+          "genre": "fantasy"
+        },
+        {
+          "id": "genre-action",
+          "title": "Action",
+          "genre": "action"
+        },
+        {
+          "id": "genre-adventure",
+          "title": "Adventure",
+          "genre": "adventure"
+        },
+        {
+          "id": "genre-comedy",
+          "title": "Comedy",
+          "genre": "comedy"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "romance"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "drama"
+        },
+        {
+          "id": "genre-shounen",
+          "title": "Shounen",
+          "genre": "shounen"
+        },
+        {
+          "id": "genre-isekai",
+          "title": "Isekai",
+          "genre": "isekai"
+        },
+        {
+          "id": "genre-harem",
+          "title": "Harem",
+          "genre": "harem"
+        },
+        {
+          "id": "genre-school-life",
+          "title": "School Life",
+          "genre": "school-life"
+        },
+        {
+          "id": "genre-ecchi",
+          "title": "Ecchi",
+          "genre": "ecchi"
+        },
+        {
+          "id": "genre-adult",
+          "title": "Adult",
+          "genre": "adult"
+        },
+        {
+          "id": "genre-seinen",
+          "title": "Seinen",
+          "genre": "seinen"
+        },
+        {
+          "id": "genre-sci-fi",
+          "title": "Sci-Fi",
+          "genre": "sci-fi"
+        },
+        {
+          "id": "genre-horror",
+          "title": "Horror",
+          "genre": "horror"
+        },
+        {
+          "id": "genre-slice-of-life",
+          "title": "Slice of Life",
+          "genre": "slice-of-life"
+        },
+        {
+          "id": "genre-mature",
+          "title": "Mature",
+          "genre": "mature"
+        },
+        {
+          "id": "genre-mystery",
+          "title": "Mystery",
+          "genre": "mystery"
+        },
+        {
+          "id": "genre-psychological",
+          "title": "Psychological",
+          "genre": "psychological"
+        },
+        {
+          "id": "genre-supernatural",
+          "title": "Supernatural",
+          "genre": "supernatural"
+        },
+        {
+          "id": "genre-tragedy",
+          "title": "Tragedy",
+          "genre": "tragedy"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s={query}&post_type=wp-manga",
+        "params": {
+          "query": {
+            "type": "string",
+            "required": false,
+            "default": "",
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&m_orderby=latest",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&m_orderby=views",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browseTrending": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&m_orderby=trending",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browseRecent": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&m_orderby=new-manga",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browseTopRated": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&m_orderby=rating",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browseFinished": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&status[]=end&m_orderby=latest",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "browseGenre": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/page/{page}/?s=&post_type=wp-manga&genre[]={genre}&m_orderby=latest",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "scoreScale": 5,
+      "items": ".c-tabs-item__content",
+      "map": {
+        "mangaId": {
+          "selector": ".post-title h3 > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h3 > a",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".tab-thumb img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "communityScore": {
+          "selector": ".meta-item.rating .score",
+          "transform": "number"
+        }
+      }
+    },
+    "detail": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/manga/{mangaId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "html",
+      "map": {
+        "mangaId": {
+          "selector": "link[rel=\"canonical\"]",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".post-title h1",
+          "transform": "strip-html"
+        },
+        "description": {
+          "selector": ".description-summary .summary__content",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": ".summary_image img",
+          "attr": "data-src",
+          "transform": "absolute-url"
+        },
+        "tags": {
+          "selector": ".genres-content > a",
+          "transform": "trim"
+        }
+      }
+    },
+    "chapters": {
+      "response": "html",
+      "request": {
+        "method": "POST",
+        "url": "https://mangasushi.org/manga/{mangaId}/ajax/chapters/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "headers": {
+          "x-requested-with": "XMLHttpRequest"
+        },
+        "body": {
+          "kind": "form",
+          "fields": {}
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "li.wp-manga-chapter",
+      "map": {
+        "chapterId": {
+          "selector": "li.wp-manga-chapter > a",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 2
+          }
+        },
+        "title": {
+          "selector": "li.wp-manga-chapter > a",
+          "transform": "strip-html"
+        },
+        "index": {
+          "selector": "li.wp-manga-chapter > a",
+          "transform": {
+            "name": "split",
+            "separator": " ",
+            "index": 1
+          }
+        },
+        "publishedAt": {
+          "selector": ".chapter-release-date",
+          "transform": "date-iso"
+        }
+      }
+    },
+    "pages": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://mangasushi.org/manga/{mangaId}/{chapterId}/",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": ".reading-content img.wp-manga-chapter-img",
+      "map": {
+        "imageUrl": {
+          "attr": "data-src",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}

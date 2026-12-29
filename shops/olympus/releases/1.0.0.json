@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 2,
+  "id": "olympus",
+  "name": "Olympus Scanlation",
+  "version": "1.0.0",
+  "source": "https://olympusxyz.com",
+  "domains": [
+    "olympusxyz.com",
+    "img.imolbl1.site"
+  ],
+  "languages": [
+    "es"
+  ],
+  "contentFlags": {
+    "nsfw": false,
+    "suggestive": true,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseTrending",
+    "browseFinished",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "trending": {
+      "operation": "browseTrending"
+    },
+    "finished": {
+      "operation": "browseFinished"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-accion",
+          "title": "Acción",
+          "genre": "1"
+        },
+        {
+          "id": "genre-aventura",
+          "title": "Aventura",
+          "genre": "5"
+        },
+        {
+          "id": "genre-artes-marciales",
+          "title": "Artes Marciales",
+          "genre": "4"
+        },
+        {
+          "id": "genre-fantasia",
+          "title": "Fantasía",
+          "genre": "14"
+        },
+        {
+          "id": "genre-comedia",
+          "title": "Comedia",
+          "genre": "7"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "43"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "26"
+        },
+        {
+          "id": "genre-ciencia-ficcion",
+          "title": "Ciencia Ficción",
+          "genre": "6"
+        },
+        {
+          "id": "genre-cultivacion",
+          "title": "Cultivación",
+          "genre": "9"
+        },
+        {
+          "id": "genre-murim",
+          "title": "Murim",
+          "genre": "21"
+        },
+        {
+          "id": "genre-magia",
+          "title": "Magia",
+          "genre": "19"
+        },
+        {
+          "id": "genre-reencarnacion",
+          "title": "Reencarnación",
+          "genre": "25"
+        },
+        {
+          "id": "genre-isekai",
+          "title": "Isekai",
+          "genre": "42"
+        },
+        {
+          "id": "genre-sistema",
+          "title": "Sistema",
+          "genre": "30"
+        },
+        {
+          "id": "genre-misterio",
+          "title": "Misterio",
+          "genre": "20"
+        },
+        {
+          "id": "genre-psicologico",
+          "title": "Psicológico",
+          "genre": "22"
+        },
+        {
+          "id": "genre-sobrenatural",
+          "title": "Sobrenatural",
+          "genre": "31"
+        },
+        {
+          "id": "genre-terror",
+          "title": "Terror",
+          "genre": "36"
+        },
+        {
+          "id": "genre-historico",
+          "title": "Histórico",
+          "genre": "17"
+        },
+        {
+          "id": "genre-vida-escolar",
+          "title": "Vida Escolar",
+          "genre": "38"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/series/list",
+        "params": {},
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "clientFilter": {
+        "fields": [
+          "title"
+        ],
+        "match": "tokens",
+        "cacheTtlMs": 300000
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data[]",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/new-chapters?page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data[]",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/rankings?page={page}&period=total_ranking",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data[]",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        },
+        "chapterCount": {
+          "path": "chapter_count",
+          "transform": "number"
+        }
+      }
+    },
+    "browseTrending": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/rankings?page={page}&period=monthly_ranking",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data[]",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        },
+        "chapterCount": {
+          "path": "chapter_count",
+          "transform": "number"
+        }
+      }
+    },
+    "browseFinished": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/series?page={page}&direction=asc&status=4&type=comic",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data.series.data[]",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        },
+        "chapterCount": {
+          "path": "chapter_count",
+          "transform": "number"
+        }
+      }
+    },
+    "browseGenre": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/series?page={page}&direction=asc&genres={genre}&type=comic",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data.series.data[]",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        },
+        "chapterCount": {
+          "path": "chapter_count",
+          "transform": "number"
+        }
+      }
+    },
+    "detail": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/series/{mangaId}?type=comic",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "baseUrl": "https://olympusxyz.com/",
+      "items": "json.data",
+      "map": {
+        "mangaId": {
+          "path": "slug",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "description": {
+          "path": "summary",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        },
+        "tags": {
+          "path": "genres[].name",
+          "transform": "trim"
+        }
+      }
+    },
+    "chapters": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/series/{mangaId}/chapters?page={page}&direction=desc&type=comic",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "json.data[]",
+      "map": {
+        "chapterId": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "releaseId": "id",
+        "title": {
+          "path": "name",
+          "transform": "trim"
+        },
+        "index": {
+          "path": "name",
+          "transform": "number"
+        },
+        "publishedAt": {
+          "path": "published_at",
+          "transform": "date-iso"
+        }
+      }
+    },
+    "pages": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://olympusxyz.com/api/capitulo/{mangaId}/{chapterId}?type=comic",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "baseUrl": "https://img.imolbl1.site/",
+      "items": "json.chapter.pages[]",
+      "map": {
+        "imageUrl": {
+          "template": "{item}",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}
