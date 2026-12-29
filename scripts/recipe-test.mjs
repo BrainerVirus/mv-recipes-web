@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generated from MangaVerse 78a79be678a1e1b59007a455ee5504228c23c970 by scripts/recipe-health/build.mjs. Do not edit.
+// Generated from MangaVerse 8e7aabf27616c7968c072e134f1b7daf72559ccc by scripts/recipe-health/build.mjs. Do not edit.
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -131,7 +131,7 @@ var init_description = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js
 var util_exports = {};
 __export(util_exports, {
   BIGINT_FORMAT_RANGES: () => BIGINT_FORMAT_RANGES,
@@ -877,7 +877,7 @@ function constantCatch(value) {
 }
 var Cached, EVALUATING, captureStackTrace, allowsEval, getParsedType, propertyKeyTypes, primitiveTypes, NUMBER_FORMAT_RANGES, BIGINT_FORMAT_RANGES, highSurrogate, Class, installing, broke, breaker, CONSTANT_CATCH;
 var init_util = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/util.js"() {
     init_core();
     Cached = class {
       constructor(getter) {
@@ -992,7 +992,7 @@ var init_util = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js
 function newError(Definition) {
   const E = _E;
   if (E) {
@@ -1095,7 +1095,7 @@ function config(newConfig) {
 }
 var _a, NEVER, _zodDesc, _E, $brand, $ZodAsyncError, $ZodEncodeError, globalConfig;
 var init_core = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/core.js"() {
     init_util();
     NEVER = /* @__PURE__ */ Object.freeze({
       status: "aborted"
@@ -1119,7 +1119,7 @@ var init_core = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -1277,7 +1277,7 @@ function prettifyError(error62) {
 }
 var _messageDesc, _issuesDesc, _installedToString, initializer, $ZodError, $ZodRealError;
 var init_errors2 = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/errors.js"() {
     init_core();
     init_util();
     _messageDesc = {
@@ -1318,7 +1318,7 @@ var init_errors2 = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -1358,7 +1358,7 @@ function validateFallback(schema, value, _ctx) {
 }
 var _parse, parse, _parseAsync, parseAsync, _safeParse, safeParse, _safeParseAsync, safeParseAsync, COMPILE_INVALID, COMPILE_FALLBACK, validate, validateAsync, _encode, encode, _decode, decode, _encodeAsync, encodeAsync, _decodeAsync, decodeAsync, _safeEncode, safeEncode, _safeDecode, safeDecode, _safeEncodeAsync, safeEncodeAsync, _safeDecodeAsync, safeDecodeAsync;
 var init_parse = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/parse.js"() {
     init_core();
     init_errors2();
     init_util();
@@ -1486,7 +1486,7 @@ var init_parse = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js
 var regexes_exports = {};
 __export(regexes_exports, {
   anyString: () => anyString,
@@ -1587,7 +1587,7 @@ function fixedBase64url(length) {
 }
 var cuid, cuid2, ulid, xid, ksuid, nanoid, duration, extendedDuration, guid, uuid, uuid4, uuid6, uuid7, email, html5Email, rfc5322Email, unicodeEmail, idnEmail, browserEmail, _emoji, ipv4, ipv6, mac, cidrv4, cidrv6, base64, base64url, hostname, domain, httpProtocol, e164, creditCard, currencyCode, iban, dateSource, date, anyString, string, bigint, integer, number, boolean, _null, _undefined, lowercase, uppercase, hex, md5_hex, md5_base64, md5_base64url, sha1_hex, sha1_base64, sha1_base64url, sha256_hex, sha256_base64, sha256_base64url, sha384_hex, sha384_base64, sha384_base64url, sha512_hex, sha512_base64, sha512_base64url;
 var init_regexes = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/regexes.js"() {
     init_util();
     cuid = /^[cC][0-9a-z]{6,}$/;
     cuid2 = /^[0-9a-z]+$/;
@@ -1664,7 +1664,7 @@ var init_regexes = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js
 function handleCheckPropertyResult(result, payload, property) {
   if (result.issues.length) {
     payload.issues.push(...prefixIssues(property, result.issues));
@@ -1672,7 +1672,7 @@ function handleCheckPropertyResult(result, payload, property) {
 }
 var $ZodCheck, _whenHasSize, _whenHasLength, numericOriginMap, $ZodCheckLessThan, $ZodCheckGreaterThan, $ZodCheckMultipleOf, $ZodCheckNumberFormat, $ZodCheckBigIntFormat, $ZodCheckMaxSize, $ZodCheckMinSize, $ZodCheckSizeEquals, $ZodCheckMaxLength, $ZodCheckMinLength, $ZodCheckLengthEquals, $ZodCheckStringFormat, $ZodCheckRegex, $ZodCheckLowerCase, $ZodCheckUpperCase, $ZodCheckIncludes, $ZodCheckStartsWith, $ZodCheckEndsWith, $ZodCheckProperty, $ZodCheckProperties, $ZodCheckMimeType, $ZodCheckOverwrite;
 var init_checks = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/checks.js"() {
     init_core();
     init_regexes();
     init_util();
@@ -2148,10 +2148,10 @@ var init_checks = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js
 var Doc;
 var init_doc = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/doc.js"() {
     Doc = class {
       constructor(args = [], closed = {}) {
         this.content = [];
@@ -2194,10 +2194,10 @@ ${content.join("\n")}
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js
 var version;
 var init_versions = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/versions.js"() {
     version = {
       major: 4,
       minor: 6,
@@ -2206,7 +2206,7 @@ var init_versions = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js
 async function validateAsync2(inst, value) {
   const ctx = { async: true };
   return toStandardResult(await inst._zod.run({ value, issues: [] }, ctx), ctx);
@@ -2887,7 +2887,7 @@ function handleRefineResult(result, payload, input2, inst) {
 }
 var $ZodType, toStandardResult, $ZodString, $ZodStringFormat, $ZodGUID, $ZodUUID, $ZodEmail, URL_BAD_FORMAT, URL_UNPARSEABLE, asciiTabOrNewline, $ZodURL, $ZodEmoji, $ZodNanoID, $ZodCUID, $ZodCUID2, $ZodULID, $ZodXID, $ZodKSUID, $ZodISODateTime, $ZodISODate, $ZodISOTime, $ZodISODuration, $ZodIPv4, ipv6Alphabet, $ZodIPv6, $ZodMAC, $ZodCIDRv4, $ZodCIDRv6, base64Charset, $ZodBase64, base64urlCharset, $ZodBase64URL, $ZodE164, CC_SANITIZE, $ZodCreditCard, $ZodIBAN, $ZodJWT, $ZodCustomStringFormat, $ZodNumber, $ZodNumberFormat, $ZodBoolean, $ZodBigInt, $ZodBigIntFormat, $ZodSymbol, $ZodUndefined, $ZodNull, $ZodAny, $ZodUnknown, $ZodNever, $ZodVoid, $ZodDate, arraySize, mapSize, setSize, $ZodArray, NO_SYMBOL_KEYS, $ZodObject, $ZodObjectJIT, $ZodUnion, $ZodXor, $ZodDiscriminatedUnion, $ZodIntersection, $ZodTuple, $ZodRecord, $ZodMap, $ZodSet, $ZodEnum, $ZodLiteral, $ZodFile, $ZodTransform, $ZodOptional, $ZodExactOptional, $ZodNullable, $ZodDefault, $ZodPrefault, $ZodNonOptional, $ZodSuccess, $ZodCatch, $ZodNaN, $ZodPipe, $ZodCodec, $ZodPreprocess, $ZodReadonly, $ZodTemplateLiteral, $ZodFunction, $ZodPromise, $ZodLazy, $ZodCustom;
 var init_schemas = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/schemas.js"() {
     init_checks();
     init_core();
     init_doc();
@@ -2918,7 +2918,7 @@ var init_schemas = __esm({
         const runChecks = (payload, checks2, ctx) => {
           if (payload.memo)
             return payload;
-          let isAborted = aborted(payload);
+          let isAborted2 = aborted(payload);
           let asyncResult;
           for (const ch of checks2) {
             if (ch._zod.def.when) {
@@ -2927,7 +2927,7 @@ var init_schemas = __esm({
               const shouldRun = ch._zod.def.when(payload);
               if (!shouldRun)
                 continue;
-            } else if (isAborted) {
+            } else if (isAborted2) {
               continue;
             }
             const currLen = payload.issues.length;
@@ -2942,16 +2942,16 @@ var init_schemas = __esm({
                 if (nextLen === currLen)
                   return;
                 attachSchema(payload.issues, currLen, inst);
-                if (!isAborted)
-                  isAborted = aborted(payload, currLen);
+                if (!isAborted2)
+                  isAborted2 = aborted(payload, currLen);
               });
             } else {
               const nextLen = payload.issues.length;
               if (nextLen === currLen)
                 continue;
               attachSchema(payload.issues, currLen, inst);
-              if (!isAborted)
-                isAborted = aborted(payload, currLen);
+              if (!isAborted2)
+                isAborted2 = aborted(payload, currLen);
             }
           }
           if (asyncResult) {
@@ -4661,7 +4661,7 @@ var init_schemas = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js
 function isRef(value) {
   return value !== null && typeof value === "object";
 }
@@ -4825,7 +4825,7 @@ function isBackEdge(ctx, value) {
 }
 var $ZodCyclicError, STATE, NO_ISSUES, recursive, NONE, ASSUMED, PROVEN, handoff, open, memo;
 var init_memoizer = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/memoizer.js"() {
     init_util();
     $ZodCyclicError = class extends Error {
       constructor() {
@@ -4943,7 +4943,7 @@ var init_memoizer = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js
 function ar_default() {
   return {
     localeError: error()
@@ -4951,7 +4951,7 @@ function ar_default() {
 }
 var error;
 var init_ar = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ar.js"() {
     init_util();
     error = () => {
       const Sizable = {
@@ -5061,7 +5061,7 @@ var init_ar = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js
 function az_default() {
   return {
     localeError: error2()
@@ -5069,7 +5069,7 @@ function az_default() {
 }
 var error2;
 var init_az = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/az.js"() {
     init_util();
     error2 = () => {
       const Sizable = {
@@ -5178,7 +5178,7 @@ var init_az = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js
 function getBelarusianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -5201,7 +5201,7 @@ function be_default() {
 }
 var error3;
 var init_be = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/be.js"() {
     init_util();
     error3 = () => {
       const Sizable = {
@@ -5353,7 +5353,7 @@ var init_be = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js
 function bg_default() {
   return {
     localeError: error4()
@@ -5361,7 +5361,7 @@ function bg_default() {
 }
 var error4;
 var init_bg = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bg.js"() {
     init_util();
     error4 = () => {
       const Sizable = {
@@ -5485,7 +5485,7 @@ var init_bg = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js
 function bn_default() {
   return {
     localeError: error5()
@@ -5493,7 +5493,7 @@ function bn_default() {
 }
 var error5;
 var init_bn = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/bn.js"() {
     init_util();
     error5 = () => {
       const Sizable = {
@@ -5605,7 +5605,7 @@ var init_bn = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js
 function ca_default() {
   return {
     localeError: error6()
@@ -5613,7 +5613,7 @@ function ca_default() {
 }
 var error6;
 var init_ca = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ca.js"() {
     init_util();
     error6 = () => {
       const Sizable = {
@@ -5725,7 +5725,7 @@ var init_ca = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js
 function ckb_default() {
   return {
     localeError: error7()
@@ -5733,7 +5733,7 @@ function ckb_default() {
 }
 var error7;
 var init_ckb = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ckb.js"() {
     init_util();
     error7 = () => {
       const Sizable = {
@@ -5864,7 +5864,7 @@ var init_ckb = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js
 function cs_default() {
   return {
     localeError: error8()
@@ -5872,7 +5872,7 @@ function cs_default() {
 }
 var error8;
 var init_cs = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/cs.js"() {
     init_util();
     error8 = () => {
       const Sizable = {
@@ -5987,7 +5987,7 @@ var init_cs = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js
 function da_default() {
   return {
     localeError: error9()
@@ -5995,7 +5995,7 @@ function da_default() {
 }
 var error9;
 var init_da = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/da.js"() {
     init_util();
     error9 = () => {
       const Sizable = {
@@ -6114,7 +6114,7 @@ var init_da = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js
 function de_default() {
   return {
     localeError: error10()
@@ -6122,7 +6122,7 @@ function de_default() {
 }
 var error10;
 var init_de = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/de.js"() {
     init_util();
     error10 = () => {
       const Sizable = {
@@ -6234,7 +6234,7 @@ var init_de = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js
 function el_default() {
   return {
     localeError: error11()
@@ -6242,7 +6242,7 @@ function el_default() {
 }
 var error11;
 var init_el = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/el.js"() {
     init_util();
     error11 = () => {
       const Sizable = {
@@ -6353,7 +6353,7 @@ var init_el = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js
 function en_default() {
   return {
     localeError: error12()
@@ -6361,7 +6361,7 @@ function en_default() {
 }
 var error12;
 var init_en = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/en.js"() {
     init_util();
     error12 = () => {
       const Sizable = {
@@ -6484,7 +6484,7 @@ var init_en = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js
 function eo_default() {
   return {
     localeError: error13()
@@ -6492,7 +6492,7 @@ function eo_default() {
 }
 var error13;
 var init_eo = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/eo.js"() {
     init_util();
     error13 = () => {
       const Sizable = {
@@ -6605,7 +6605,7 @@ var init_eo = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js
 function es_default() {
   return {
     localeError: error14()
@@ -6613,7 +6613,7 @@ function es_default() {
 }
 var error14;
 var init_es = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/es.js"() {
     init_util();
     error14 = () => {
       const Sizable = {
@@ -6748,7 +6748,7 @@ var init_es = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js
 function fa_default() {
   return {
     localeError: error15()
@@ -6756,7 +6756,7 @@ function fa_default() {
 }
 var error15;
 var init_fa = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fa.js"() {
     init_util();
     error15 = () => {
       const Sizable = {
@@ -6874,7 +6874,7 @@ var init_fa = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js
 function fi_default() {
   return {
     localeError: error16()
@@ -6882,7 +6882,7 @@ function fi_default() {
 }
 var error16;
 var init_fi = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fi.js"() {
     init_util();
     error16 = () => {
       const Sizable = {
@@ -6998,7 +6998,7 @@ var init_fi = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js
 function fr_default() {
   return {
     localeError: error17()
@@ -7006,7 +7006,7 @@ function fr_default() {
 }
 var error17;
 var init_fr = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr.js"() {
     init_util();
     error17 = () => {
       const Sizable = {
@@ -7134,7 +7134,7 @@ var init_fr = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js
 function fr_CA_default() {
   return {
     localeError: error18()
@@ -7142,7 +7142,7 @@ function fr_CA_default() {
 }
 var error18;
 var init_fr_CA = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/fr-CA.js"() {
     init_util();
     error18 = () => {
       const Sizable = {
@@ -7253,7 +7253,7 @@ var init_fr_CA = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js
 function gu_default() {
   return {
     localeError: error19()
@@ -7261,7 +7261,7 @@ function gu_default() {
 }
 var error19;
 var init_gu = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/gu.js"() {
     init_util();
     error19 = () => {
       const Sizable = {
@@ -7373,7 +7373,7 @@ var init_gu = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js
 function he_default() {
   return {
     localeError: error20()
@@ -7381,7 +7381,7 @@ function he_default() {
 }
 var error20;
 var init_he = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/he.js"() {
     init_util();
     error20 = () => {
       const TypeNames = {
@@ -7581,7 +7581,7 @@ var init_he = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js
 function hi_default() {
   return {
     localeError: error21()
@@ -7589,7 +7589,7 @@ function hi_default() {
 }
 var error21;
 var init_hi = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hi.js"() {
     init_util();
     error21 = () => {
       const Sizable = {
@@ -7699,7 +7699,7 @@ var init_hi = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js
 function hr_default() {
   return {
     localeError: error22()
@@ -7707,7 +7707,7 @@ function hr_default() {
 }
 var error22;
 var init_hr = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hr.js"() {
     init_util();
     error22 = () => {
       const Sizable = {
@@ -7832,7 +7832,7 @@ var init_hr = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js
 function hu_default() {
   return {
     localeError: error23()
@@ -7840,7 +7840,7 @@ function hu_default() {
 }
 var error23;
 var init_hu = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hu.js"() {
     init_util();
     error23 = () => {
       const Sizable = {
@@ -7952,7 +7952,7 @@ var init_hu = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js
 function getArmenianPlural(count, one, many) {
   return Math.abs(count) === 1 ? one : many;
 }
@@ -7970,7 +7970,7 @@ function hy_default() {
 }
 var error24;
 var init_hy = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/hy.js"() {
     init_util();
     error24 = () => {
       const Sizable = {
@@ -8117,7 +8117,7 @@ var init_hy = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js
 function id_default() {
   return {
     localeError: error25()
@@ -8125,7 +8125,7 @@ function id_default() {
 }
 var error25;
 var init_id = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/id.js"() {
     init_util();
     error25 = () => {
       const Sizable = {
@@ -8235,7 +8235,7 @@ var init_id = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js
 function is_default() {
   return {
     localeError: error26()
@@ -8243,7 +8243,7 @@ function is_default() {
 }
 var error26;
 var init_is = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/is.js"() {
     init_util();
     error26 = () => {
       const Sizable = {
@@ -8356,7 +8356,7 @@ var init_is = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js
 function it_default() {
   return {
     localeError: error27()
@@ -8364,7 +8364,7 @@ function it_default() {
 }
 var error27;
 var init_it = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/it.js"() {
     init_util();
     error27 = () => {
       const Sizable = {
@@ -8476,7 +8476,7 @@ var init_it = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js
 function ja_default() {
   return {
     localeError: error28()
@@ -8484,7 +8484,7 @@ function ja_default() {
 }
 var error28;
 var init_ja = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ja.js"() {
     init_util();
     error28 = () => {
       const Sizable = {
@@ -8595,7 +8595,7 @@ var init_ja = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js
 function ka_default() {
   return {
     localeError: error29()
@@ -8603,7 +8603,7 @@ function ka_default() {
 }
 var error29;
 var init_ka = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ka.js"() {
     init_util();
     error29 = () => {
       const Sizable = {
@@ -8719,7 +8719,7 @@ var init_ka = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js
 function km_default() {
   return {
     localeError: error30()
@@ -8727,7 +8727,7 @@ function km_default() {
 }
 var error30;
 var init_km = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/km.js"() {
     init_util();
     error30 = () => {
       const Sizable = {
@@ -8841,17 +8841,17 @@ var init_km = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js
 function kh_default() {
   return km_default();
 }
 var init_kh = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kh.js"() {
     init_km();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js
 function kn_default() {
   return {
     localeError: error31()
@@ -8859,7 +8859,7 @@ function kn_default() {
 }
 var error31;
 var init_kn = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/kn.js"() {
     init_util();
     error31 = () => {
       const Sizable = {
@@ -8973,7 +8973,7 @@ var init_kn = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js
 function ko_default() {
   return {
     localeError: error32()
@@ -8981,7 +8981,7 @@ function ko_default() {
 }
 var error32;
 var init_ko = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ko.js"() {
     init_util();
     error32 = () => {
       const Sizable = {
@@ -9096,7 +9096,7 @@ var init_ko = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js
 function getUnitTypeFromNumber(number4) {
   const abs = Math.abs(number4);
   const last = abs % 10;
@@ -9114,7 +9114,7 @@ function lt_default() {
 }
 var capitalizeFirstCharacter, error33;
 var init_lt = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/lt.js"() {
     init_util();
     capitalizeFirstCharacter = (text2) => {
       return text2.charAt(0).toUpperCase() + text2.slice(1);
@@ -9310,7 +9310,7 @@ var init_lt = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js
 function mk_default() {
   return {
     localeError: error34()
@@ -9318,7 +9318,7 @@ function mk_default() {
 }
 var error34;
 var init_mk = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/mk.js"() {
     init_util();
     error34 = () => {
       const Sizable = {
@@ -9431,7 +9431,7 @@ var init_mk = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js
 function ms_default() {
   return {
     localeError: error35()
@@ -9439,7 +9439,7 @@ function ms_default() {
 }
 var error35;
 var init_ms = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ms.js"() {
     init_util();
     error35 = () => {
       const Sizable = {
@@ -9550,7 +9550,7 @@ var init_ms = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js
 function ne_default() {
   return {
     localeError: error36()
@@ -9558,7 +9558,7 @@ function ne_default() {
 }
 var error36;
 var init_ne = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ne.js"() {
     init_util();
     error36 = () => {
       const Sizable = {
@@ -9668,7 +9668,7 @@ var init_ne = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js
 function nl_default() {
   return {
     localeError: error37()
@@ -9676,7 +9676,7 @@ function nl_default() {
 }
 var error37;
 var init_nl = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nl.js"() {
     init_util();
     error37 = () => {
       const Sizable = {
@@ -9790,7 +9790,7 @@ var init_nl = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js
 function nn_default() {
   return {
     localeError: error38()
@@ -9798,7 +9798,7 @@ function nn_default() {
 }
 var error38;
 var init_nn = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/nn.js"() {
     init_util();
     error38 = () => {
       const Sizable = {
@@ -9910,7 +9910,7 @@ var init_nn = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js
 function no_default() {
   return {
     localeError: error39()
@@ -9918,7 +9918,7 @@ function no_default() {
 }
 var error39;
 var init_no = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/no.js"() {
     init_util();
     error39 = () => {
       const Sizable = {
@@ -10030,7 +10030,7 @@ var init_no = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js
 function ota_default() {
   return {
     localeError: error40()
@@ -10038,7 +10038,7 @@ function ota_default() {
 }
 var error40;
 var init_ota = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ota.js"() {
     init_util();
     error40 = () => {
       const Sizable = {
@@ -10151,7 +10151,7 @@ var init_ota = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js
 function ps_default() {
   return {
     localeError: error41()
@@ -10159,7 +10159,7 @@ function ps_default() {
 }
 var error41;
 var init_ps = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ps.js"() {
     init_util();
     error41 = () => {
       const Sizable = {
@@ -10277,7 +10277,7 @@ var init_ps = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js
 function pl_default() {
   return {
     localeError: error42()
@@ -10285,7 +10285,7 @@ function pl_default() {
 }
 var error42;
 var init_pl = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pl.js"() {
     init_util();
     error42 = () => {
       const Sizable = {
@@ -10398,7 +10398,7 @@ var init_pl = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js
 function pt_default() {
   return {
     localeError: error43()
@@ -10406,7 +10406,7 @@ function pt_default() {
 }
 var error43;
 var init_pt = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt.js"() {
     init_util();
     error43 = () => {
       const Sizable = {
@@ -10548,7 +10548,7 @@ var init_pt = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js
 function pt_BR_default() {
   return {
     localeError: error44()
@@ -10556,7 +10556,7 @@ function pt_BR_default() {
 }
 var error44;
 var init_pt_BR = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/pt-BR.js"() {
     init_util();
     error44 = () => {
       const Sizable = {
@@ -10699,7 +10699,7 @@ var init_pt_BR = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js
 function ro_default() {
   return {
     localeError: error45()
@@ -10707,7 +10707,7 @@ function ro_default() {
 }
 var error45;
 var init_ro = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ro.js"() {
     init_util();
     error45 = () => {
       const Sizable = {
@@ -10828,7 +10828,7 @@ var init_ro = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js
 function getRussianPlural(count, one, few, many) {
   const absCount = Math.abs(count);
   const lastDigit = absCount % 10;
@@ -10851,7 +10851,7 @@ function ru_default() {
 }
 var error46;
 var init_ru = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ru.js"() {
     init_util();
     error46 = () => {
       const Sizable = {
@@ -11003,7 +11003,7 @@ var init_ru = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js
 function sk_default() {
   return {
     localeError: error47()
@@ -11011,7 +11011,7 @@ function sk_default() {
 }
 var error47;
 var init_sk = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sk.js"() {
     init_util();
     error47 = () => {
       const Sizable = {
@@ -11126,7 +11126,7 @@ var init_sk = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js
 function sl_default() {
   return {
     localeError: error48()
@@ -11134,7 +11134,7 @@ function sl_default() {
 }
 var error48;
 var init_sl = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sl.js"() {
     init_util();
     error48 = () => {
       const Sizable = {
@@ -11247,7 +11247,7 @@ var init_sl = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js
 function sv_default() {
   return {
     localeError: error49()
@@ -11255,7 +11255,7 @@ function sv_default() {
 }
 var error49;
 var init_sv = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/sv.js"() {
     init_util();
     error49 = () => {
       const Sizable = {
@@ -11369,7 +11369,7 @@ var init_sv = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js
 function ta_default() {
   return {
     localeError: error50()
@@ -11377,7 +11377,7 @@ function ta_default() {
 }
 var error50;
 var init_ta = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ta.js"() {
     init_util();
     error50 = () => {
       const Sizable = {
@@ -11491,7 +11491,7 @@ var init_ta = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js
 function tg_default() {
   return {
     localeError: error51()
@@ -11499,7 +11499,7 @@ function tg_default() {
 }
 var error51;
 var init_tg = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tg.js"() {
     init_util();
     error51 = () => {
       const Sizable = {
@@ -11614,7 +11614,7 @@ var init_tg = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js
 function th_default() {
   return {
     localeError: error52()
@@ -11622,7 +11622,7 @@ function th_default() {
 }
 var error52;
 var init_th = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/th.js"() {
     init_util();
     error52 = () => {
       const Sizable = {
@@ -11736,7 +11736,7 @@ var init_th = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js
 function tk_default() {
   return {
     localeError: error53()
@@ -11744,7 +11744,7 @@ function tk_default() {
 }
 var error53;
 var init_tk = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tk.js"() {
     init_util();
     error53 = () => {
       const Sizable = {
@@ -11850,7 +11850,7 @@ var init_tk = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js
 function tr_default() {
   return {
     localeError: error54()
@@ -11858,7 +11858,7 @@ function tr_default() {
 }
 var error54;
 var init_tr = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/tr.js"() {
     init_util();
     error54 = () => {
       const Sizable = {
@@ -11967,7 +11967,7 @@ var init_tr = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js
 function uk_default() {
   return {
     localeError: error55()
@@ -11975,7 +11975,7 @@ function uk_default() {
 }
 var error55;
 var init_uk = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uk.js"() {
     init_util();
     error55 = () => {
       const Sizable = {
@@ -12087,17 +12087,17 @@ var init_uk = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js
 function ua_default() {
   return uk_default();
 }
 var init_ua = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ua.js"() {
     init_uk();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js
 function ur_default() {
   return {
     localeError: error56()
@@ -12105,7 +12105,7 @@ function ur_default() {
 }
 var error56;
 var init_ur = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/ur.js"() {
     init_util();
     error56 = () => {
       const Sizable = {
@@ -12219,7 +12219,7 @@ var init_ur = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js
 function uz_default() {
   return {
     localeError: error57()
@@ -12227,7 +12227,7 @@ function uz_default() {
 }
 var error57;
 var init_uz = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/uz.js"() {
     init_util();
     error57 = () => {
       const Sizable = {
@@ -12339,7 +12339,7 @@ var init_uz = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js
 function vi_default() {
   return {
     localeError: error58()
@@ -12347,7 +12347,7 @@ function vi_default() {
 }
 var error58;
 var init_vi = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/vi.js"() {
     init_util();
     error58 = () => {
       const Sizable = {
@@ -12459,7 +12459,7 @@ var init_vi = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js
 function zh_CN_default() {
   return {
     localeError: error59()
@@ -12467,7 +12467,7 @@ function zh_CN_default() {
 }
 var error59;
 var init_zh_CN = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-CN.js"() {
     init_util();
     error59 = () => {
       const Sizable = {
@@ -12580,7 +12580,7 @@ var init_zh_CN = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js
 function zh_TW_default() {
   return {
     localeError: error60()
@@ -12588,7 +12588,7 @@ function zh_TW_default() {
 }
 var error60;
 var init_zh_TW = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/zh-TW.js"() {
     init_util();
     error60 = () => {
       const Sizable = {
@@ -12699,7 +12699,7 @@ var init_zh_TW = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js
 function yo_default() {
   return {
     localeError: error61()
@@ -12707,7 +12707,7 @@ function yo_default() {
 }
 var error61;
 var init_yo = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/yo.js"() {
     init_util();
     error61 = () => {
       const Sizable = {
@@ -12818,7 +12818,7 @@ var init_yo = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js
 var locales_exports = {};
 __export(locales_exports, {
   ar: () => ar_default,
@@ -12886,7 +12886,7 @@ __export(locales_exports, {
   zhTW: () => zh_TW_default
 });
 var init_locales = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/locales/index.js"() {
     init_ar();
     init_az();
     init_be();
@@ -12953,13 +12953,13 @@ var init_locales = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js
 function registry() {
   return new $ZodRegistry();
 }
 var _a2, $output, $input, $ZodRegistry, globalRegistry;
 var init_registries = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/registries.js"() {
     $output = /* @__PURE__ */ Symbol("ZodOutput");
     $input = /* @__PURE__ */ Symbol("ZodInput");
     $ZodRegistry = class {
@@ -13007,7 +13007,7 @@ var init_registries = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js
 function compileValidator(schema, parser) {
   try {
     return compileFn(schema, { assertOnly: true });
@@ -14569,7 +14569,7 @@ function generateTransformCheck(doc, ctx, schema, accessor) {
 }
 var INVALID, FALLBACK_FLAG, ZodCompileAsyncError, ZodCompileUnsupportedError, WHEN_DEFAULTED_CHECKS, PATTERN_IS_COMPLETE;
 var init_compile = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/compile.js"() {
     init_core();
     init_doc();
     init_memoizer();
@@ -14628,7 +14628,7 @@ var init_compile = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -15681,7 +15681,7 @@ function _stringFormat(Class2, format, fnOrRegex, _params = {}) {
 }
 var TimePrecision;
 var init_api = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/api.js"() {
     init_checks();
     init_registries();
     init_schemas();
@@ -15696,7 +15696,7 @@ var init_api = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -16212,7 +16212,7 @@ function isTransforming(_schema, _ctx) {
 }
 var FOLDABLE_KEYS, UNION_KEYS, createToJSONSchemaMethod, createStandardJSONSchemaMethod;
 var init_to_json_schema = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/to-json-schema.js"() {
     init_registries();
     init_util();
     FOLDABLE_KEYS = /* @__PURE__ */ new Set(["type", "properties", "required", "additionalProperties"]);
@@ -16233,7 +16233,7 @@ var init_to_json_schema = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js
 function aggregateChecks(schema) {
   const agg = {};
   const def = schema._zod.def;
@@ -16383,7 +16383,7 @@ function toJSONSchema(input2, params) {
 }
 var narrowMin, narrowMax, narrowBoth, addDivisor, addPattern, intersectMime, setFormat, minContributor, maxContributor, formatContributor, contributors, formatMap, exactPatterns, exactPattern, stringProcessor, numberProcessor, booleanProcessor, bigintProcessor, symbolProcessor, nullProcessor, undefinedProcessor, voidProcessor, neverProcessor, anyProcessor, unknownProcessor, dateProcessor, enumProcessor, literalProcessor, nanProcessor, templateLiteralProcessor, fileProcessor, successProcessor, customProcessor, functionProcessor, transformProcessor, mapProcessor, setProcessor, arrayProcessor, objectProcessor, unionProcessor, intersectionProcessor, tupleProcessor, pendingRecords, recordProcessor, nullableProcessor, nonoptionalProcessor, UNREPRESENTABLE_DEFAULT, defaultProcessor, prefaultProcessor, catchProcessor, pipeProcessor, readonlyProcessor, promiseProcessor, optionalProcessor, lazyProcessor, allProcessors;
 var init_json_schema_processors = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-processors.js"() {
     init_regexes();
     init_schemas();
     init_to_json_schema();
@@ -16990,10 +16990,10 @@ var init_json_schema_processors = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js
 var JSONSchemaGenerator;
 var init_json_schema_generator = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema-generator.js"() {
     init_json_schema_processors();
     init_to_json_schema();
     JSONSchemaGenerator = class {
@@ -17075,14 +17075,14 @@ var init_json_schema_generator = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js
 var json_schema_exports = {};
 var init_json_schema = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/json-schema.js"() {
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js
 var core_exports2 = {};
 __export(core_exports2, {
   $ZodAny: () => $ZodAny,
@@ -17399,7 +17399,7 @@ __export(core_exports2, {
   withParser: () => withParser
 });
 var init_core2 = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/index.js"() {
     init_core();
     init_parse();
     init_errors2();
@@ -17422,7 +17422,7 @@ var init_core2 = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js
 var checks_exports2 = {};
 __export(checks_exports2, {
   endsWith: () => _endsWith,
@@ -17457,12 +17457,12 @@ __export(checks_exports2, {
   uppercase: () => _uppercase
 });
 var init_checks2 = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/checks.js"() {
     init_core2();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
     configurable: true,
@@ -17479,7 +17479,7 @@ function _lazyMethod(proto, key, make) {
 }
 var _installedErrorProtos, initializer2, ZodError, ZodRealError;
 var init_errors3 = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/errors.js"() {
     init_core2();
     init_core2();
     init_util();
@@ -17516,10 +17516,10 @@ var init_errors3 = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js
 var parse2, parseAsync2, safeParse2, safeParseAsync2, encode2, decode2, encodeAsync2, decodeAsync2, safeEncode2, safeDecode2, safeEncodeAsync2, safeDecodeAsync2;
 var init_parse2 = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/parse.js"() {
     init_core2();
     init_errors3();
     init_core2();
@@ -17538,7 +17538,7 @@ var init_parse2 = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js
 var schemas_exports2 = {};
 __export(schemas_exports2, {
   ZodAny: () => ZodAny,
@@ -18212,7 +18212,7 @@ function preprocess(fn, schema) {
 }
 var ZodType, _ZodString, ZodString, ZodStringFormat, ZodISODateTime, ZodISODate, ZodISOTime, ZodISODuration, ZodEmail, ZodGUID, ZodUUID, ZodURL, ZodEmoji, ZodNanoID, ZodCUID, ZodCUID2, ZodULID, ZodXID, ZodKSUID, ZodIPv4, ZodMAC, ZodIPv6, ZodCIDRv4, ZodCIDRv6, ZodBase64, ZodBase64URL, ZodE164, ZodCreditCard, ZodIBAN, ZodJWT, ZodCustomStringFormat, ZodNumber, ZodNumberFormat, ZodBoolean, ZodBigInt, ZodBigIntFormat, ZodSymbol, ZodUndefined, ZodNull, ZodAny, ZodUnknown, ZodNever, ZodVoid, ZodDate, ZodArray, ZodObject, ZodUnion, ZodXor, ZodDiscriminatedUnion, ZodIntersection, ZodTuple, ZodRecord, ZodMap, ZodSet, ZodEnum, ZodLiteral, ZodFile, ZodTransform, ZodOptional, ZodExactOptional, ZodNullable, ZodDefault, ZodPrefault, ZodNonOptional, ZodSuccess, ZodCatch, ZodNaN, ZodPipe, ZodCodec, ZodPreprocess, ZodReadonly, ZodTemplateLiteral, ZodLazy, ZodPromise, ZodFunction, ZodCustom, describe2, meta2, ZodInstanceOf, stringbool;
 var init_schemas2 = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/schemas.js"() {
     init_core2();
     init_core2();
     init_json_schema_processors();
@@ -19195,7 +19195,7 @@ var init_schemas2 = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js
 function setErrorMap(map2) {
   config({
     customError: map2
@@ -19206,7 +19206,7 @@ function getErrorMap() {
 }
 var ZodIssueCode, ZodFirstPartyTypeKind;
 var init_compat = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/compat.js"() {
     init_core2();
     ZodIssueCode = {
       invalid_type: "invalid_type",
@@ -19226,7 +19226,7 @@ var init_compat = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js
 var iso_exports = {};
 __export(iso_exports, {
   ZodISODate: () => ZodISODate,
@@ -19251,14 +19251,14 @@ function duration2(params) {
   return _isoDuration(ZodISODuration, params);
 }
 var init_iso = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/iso.js"() {
     init_core2();
     init_schemas2();
     init_schemas2();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js
 function detectVersion(schema, defaultTarget) {
   const $schema = schema.$schema;
   if ($schema === "https://json-schema.org/draft/2020-12/schema") {
@@ -19889,7 +19889,7 @@ function fromJSONSchema(schema, params) {
 }
 var z, RECOGNIZED_KEYS, SCHEMA_KEYWORDS, SCHEMA_MAP_KEYWORDS, fullTime;
 var init_from_json_schema = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/from-json-schema.js"() {
     init_registries();
     init_util();
     init_checks2();
@@ -20001,7 +20001,7 @@ var init_from_json_schema = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
     const h = fnOrHandlers[node2._zod.def.type];
@@ -20156,14 +20156,14 @@ function visit(schema, fnOrHandlers) {
 }
 var RESOLVING;
 var init_visit = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/core/visit.js"() {
     init_schemas();
     init_util();
     RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js
 function deepPartial(schema) {
   return visit(schema, {
     object: (s) => s.partial(),
@@ -20175,13 +20175,13 @@ function deepPartial(schema) {
   });
 }
 var init_deep_partial = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/deep-partial.js"() {
     init_visit();
     init_schemas2();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js
 function withChecks(side, checks) {
   if (!checks?.length)
     return side;
@@ -20211,14 +20211,14 @@ function output(schema) {
   });
 }
 var init_in_out = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/in-out.js"() {
     init_util();
     init_visit();
     init_schemas2();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js
 var coerce_exports = {};
 __export(coerce_exports, {
   bigint: () => bigint3,
@@ -20243,13 +20243,13 @@ function date4(params) {
   return _coercedDate(ZodDate, params);
 }
 var init_coerce = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/coerce.js"() {
     init_core2();
     init_schemas2();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js
 var external_exports = {};
 __export(external_exports, {
   $brand: () => $brand,
@@ -20512,7 +20512,7 @@ __export(external_exports, {
   xor: () => xor
 });
 var init_external = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/v4/classic/external.js"() {
     init_core2();
     init_schemas2();
     init_checks2();
@@ -20531,9 +20531,9 @@ var init_external = __esm({
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js
+// node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js
 var init_zod = __esm({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js"() {
+  "node_modules/.pnpm/zod@4.6.7/node_modules/zod/index.js"() {
     init_external();
     init_external();
   }
@@ -21800,6 +21800,29 @@ var init_graphql_query = __esm({
   }
 });
 
+// packages/shared/dist/web-traffic-headers.js
+function webTrafficHeaders(kind = "any", options = {}) {
+  return {
+    "user-agent": options.userAgent ?? WEB_TRAFFIC_USER_AGENT,
+    accept: WEB_TRAFFIC_ACCEPT[kind],
+    "accept-language": WEB_TRAFFIC_ACCEPT_LANGUAGE
+  };
+}
+var WEB_TRAFFIC_USER_AGENT, WEB_TRAFFIC_ACCEPT_LANGUAGE, WEB_TRAFFIC_ACCEPT;
+var init_web_traffic_headers = __esm({
+  "packages/shared/dist/web-traffic-headers.js"() {
+    "use strict";
+    WEB_TRAFFIC_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36";
+    WEB_TRAFFIC_ACCEPT_LANGUAGE = "en-US,en;q=0.9";
+    WEB_TRAFFIC_ACCEPT = {
+      html: "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8",
+      json: "application/json, text/plain, */*",
+      image: "image/webp,image/apng,image/jpeg,image/png,image/*,*/*;q=0.8",
+      any: "*/*"
+    };
+  }
+});
+
 // packages/shared/dist/index.js
 var init_dist = __esm({
   "packages/shared/dist/index.js"() {
@@ -21841,12 +21864,13 @@ var init_dist = __esm({
     init_sync();
     init_bounded_json();
     init_graphql_query();
+    init_web_traffic_headers();
   }
 });
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js
+// node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js
 var require_cjs = __commonJS({
-  "../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js"(exports) {
+  "node_modules/.pnpm/tldts@7.6.6/node_modules/tldts/dist/cjs/index.js"(exports) {
     "use strict";
     function shareSameDomainSuffix(hostname3, vhost) {
       if (hostname3.endsWith(vhost)) {
@@ -22985,6 +23009,15 @@ function gatewayFields(target) {
     if (value !== void 0 && value.length > 0)
       fields.set(name, value);
   }
+  if (target.method !== void 0 && target.method !== "GET") {
+    fields.set("method", target.method);
+  }
+  if (target.body !== void 0) {
+    fields.set("body", target.body);
+  }
+  if (target.contentType !== void 0 && target.contentType.length > 0) {
+    fields.set("contentType", target.contentType);
+  }
   fields.set("url", target.targetUrl);
   return fields;
 }
@@ -23028,6 +23061,10 @@ async function fetchThroughGateway(config2, options) {
     cache: "no-store",
     ...options.signal !== void 0 ? { signal: options.signal } : {}
   };
+  const isUpstreamPost = options.method === "POST" || options.body !== void 0;
+  if (isUpstreamPost) {
+    return fetchImpl(endpoint, { ...init, method: "POST", body: fields });
+  }
   for (; ; ) {
     const mode = gatewayMethod.get(endpoint.origin);
     if (mode === "post") {
@@ -23083,9 +23120,13 @@ var init_types = __esm({
 });
 
 // packages/platform/dist/errors.js
+function platformCancelled(message) {
+  return createAppError({ code: "platform.cancelled", message });
+}
 var init_errors4 = __esm({
   "packages/platform/dist/errors.js"() {
     "use strict";
+    init_dist();
   }
 });
 
@@ -23319,9 +23360,10 @@ var init_provider_transport = __esm({
     providerOperationStepTransportSchema = strictObject({
       method: _enum2(PROVIDER_TRANSPORT_METHODS),
       url: string2().min(8).max(2048).refine((value) => value.startsWith("https://"), { error: "must be an https template" }),
+      response: _enum2(["html", "json"]).optional(),
       params: record(string2().min(1).max(64), providerParamSpecSchema).optional(),
       query: record(string2().min(1).max(64), providerQueryGrantSchema).optional(),
-      headers: record(string2().min(1).max(64).refine((value) => /^[A-Za-z0-9-]+$/.test(value)), string2().max(512)).refine((headers) => Object.keys(headers).length <= 3, { message: "too many headers" }).optional(),
+      headers: record(string2().min(1).max(64).refine((value) => /^[A-Za-z0-9-]+$/.test(value)), string2().max(512)).refine((headers) => Object.keys(headers).length <= 4, { message: "too many headers" }).optional(),
       contextHeaders: array(_enum2(PROVIDER_CONTEXT_HEADERS)).max(PROVIDER_CONTEXT_HEADERS.length).refine((headers) => new Set(headers).size === headers.length).optional(),
       state: providerTransportStateSchema.optional(),
       body: providerTransportBodySchema.optional()
@@ -23558,6 +23600,12 @@ function shortRefusalMs(result) {
   const wait = result.error.details.retryAfterMs;
   return typeof wait === "number" && wait > 0 && wait <= MAX_HOLD_MS ? wait : void 0;
 }
+function isAborted(signal) {
+  return signal?.aborted === true;
+}
+function cancelledResult() {
+  return err(platformCancelled("The provider request was cancelled."));
+}
 function createGatewayPacer() {
   const lanes = /* @__PURE__ */ new Map();
   const pump = (lane) => {
@@ -23577,8 +23625,36 @@ function createGatewayPacer() {
       start();
     }
   };
+  const acquireSlot = (lane, signal) => {
+    if (signal?.aborted === true)
+      return Promise.resolve(false);
+    return new Promise((resolve) => {
+      let settled = false;
+      const start = () => {
+        if (settled)
+          return;
+        settled = true;
+        signal?.removeEventListener("abort", onAbort);
+        resolve(true);
+      };
+      const onAbort = () => {
+        if (settled)
+          return;
+        settled = true;
+        const index = lane.waiting.indexOf(start);
+        if (index >= 0)
+          lane.waiting.splice(index, 1);
+        resolve(false);
+      };
+      signal?.addEventListener("abort", onAbort, { once: true });
+      lane.waiting.push(start);
+      pump(lane);
+    });
+  };
   return {
-    async run(targetUrl, send) {
+    async run(targetUrl, send, signal) {
+      if (isAborted(signal))
+        return cancelledResult();
       const host = URL.parse(targetUrl)?.host ?? "";
       const lane = lanes.get(host) ?? {
         active: 0,
@@ -23588,10 +23664,9 @@ function createGatewayPacer() {
       };
       lanes.set(host, lane);
       for (let holds = 0; ; holds += 1) {
-        await new Promise((resolve) => {
-          lane.waiting.push(resolve);
-          pump(lane);
-        });
+        const acquired = await acquireSlot(lane, signal);
+        if (!acquired)
+          return cancelledResult();
         const attempt = async () => {
           const result2 = await send();
           const wait2 = shortRefusalMs(result2);
@@ -23603,8 +23678,9 @@ function createGatewayPacer() {
           lane.active -= 1;
           pump(lane);
         });
-        if (wait === void 0 || holds >= MAX_HOLDS_PER_REQUEST)
+        if (isAborted(signal) || wait === void 0 || holds >= MAX_HOLDS_PER_REQUEST) {
           return result;
+        }
       }
     }
   };
@@ -23613,8 +23689,10 @@ var MAX_CONCURRENT_PER_HOST, MAX_HOLD_MS, MAX_HOLDS_PER_REQUEST;
 var init_gateway_pacer = __esm({
   "packages/platform/dist/gateway-pacer.js"() {
     "use strict";
+    init_dist();
+    init_errors4();
     MAX_CONCURRENT_PER_HOST = 4;
-    MAX_HOLD_MS = 3e3;
+    MAX_HOLD_MS = 5e3;
     MAX_HOLDS_PER_REQUEST = 2;
   }
 });
@@ -24027,6 +24105,7 @@ var init_main_process_fetch = __esm({
   "apps/desktop/src/main/main-process-fetch.ts"() {
     "use strict";
     init_dist2();
+    init_dist();
     MAX_REDIRECTS = 5;
     MAX_RESPONSE_BYTES = 64 * 1024 * 1024;
     HOP_TIMEOUT_MS = 3e4;
@@ -24080,9 +24159,8 @@ var init_main_process_fetch = __esm({
         {
           method: hop.method ?? "GET",
           headers: {
-            // Some provider APIs reject a missing or generic client identity.
-            "user-agent": "MangaVerse/0.0.1",
-            accept: "*/*",
+            // Standard web-browser headers so normal provider fetches do not trip crawler filters.
+            ...webTrafficHeaders("any"),
             "accept-encoding": "identity",
             ...hop.headers,
             // The hop owns these: the URL's host, and framing it computes itself.
@@ -24202,7 +24280,7 @@ var init_main_process_fetch = __esm({
 
 // scripts/recipe-test.mjs
 import { lookup } from "node:dns/promises";
-import { existsSync, readFileSync, realpathSync } from "node:fs";
+import { existsSync, realpathSync } from "node:fs";
 import { lstat, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -24414,7 +24492,7 @@ function createRequestGate(options) {
 // packages/extensions-sdk/dist/parse-html.js
 init_dist();
 
-// ../../../../../../Documents/projects/personal/mangaverse/node_modules/.pnpm/node-html-parser@9.0.16/node_modules/node-html-parser/dist/index.mjs
+// node_modules/.pnpm/node-html-parser@9.0.16/node_modules/node-html-parser/dist/index.mjs
 var __create2 = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -29003,7 +29081,12 @@ var RECIPE_TRANSFORM_STRING_NAMES_V2 = [
   "base64-decode"
 ];
 var RECIPE_PARAM_TYPES = ["string", "integer", "boolean"];
-var RECIPE_ALLOWED_HEADERS = ["accept", "accept-language", "user-agent"];
+var RECIPE_ALLOWED_HEADERS = [
+  "accept",
+  "accept-language",
+  "user-agent",
+  "x-requested-with"
+];
 var RECIPE_REQUEST_METHODS = ["GET", "HEAD", "POST"];
 var RECIPE_CONTEXT_HEADERS = ["referer", "origin", "user-agent"];
 var RECIPE_BODY_CONTENT_TYPES = {
@@ -29011,6 +29094,12 @@ var RECIPE_BODY_CONTENT_TYPES = {
   json: "application/json",
   graphql: "application/json"
 };
+var RECIPE_CLIENT_FILTER_FIELDS = ["title", "altTitles", "description"];
+var RECIPE_CLIENT_FILTER_MATCH_MODES = ["tokens", "contains"];
+var RECIPE_CLIENT_FILTER_DEFAULT_CACHE_TTL_MS = 5 * 6e4;
+var RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS = 0;
+var RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS = 15 * 6e4;
+var RECIPE_CLIENT_FILTER_DEFAULT_LIMIT = 20;
 var RECIPE_LIMITS = {
   /** Serialized recipe documents larger than this are rejected before parsing. */
   documentBytes: 64 * 1024,
@@ -29018,6 +29107,18 @@ var RECIPE_LIMITS = {
   responseBytes: 4 * 1024 * 1024,
   /** Items a browse/search operation may return. More means the recipe selected wrong. */
   items: 250,
+  /** Items a static catalog index (`clientFilter` search) may parse before local filtering. */
+  catalogItems: 5e3,
+  /** Alternate titles a single catalog item may index for `clientFilter` matching. */
+  catalogAltTitles: 32,
+  /** Most parsed static catalog indexes kept in memory at once. */
+  catalogCacheEntries: 8,
+  /** Maximum total indexed catalog items held across the in-memory catalog cache. */
+  catalogCacheTotalItems: 2e4,
+  /** Longest search query accepted by `clientFilter`. */
+  clientFilterQueryLength: 200,
+  /** Most whitespace tokens a `clientFilter` token query evaluates. */
+  clientFilterMaxTokens: 16,
   /** Chapters one response may return (single-page HTML chapter lists can exceed 250). */
   chaptersItems: 2e3,
   /** Page images one chapter response may return (long webtoons can exceed 250 slices). */
@@ -29107,18 +29208,24 @@ var RECIPE_LIMITS = {
 };
 var RECIPE_DEFAULT_TIMEOUT_MS = 15e3;
 var RECIPE_MAX_TIMEOUT_MS = 3e4;
-var RECIPE_V2_MAP_FIELDS = ["communityScore", "chapterCount"];
+var RECIPE_V2_MAP_FIELDS = [
+  "communityScore",
+  "chapterCount",
+  "altTitles",
+  "description"
+];
 var RECIPE_SCORE_SCALES = [5, 10, 100];
-var SEARCH_OPTIONAL_FIELDS = ["coverUrl", ...RECIPE_V2_MAP_FIELDS];
+var BROWSE_OPTIONAL_FIELDS = ["coverUrl", "communityScore", "chapterCount"];
+var SEARCH_OPTIONAL_FIELDS = [...BROWSE_OPTIONAL_FIELDS, "altTitles", "description"];
 var RECIPE_MAP_FIELDS = {
   search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseLatest: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browsePopular: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseTrending: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseRecent: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseTopRated: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseFinished: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseGenre: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseLatest: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browsePopular: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseTrending: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseRecent: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseTopRated: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseFinished: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseGenre: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
   detail: {
     required: ["mangaId", "title"],
     optional: ["description", "coverUrl", "contentRating", "tags"]
@@ -30511,10 +30618,18 @@ var paramsSchema = record(string2(), paramSpecSchema).superRefine((params, ctx) 
 var headersSchema = record(string2(), string2().max(RECIPE_LIMITS.headerLength)).superRefine((headers, ctx) => {
   const allowed = RECIPE_ALLOWED_HEADERS;
   for (const [name, value] of Object.entries(headers)) {
-    if (!allowed.includes(name.toLowerCase())) {
+    const lower = name.toLowerCase();
+    if (!allowed.includes(lower)) {
       ctx.addIssue({
         code: "custom",
         message: `header is not allowed; use one of: ${RECIPE_ALLOWED_HEADERS.join(", ")}`,
+        path: [name]
+      });
+    }
+    if (lower === "x-requested-with" && value !== "XMLHttpRequest") {
+      ctx.addIssue({
+        code: "custom",
+        message: 'x-requested-with header must be "XMLHttpRequest"',
         path: [name]
       });
     }
@@ -30702,7 +30817,7 @@ function refineRequestV2(request2, ctx) {
   }
 }
 var requestV2Schema = strictObject({
-  method: _enum2(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }),
+  method: _enum2(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }).default("GET"),
   ...requestShapeV2,
   body: bodyV2Schema.optional(),
   contextHeaders: array(_enum2(RECIPE_CONTEXT_HEADERS)).max(RECIPE_CONTEXT_HEADERS.length).refine((headers) => new Set(headers).size === headers.length, {
@@ -30729,7 +30844,7 @@ var languagePlanSchema = discriminatedUnion("mode", [
   })
 ]);
 var stepV2Schema = strictObject({
-  method: _enum2(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }),
+  method: _enum2(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }).default("GET"),
   ...requestShapeV2,
   body: bodyV2Schema.optional(),
   contextHeaders: array(_enum2(RECIPE_CONTEXT_HEADERS)).max(RECIPE_CONTEXT_HEADERS.length).refine((headers) => new Set(headers).size === headers.length, {
@@ -30853,6 +30968,21 @@ var operationSchema = discriminatedUnion("response", [
   jsonOperationSchema,
   htmlOperationSchema
 ]);
+var clientFilterSchema = strictObject({
+  fields: array(_enum2(RECIPE_CLIENT_FILTER_FIELDS), {
+    error: `fields must be an array of: ${RECIPE_CLIENT_FILTER_FIELDS.join(", ")}`
+  }).min(1, { error: "fields must not be empty" }).max(RECIPE_CLIENT_FILTER_FIELDS.length).refine((fields) => new Set(fields).size === fields.length, {
+    message: "fields must not repeat"
+  }),
+  match: _enum2(RECIPE_CLIENT_FILTER_MATCH_MODES, {
+    error: `match must be one of: ${RECIPE_CLIENT_FILTER_MATCH_MODES.join(", ")}`
+  }).optional(),
+  cacheTtlMs: number2().int({ error: "cacheTtlMs must be an integer" }).min(RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS, {
+    error: `cacheTtlMs must be at least ${RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS}`
+  }).max(RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS, {
+    error: `cacheTtlMs must not exceed ${RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS}`
+  }).optional()
+});
 var operationV2BaseFields = {
   request: requestV2Schema.optional(),
   /** Ordered multi-step request plan; mutually exclusive with `request`. */
@@ -30862,6 +30992,11 @@ var operationV2BaseFields = {
   baseUrl: httpsUrlSchema.optional(),
   pagination: paginationSchema.optional(),
   language: languagePlanSchema.optional(),
+  /**
+   * Declarative client-side search/filter over a static catalog index. Only
+   * allowed on a v2 single-request GET `search` operation.
+   */
+  clientFilter: clientFilterSchema.optional(),
   /** Host-derived per-page Referer opt-in. Only the `pages` operation may declare it. */
   imageReferer: literal("origin").optional(),
   /** The top of the source's own score range for `communityScore`; 10 when left out. */
@@ -31030,6 +31165,45 @@ function checkScoreScale(ctx, operation, op) {
   if (op.scoreScale === void 0 || "communityScore" in op.map)
     return;
   addOperationIssue(ctx, operation, "scoreScale needs a communityScore map field", ["scoreScale"]);
+}
+var CLIENT_FILTER_LOCAL_PARAMS = ["query", "page", "limit", "offset"];
+function checkClientFilter(ctx, operation, op) {
+  const filter2 = op.clientFilter;
+  if (filter2 === void 0)
+    return;
+  if (operation !== "search") {
+    addOperationIssue(ctx, operation, "clientFilter is only allowed on the search operation", [
+      "clientFilter"
+    ]);
+    return;
+  }
+  if (op.steps !== void 0) {
+    addOperationIssue(ctx, operation, "clientFilter search operations are single-request and cannot declare steps", ["steps"]);
+  }
+  if (op.request !== void 0 && op.request.method !== "GET") {
+    addOperationIssue(ctx, operation, "clientFilter search operations must use GET", [
+      "request",
+      "method"
+    ]);
+  }
+  if (op.pagination !== void 0) {
+    addOperationIssue(ctx, operation, "clientFilter handles pagination locally and cannot be combined with server pagination", ["pagination"]);
+  }
+  if (op.request !== void 0) {
+    for (const localName of CLIENT_FILTER_LOCAL_PARAMS) {
+      if (Object.prototype.hasOwnProperty.call(op.request.params, localName)) {
+        addOperationIssue(ctx, operation, `param "${localName}" is handled locally by clientFilter and must not be declared in request.params`, ["request", "params", localName]);
+      }
+    }
+  }
+  for (const field of filter2.fields) {
+    if (!(field in op.map)) {
+      addOperationIssue(ctx, operation, `clientFilter field "${field}" must be declared in map`, [
+        "clientFilter",
+        "fields"
+      ]);
+    }
+  }
 }
 function checkPaginationOperation(ctx, operation, op, declared) {
   const pagination = op.pagination;
@@ -31379,7 +31553,8 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
     if (languagePlan) {
       checkLanguagePlan(ctx, name, operation);
       checkScoreScale(ctx, name, operation);
-    } else {
+      checkClientFilter(ctx, name, operation);
+    } else if (isRecipeSearchShapedOperation(name)) {
       for (const key of RECIPE_V2_MAP_FIELDS) {
         if (key in operation.map) {
           addOperationIssue(ctx, name, `map field "${key}" needs schemaVersion 2`, ["map", key]);
@@ -31559,6 +31734,165 @@ function parseRecipeDocument(text2) {
   }
   return validateRecipeDocument(parsed.value);
 }
+
+// packages/extensions-sdk/dist/recipe/client-filter.js
+function normalizeFilterText(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function normalizeFilterFallbackText(value) {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+}
+function indexCatalogEntry(item, originalIndex, altTitles) {
+  const normalizedAlts = [];
+  const fallbackAlts = [];
+  for (const alt of altTitles) {
+    const normalized = normalizeFilterText(alt);
+    if (normalized.length > 0)
+      normalizedAlts.push(normalized);
+    const fallback = normalizeFilterFallbackText(alt);
+    if (fallback.length > 0)
+      fallbackAlts.push(fallback);
+  }
+  return {
+    item,
+    originalIndex,
+    title: normalizeFilterText(item.title),
+    titleFallback: normalizeFilterFallbackText(item.title),
+    altTitles: normalizedAlts,
+    altTitlesFallback: fallbackAlts,
+    description: item.description !== void 0 ? normalizeFilterText(item.description) : void 0,
+    descriptionFallback: item.description !== void 0 ? normalizeFilterFallbackText(item.description) : void 0
+  };
+}
+function rankCatalogEntry(entry, effectiveQuery, tokens, useFallback, match, hasTitle, hasAltTitles, hasDescription) {
+  const title = useFallback ? entry.titleFallback : entry.title;
+  const alts = useFallback ? entry.altTitlesFallback : entry.altTitles;
+  const desc = useFallback ? entry.descriptionFallback : entry.description;
+  if (hasTitle && title === effectiveQuery)
+    return 0;
+  if (hasTitle && title.startsWith(effectiveQuery))
+    return 1;
+  if (hasAltTitles && alts.some((alt) => alt === effectiveQuery))
+    return 2;
+  if (hasAltTitles && alts.some((alt) => alt.startsWith(effectiveQuery)))
+    return 3;
+  if (hasTitle && title.includes(effectiveQuery))
+    return 4;
+  if (match === "tokens" && hasTitle && tokens.length > 0) {
+    if (tokens.every((token) => title.includes(token)))
+      return 5;
+  }
+  if (hasAltTitles && alts.some((alt) => alt.includes(effectiveQuery)))
+    return 6;
+  if (match === "tokens" && hasAltTitles && tokens.length > 0) {
+    if (alts.some((alt) => tokens.every((token) => alt.includes(token))))
+      return 7;
+  }
+  if (hasDescription && desc !== void 0 && desc.includes(effectiveQuery))
+    return 8;
+  if (match === "tokens" && tokens.length > 0) {
+    const allMatchAcrossFields = tokens.every((token) => hasTitle && title.includes(token) || hasAltTitles && alts.some((alt) => alt.includes(token)) || hasDescription && desc !== void 0 && desc.includes(token));
+    if (allMatchAcrossFields)
+      return 9;
+  }
+  return void 0;
+}
+function filterAndPaginateCatalog(entries, options) {
+  const { offset, limit, fields, match } = options;
+  const trimmed = options.query.trim();
+  if (trimmed.length === 0) {
+    const page2 = entries.slice(offset, offset + limit);
+    return {
+      items: page2.map((entry) => entry.item),
+      hasMore: offset + page2.length < entries.length
+    };
+  }
+  const normalizedQuery = normalizeFilterText(trimmed);
+  const useFallback = normalizedQuery.length === 0;
+  const effectiveQuery = useFallback ? normalizeFilterFallbackText(trimmed) : normalizedQuery;
+  const tokens = match === "tokens" ? effectiveQuery.split(" ").filter(Boolean).slice(0, RECIPE_LIMITS.clientFilterMaxTokens) : [];
+  const hasTitle = fields.includes("title");
+  const hasAltTitles = fields.includes("altTitles");
+  const hasDescription = fields.includes("description");
+  const ranked = [];
+  for (const entry of entries) {
+    const tier = rankCatalogEntry(entry, effectiveQuery, tokens, useFallback, match, hasTitle, hasAltTitles, hasDescription);
+    if (tier !== void 0)
+      ranked.push({ tier, entry });
+  }
+  ranked.sort((left, right) => left.tier - right.tier || left.entry.originalIndex - right.entry.originalIndex);
+  const page = ranked.slice(offset, offset + limit);
+  return {
+    items: page.map((entry) => entry.entry.item),
+    hasMore: offset + page.length < ranked.length
+  };
+}
+function buildCatalogCacheKey(providerId, operation, resolvedRequestUrl, recipeFingerprint) {
+  return JSON.stringify([providerId, operation, resolvedRequestUrl, recipeFingerprint]);
+}
+function createRecipeCatalogCache(options = {}) {
+  const maxEntries = Math.max(1, Math.floor(options.maxEntries ?? RECIPE_LIMITS.catalogCacheEntries));
+  const maxTotalItems = Math.max(1, Math.floor(options.maxTotalItems ?? RECIPE_LIMITS.catalogCacheTotalItems));
+  const store = /* @__PURE__ */ new Map();
+  let totalItems = 0;
+  const removeKey = (key) => {
+    const existing = store.get(key);
+    if (existing === void 0)
+      return;
+    store.delete(key);
+    totalItems = Math.max(0, totalItems - existing.entries.length);
+  };
+  const pruneExpired = (nowMs) => {
+    for (const [key, record2] of store) {
+      if (nowMs >= record2.expiresAt)
+        removeKey(key);
+    }
+  };
+  return {
+    get(key, nowMs) {
+      const record2 = store.get(key);
+      if (record2 === void 0)
+        return void 0;
+      if (nowMs >= record2.expiresAt) {
+        removeKey(key);
+        return void 0;
+      }
+      store.delete(key);
+      store.set(key, record2);
+      return record2.entries;
+    },
+    set(key, providerId, entries, expiresAt, nowMs) {
+      if (nowMs >= expiresAt)
+        return;
+      pruneExpired(nowMs);
+      removeKey(key);
+      if (entries.length > maxTotalItems)
+        return;
+      while (store.size >= maxEntries || totalItems + entries.length > maxTotalItems) {
+        const oldest = store.keys().next();
+        if (oldest.done === true)
+          break;
+        removeKey(oldest.value);
+      }
+      store.set(key, { providerId, entries, expiresAt });
+      totalItems += entries.length;
+    },
+    evictProvider(providerId) {
+      for (const [key, record2] of [...store]) {
+        if (record2.providerId === providerId)
+          removeKey(key);
+      }
+    },
+    clear() {
+      store.clear();
+      totalItems = 0;
+    },
+    size() {
+      return store.size;
+    }
+  };
+}
+var defaultRecipeCatalogCache = createRecipeCatalogCache();
 
 // packages/extensions-sdk/dist/recipe/engine.js
 init_dist();
@@ -32721,6 +33055,50 @@ function positiveNumber(value, max) {
   const number4 = Number(text2.replace(",", "."));
   return number4 > 0 && number4 <= max ? number4 : void 0;
 }
+function collectAltTitles(value, out) {
+  if (Array.isArray(value)) {
+    for (const entry of value)
+      collectAltTitles(entry, out);
+    return;
+  }
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (trimmed.length > 0)
+      out.push(trimmed);
+    return;
+  }
+  if (typeof value === "number" || typeof value === "boolean") {
+    out.push(String(value));
+    return;
+  }
+  if (isRecord2(value)) {
+    for (const candidate of Object.values(value)) {
+      collectAltTitles(candidate, out);
+    }
+  }
+}
+function altTitlesFrom(mapper) {
+  const values = mapper.values("altTitles");
+  if (!values.ok)
+    return values;
+  const raw = [];
+  for (const value of values.value)
+    collectAltTitles(value, raw);
+  const seen = /* @__PURE__ */ new Set();
+  const out = [];
+  for (const title of raw) {
+    if (title.length > RECIPE_LIMITS.stringLength) {
+      return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Alternate title exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field: "altTitles", size: title.length }));
+    }
+    if (seen.has(title))
+      continue;
+    seen.add(title);
+    out.push(title);
+    if (out.length >= RECIPE_LIMITS.catalogAltTitles)
+      break;
+  }
+  return ok(out);
+}
 function normalizeSearchItem(mapper, index, domains, scoreScale) {
   const mangaId = requiredText(mapper, "mangaId", index);
   if (!mangaId.ok)
@@ -32728,6 +33106,9 @@ function normalizeSearchItem(mapper, index, domains, scoreScale) {
   const title = requiredText(mapper, "title", index);
   if (!title.ok)
     return title;
+  const description = optionalText2(mapper, "description", index);
+  if (!description.ok)
+    return description;
   const coverUrl = optionalUrl(mapper, "coverUrl", index, domains);
   if (!coverUrl.ok)
     return coverUrl;
@@ -32742,6 +33123,7 @@ function normalizeSearchItem(mapper, index, domains, scoreScale) {
   return ok({
     providerMangaId: toProviderMangaId(mangaId.value),
     title: title.value,
+    ...description.value !== void 0 ? { description: description.value } : {},
     ...coverUrl.value !== void 0 ? { coverUrl: coverUrl.value } : {},
     ...communityScore !== void 0 ? { communityScore: communityScore / scoreScale * 10 } : {},
     ...chapterCount !== void 0 && Number.isInteger(chapterCount) ? { chapterCount } : {}
@@ -33277,18 +33659,35 @@ async function requestExcludingBudget(deps, request2, budget) {
 function timeLimited() {
   return err(recipeError(RECIPE_ERROR_CODES.timeLimit, `Operation exceeded its ${RECIPE_LIMITS.timeBudgetMs} ms budget.`, { limitMs: RECIPE_LIMITS.timeBudgetMs }));
 }
+var FORWARDED_TRANSPORT_DETAIL_KEYS = [
+  "gatewayError",
+  "source",
+  "scope",
+  "host",
+  "endpoint",
+  "retryAfterSeconds",
+  "aborted"
+];
 function transportFailure(error62) {
   const status = error62.details?.status;
   const retryAfterMs = error62.details?.retryAfterMs;
+  const details = {
+    transport: error62.code,
+    ...typeof status === "number" ? { status } : {},
+    ...typeof retryAfterMs === "number" ? { retryAfterMs } : {}
+  };
+  if (error62.details !== void 0) {
+    for (const key of FORWARDED_TRANSPORT_DETAIL_KEYS) {
+      const value = error62.details[key];
+      if (value !== void 0)
+        details[key] = value;
+    }
+  }
   return err(createAppError({
     code: RECIPE_ERROR_CODES.transportFailed,
     message: `Recipe request failed: ${error62.code}${typeof status === "number" ? ` (HTTP ${status})` : ""}.`,
     retryable: error62.retryable === true,
-    details: {
-      transport: error62.code,
-      ...typeof status === "number" ? { status } : {},
-      ...typeof retryAfterMs === "number" ? { retryAfterMs } : {}
-    }
+    details
   }));
 }
 async function runJsonOperation(recipe, op, operation, params, requestUrl, bodyText, now, deadline) {
@@ -33496,10 +33895,201 @@ async function runOperation(recipe, operation, params, deps) {
   }
   return runHtmlOperation(recipe, op, operation, prepared.value, built.value, response.value.bodyText, now, budget.deadline);
 }
+var CLIENT_FILTER_MAX_OFFSET = RECIPE_LIMITS.page * RECIPE_LIMITS.pageLimit;
+function prepareClientFilterParams(requestPlan, input2) {
+  const upstreamInput = {};
+  for (const [name, value] of Object.entries(input2)) {
+    if (name === "query" || name === "page" || name === "limit" || name === "offset")
+      continue;
+    upstreamInput[name] = value;
+  }
+  const upstream = normalizeParamValues(requestPlan.params, upstreamInput);
+  if (!upstream.ok)
+    return upstream;
+  const rawQuery = input2["query"];
+  let query = "";
+  if (rawQuery !== void 0 && rawQuery !== null) {
+    if (typeof rawQuery !== "string") {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, 'Param "query" must be a string.', {
+        param: "query"
+      }));
+    }
+    if (rawQuery.length > RECIPE_LIMITS.clientFilterQueryLength) {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, 'Param "query" is too long.', {
+        param: "query",
+        maxLength: RECIPE_LIMITS.clientFilterQueryLength
+      }));
+    }
+    query = rawQuery;
+  }
+  let limit = RECIPE_CLIENT_FILTER_DEFAULT_LIMIT;
+  if (input2["limit"] !== void 0 && input2["limit"] !== null) {
+    const parsedLimit = readInteger(input2["limit"]);
+    if (parsedLimit === void 0 || parsedLimit < 1 || parsedLimit > RECIPE_LIMITS.pageLimit) {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, `Param "limit" must be an integer between 1 and ${RECIPE_LIMITS.pageLimit}.`, { param: "limit", min: 1, max: RECIPE_LIMITS.pageLimit }));
+    }
+    limit = parsedLimit;
+  }
+  let page;
+  if (input2["page"] !== void 0 && input2["page"] !== null) {
+    const parsedPage = readInteger(input2["page"]);
+    if (parsedPage === void 0 || parsedPage < 1 || parsedPage > RECIPE_LIMITS.page) {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, `Param "page" must be an integer between 1 and ${RECIPE_LIMITS.page}.`, { param: "page", min: 1, max: RECIPE_LIMITS.page }));
+    }
+    page = parsedPage;
+  }
+  let explicitOffset;
+  if (input2["offset"] !== void 0 && input2["offset"] !== null) {
+    const parsedOffset = readInteger(input2["offset"]);
+    if (parsedOffset === void 0 || parsedOffset < 0 || parsedOffset > CLIENT_FILTER_MAX_OFFSET) {
+      return err(recipeError(RECIPE_ERROR_CODES.paramsInvalid, `Param "offset" must be an integer between 0 and ${CLIENT_FILTER_MAX_OFFSET}.`, { param: "offset", min: 0, max: CLIENT_FILTER_MAX_OFFSET }));
+    }
+    explicitOffset = parsedOffset;
+  }
+  const offset = page === void 0 && explicitOffset !== void 0 ? explicitOffset : Math.max(0, ((page ?? 1) - 1) * limit);
+  return ok({ query, offset, limit, upstream: upstream.value });
+}
+function parseJsonCatalogEntries(recipe, op, requestUrl, bodyText, now, deadline) {
+  const parsed = parseBoundedJson(bodyText, RECIPE_LIMITS.responseBytes);
+  if (!parsed.ok) {
+    return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, "Response is not valid JSON.", {
+      offset: parsed.offset
+    }));
+  }
+  if (now() > deadline)
+    return timeLimited();
+  const root = parsed.value;
+  const contextValues = resolveContextValues(op, root);
+  if (!contextValues.ok)
+    return contextValues;
+  const selection = selectJsonItems(op, root, RECIPE_LIMITS.catalogItems);
+  if (!selection.ok)
+    return selection;
+  const items = selection.value;
+  const context = {
+    domains: recipe.domains,
+    baseUrl: op.baseUrl ?? requestUrl,
+    contextValues: contextValues.value
+  };
+  const scale = scoreScaleOf(op);
+  const indexed = [];
+  for (let index = 0; index < items.length; index += 1) {
+    if (now() > deadline)
+      return timeLimited();
+    const mapper = createJsonMapper(op, items[index], context);
+    const normalized = normalizeSearchItem(mapper, index, recipe.domains, scale);
+    if (!normalized.ok)
+      return normalized;
+    const alts = altTitlesFrom(mapper);
+    if (!alts.ok)
+      return alts;
+    indexed.push(indexCatalogEntry(normalized.value, index, alts.value));
+  }
+  return ok(indexed);
+}
+function parseHtmlCatalogEntries(recipe, op, requestUrl, bodyText, now, deadline) {
+  const parsed = parseHtml(bodyText);
+  if (!parsed.ok) {
+    return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, "Response is not parseable HTML."));
+  }
+  if (now() > deadline)
+    return timeLimited();
+  const selection = selectHtmlItems(op, parsed.value, true, RECIPE_LIMITS.catalogItems);
+  if (!selection.ok)
+    return selection;
+  const items = selection.value;
+  const baseUrl = op.baseUrl ?? requestUrl;
+  const scale = scoreScaleOf(op);
+  const indexed = [];
+  for (let index = 0; index < items.length; index += 1) {
+    if (now() > deadline)
+      return timeLimited();
+    const element = items[index];
+    if (element === void 0)
+      continue;
+    const mapper = createHtmlMapper(op, element, baseUrl, true);
+    const normalized = normalizeSearchItem(mapper, index, recipe.domains, scale);
+    if (!normalized.ok)
+      return normalized;
+    const alts = altTitlesFrom(mapper);
+    if (!alts.ok)
+      return alts;
+    indexed.push(indexCatalogEntry(normalized.value, index, alts.value));
+  }
+  return ok(indexed);
+}
+async function runV2ClientFilteredSearch(recipe, op, params, deps) {
+  const filter2 = op.clientFilter;
+  const requestPlan = op.request;
+  if (filter2 === void 0 || requestPlan === void 0) {
+    return err(recipeError(RECIPE_ERROR_CODES.requestInvalid, "The operation declares no request step."));
+  }
+  const now = deps.now ?? Date.now;
+  const budget = createCpuBudget(now);
+  const prepared = prepareClientFilterParams(requestPlan, params);
+  if (!prepared.ok)
+    return prepared;
+  const language = resolveRecipeLanguagePlan(recipe, op, deps.contentSelection);
+  if (!language.ok)
+    return language;
+  const built = buildRequestUrl(requestPlan, prepared.value.upstream, recipe.domains);
+  if (!built.ok)
+    return built;
+  const requestUrl = applyLanguagePlan(built.value, language.value);
+  if (!requestUrl.ok)
+    return requestUrl;
+  if (now() > budget.deadline)
+    return timeLimited();
+  const ttlMs = filter2.cacheTtlMs ?? RECIPE_CLIENT_FILTER_DEFAULT_CACHE_TTL_MS;
+  const cache = deps.catalogCache ?? defaultRecipeCatalogCache;
+  const fingerprint = deps.continuationBinding?.recipeDigest ?? canonicalDocumentText(op);
+  const cacheKey = buildCatalogCacheKey(recipe.id, "search", requestUrl.value, fingerprint);
+  let entries = ttlMs > 0 ? cache.get(cacheKey, now()) : void 0;
+  if (entries === void 0) {
+    const request2 = {
+      url: requestUrl.value,
+      method: requestPlan.method,
+      operation: "search",
+      timeoutMs: requestPlan.timeoutMs ?? RECIPE_DEFAULT_TIMEOUT_MS,
+      ...requestPlan.headers !== void 0 ? { headers: requestPlan.headers } : {}
+    };
+    const response = await requestExcludingBudget(deps, request2, budget);
+    if (!response.ok)
+      return transportFailure(response.error);
+    if (now() > budget.deadline)
+      return timeLimited();
+    if (utf8ByteLength(response.value.bodyText) > RECIPE_LIMITS.responseBytes) {
+      return err(recipeError(RECIPE_ERROR_CODES.responseLimit, `Response body exceeds ${RECIPE_LIMITS.responseBytes} bytes.`, { limit: RECIPE_LIMITS.responseBytes }));
+    }
+    const parsedCatalog = op.response === "json" ? parseJsonCatalogEntries(recipe, op, requestUrl.value, response.value.bodyText, now, budget.deadline) : parseHtmlCatalogEntries(recipe, op, requestUrl.value, response.value.bodyText, now, budget.deadline);
+    if (!parsedCatalog.ok)
+      return parsedCatalog;
+    entries = parsedCatalog.value;
+    if (ttlMs > 0) {
+      const storedAt = now();
+      cache.set(cacheKey, recipe.id, entries, storedAt + ttlMs, storedAt);
+    }
+  }
+  if (now() > budget.deadline)
+    return timeLimited();
+  const filtered = filterAndPaginateCatalog(entries, {
+    query: prepared.value.query,
+    offset: prepared.value.offset,
+    limit: prepared.value.limit,
+    fields: filter2.fields,
+    match: filter2.match ?? "tokens"
+  });
+  if (now() > budget.deadline)
+    return timeLimited();
+  return ok(filtered);
+}
 async function runV2SingleOperation(recipe, operation, params, deps) {
   const op = recipe.operations[operation];
   if (op === void 0) {
     return err(recipeError(RECIPE_ERROR_CODES.operationUnsupported, `Recipe does not declare the ${operation} operation.`, { operation }));
+  }
+  if (operation === "search" && op.clientFilter !== void 0) {
+    return runV2ClientFilteredSearch(recipe, op, params, deps);
   }
   if (op.steps !== void 0) {
     return runV2SteppedSingleOperation(recipe, operation, op, params, deps);
@@ -34741,8 +35331,11 @@ function validateRecipeRequestIntent(recipe, operation, intent, options = {}) {
   const request2 = step.request;
   const languagePlan = step.language;
   if (surface !== "desktop") {
-    if (request2.method !== "GET" || intent.method !== "GET") {
-      return denied(operation, "method", "Only GET is allowed on this transport surface.");
+    if (request2.method !== "GET" && request2.method !== "POST" || intent.method !== "GET" && intent.method !== "POST") {
+      return denied(operation, "method", "Only GET or POST is allowed on this transport surface.");
+    }
+    if (request2.method === "POST" && request2.body?.kind === "graphql") {
+      return denied(operation, "body", "GraphQL POST operations are desktop-only.");
     }
     if (request2.contextHeaders !== void 0 && request2.contextHeaders.length > 0) {
       return denied(operation, "header", "Context headers are desktop-only.");
@@ -34855,7 +35448,11 @@ var RECIPE_RPC_LIMITS = {
 };
 
 // scripts/recipe-test.mjs
+init_dist();
 init_gateway();
+
+// packages/extensions-sdk/dist/recipe-parity.js
+init_dist();
 
 // packages/extensions-sdk/dist/image-header.js
 var ascii = (bytes, start, end) => String.fromCharCode(...bytes.subarray(start, end));
@@ -35014,15 +35611,28 @@ function declaresParam(recipe, operation, name) {
   const params = operations[operation]?.request.params;
   return params !== void 0 && name in params;
 }
+function hasClientFilterSearch(recipe) {
+  return recipe.schemaVersion === 2 && recipe.operations.search?.clientFilter !== void 0;
+}
 function selectionFor(recipe, operation) {
   const one = stepPlans(recipe, operation).some((step) => step.language?.mode === "one");
   const language = recipe.languages[0];
   return one && language !== void 0 ? { kind: "only", tags: [language] } : void 0;
 }
-function outgoingHeaders(recipe, request2, plan, contentType, userAgent2) {
-  const headers = {};
+function responseKindFor(recipe, operation, stepIndex, stepCount) {
+  if (stepIndex < stepCount - 1)
+    return "json";
+  const operations = recipe.operations;
+  const response = operations[operation]?.response;
+  return response === "html" || response === "json" ? response : "any";
+}
+function outgoingHeaders(recipe, operation, stepIndex, stepCount, request2, plan, contentType, userAgent2) {
+  const headers = webTrafficHeaders(responseKindFor(recipe, operation, stepIndex, stepCount), { userAgent: userAgent2 });
   for (const [name, value] of Object.entries(request2.headers ?? {})) {
-    headers[name.toLowerCase()] = value;
+    const lower = name.toLowerCase();
+    if (lower === "user-agent")
+      continue;
+    headers[lower] = value;
   }
   headers["user-agent"] = userAgent2;
   if (contentType !== void 0)
@@ -35101,6 +35711,7 @@ async function runRecipeTest(recipe, options) {
   };
   const requests = [];
   const operations = [];
+  const catalogCache = createRecipeCatalogCache();
   const attempt = async (request2) => {
     const turn = await waitForTurn().then(() => void 0, (error62) => error62);
     if (turn !== void 0)
@@ -35165,7 +35776,7 @@ async function runRecipeTest(recipe, options) {
         stepIndex,
         method,
         url: input2.url,
-        headers: outgoingHeaders(recipe, input2, plans[stepIndex], intent.value.contentType, options.userAgent),
+        headers: outgoingHeaders(recipe, operation, stepIndex, plans.length, input2, plans[stepIndex], intent.value.contentType, options.userAgent),
         timeoutMs,
         ...intent.value.body !== void 0 ? { body: intent.value.body } : {}
       };
@@ -35209,6 +35820,20 @@ async function runRecipeTest(recipe, options) {
       let next = 0;
       return runRecipeOperationPage(withMap(recipe, operation, map3), operation, params, {
         contentSelection,
+        catalogCache: createRecipeCatalogCache(),
+        request: async () => {
+          const body = bodies[next];
+          next += 1;
+          return body === void 0 ? err(createAppError({ code: "recipe-test.not-recorded", message: "No more bodies." })) : ok(body);
+        }
+      });
+    };
+    const rerunLocal = (overrideParams) => {
+      let next = 0;
+      return runRecipeOperationPage(recipe, operation, overrideParams, {
+        now,
+        contentSelection,
+        catalogCache,
         request: async () => {
           const body = bodies[next];
           next += 1;
@@ -35233,7 +35858,8 @@ async function runRecipeTest(recipe, options) {
     const result = await runRecipeOperationPage(recipe, operation, params, {
       request: request2,
       now,
-      contentSelection
+      contentSelection,
+      catalogCache
     });
     if (!result.ok) {
       const { error: error62 } = result;
@@ -35284,8 +35910,25 @@ async function runRecipeTest(recipe, options) {
         reportMissing("index", missing, missing === chapters.length ? missing : items.length);
       }
     }
+    if (operation === "search" && hasClientFilterSearch(recipe) && items.length > 0) {
+      const sentinel = await rerunLocal({ query: "__mangaverse_client_filter_nomatch_9f2a__" });
+      if (sentinel.ok && normalizeResult(sentinel.value).items.length > 0) {
+        report("error", "Client-side search filter returned results for a non-matching query instead of filtering the catalog.", { field: "clientFilter" });
+      }
+      const queryText = typeof params["query"] === "string" ? params["query"].trim() : "";
+      if (queryText.length > 0) {
+        const unfiltered = await rerunLocal({ query: "", limit: RECIPE_LIMITS.pageLimit });
+        if (unfiltered.ok) {
+          const unfilteredItems = normalizeResult(unfiltered.value).items;
+          const unfilteredHasMore = isRecord3(unfiltered.value) && unfiltered.value["hasMore"] === true;
+          if (unfilteredItems.length > 1 && !unfilteredHasMore && items.length >= unfilteredItems.length) {
+            report("warning", `Search query "${queryText}" matched every title in the catalog (${items.length} of ${unfilteredItems.length}); pass --query with a more specific title to verify filtering.`, { field: "clientFilter" });
+          }
+        }
+      }
+    }
     for (const field of optional2) {
-      if (map2[field] === void 0)
+      if (field === "altTitles" || map2[field] === void 0)
         continue;
       const missing = items.filter((item) => !isRecord3(item) || item[field] === void 0).length;
       reportMissing(field, missing, items.length);
@@ -35345,7 +35988,7 @@ async function runRecipeTest(recipe, options) {
     const finder = isRecipeSearchShapedOperation(operation);
     const query = options.query ?? RECIPE_TEST_DEFAULT_QUERY;
     const genre = operation === "browseGenre" ? defaultGenreValue() : void 0;
-    const params = finder ? operation === "search" && declaresParam(recipe, operation, "query") ? { query } : operation === "browseGenre" && genre !== void 0 ? { genre } : {} : operation === "pages" ? declaresParam(recipe, operation, "mangaId") ? { mangaId, chapterId } : { chapterId } : { mangaId };
+    const params = finder ? operation === "search" && (declaresParam(recipe, operation, "query") || hasClientFilterSearch(recipe)) ? { query } : operation === "browseGenre" && genre !== void 0 ? { genre } : {} : operation === "pages" ? declaresParam(recipe, operation, "mangaId") ? { mangaId, chapterId } : { chapterId } : { mangaId };
     const report = await runOperation2(operation, params);
     record2(report);
     if (finder)
@@ -35468,7 +36111,7 @@ async function checkImages(kind, images, { fetchImage, userAgent: userAgent2, wa
       kind,
       url: url2,
       headers: {
-        "user-agent": userAgent2,
+        ...webTrafficHeaders("image", { userAgent: userAgent2 }),
         ...referer !== void 0 ? { referer } : {}
       },
       timeoutMs: RECIPE_DEFAULT_TIMEOUT_MS
@@ -35750,10 +36393,7 @@ function parseCommand(argv) {
   };
 }
 function userAgent() {
-  if (true) return `MangaVerse/${"0.2.2"}`;
-  const manifest = new URL("../apps/desktop/package.json", import.meta.url);
-  const version2 = existsSync(manifest) ? JSON.parse(readFileSync(manifest, "utf8")).version : "0";
-  return `MangaVerse/${version2}`;
+  return WEB_TRAFFIC_USER_AGENT;
 }
 async function createLiveSend(domains, overrides = {}) {
   const { fetchNetworkResponse: fetchNetworkResponse2, nodeRequestHop: nodeRequestHop2 } = await Promise.resolve().then(() => (init_main_process_fetch(), main_process_fetch_exports));
@@ -35826,6 +36466,9 @@ async function createGatewaySend(recipe, { url: url2, accessToken, version: vers
           ...digest !== void 0 ? { digest } : {},
           operation,
           targetUrl: request2.url,
+          ...request2.method !== void 0 && request2.method !== "GET" ? { method: request2.method } : {},
+          ...request2.body !== void 0 ? { body: request2.body } : {},
+          ...request2.headers?.["content-type"] !== void 0 ? { contentType: request2.headers["content-type"] } : {},
           accessToken,
           signal: AbortSignal.timeout(request2.timeoutMs),
           ...fetchImpl !== void 0 ? { fetchImpl } : {}

@@ -1,0 +1,39 @@
+{
+  "id": "flamecomics",
+  "name": "Flame Comics",
+  "kind": "manhwa",
+  "healthQuery": "omniscient",
+  "pitch": {
+    "en": "Action, fantasy, and martial arts manhwa translated in English",
+    "es": "Manhwa de acción, fantasía y artes marciales traducidos al inglés"
+  },
+  "description": {
+    "en": "English scanlation catalog focused on action, fantasy, murim, and regression manhwa.\nFast client-filtered search across the full series index, latest and popular homepage lists, 20 genre filters, full JSON chapter feeds, and direct CDN page images.",
+    "es": "Catálogo en inglés centrado en manhwa de acción, fantasía, murim y regresión.\nBúsqueda rápida con filtrado local sobre todo el índice de series, novedades y populares de portada, 20 filtros de género, listas completas de capítulos en JSON e imágenes directas desde CDN."
+  },
+  "palette": {
+    "sky": "#23110c",
+    "glow": "#ff6b35",
+    "light": "#ffe5d6",
+    "mid": "#9a3412",
+    "ink": "#120805"
+  },
+  "publishedAt": "2026-12-29T08:40:00Z",
+  "updatedAt": "2026-12-29T08:40:00Z",
+  "channels": {
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0"
+    }
+  },
+  "releases": {
+    "1.0.0": {
+      "revision": 1,
+      "minHostVersion": "0.2.2",
+      "releaseNotes": {
+        "en": "First web-ready GET-only v2 recipe with client-filtered catalog search, latest and popular lists, 20 genre Discover sections, JSON chapter feeds, and direct CDN pages.",
+        "es": "Primera receta v2 solo GET lista para web con búsqueda por filtrado local, novedades y populares, 20 géneros en Explorar, capítulos en JSON y páginas directas desde CDN."
+      }
+    }
+  }
+}

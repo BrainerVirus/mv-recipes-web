@@ -702,6 +702,9 @@ var RECIPE_OPERATIONS = [
 function isRecipeBrowseOperation(operation) {
   return RECIPE_BROWSE_OPERATIONS.includes(operation);
 }
+function isRecipeSearchShapedOperation(operation) {
+  return operation === "search" || isRecipeBrowseOperation(operation);
+}
 var RECIPE_TRANSFORMS_V1 = [
   "trim",
   "absolute-url",
@@ -725,9 +728,19 @@ var RECIPE_TRANSFORM_STRING_NAMES_V2 = [
   "base64-decode"
 ];
 var RECIPE_PARAM_TYPES = ["string", "integer", "boolean"];
-var RECIPE_ALLOWED_HEADERS = ["accept", "accept-language", "user-agent"];
+var RECIPE_ALLOWED_HEADERS = [
+  "accept",
+  "accept-language",
+  "user-agent",
+  "x-requested-with"
+];
 var RECIPE_REQUEST_METHODS = ["GET", "HEAD", "POST"];
 var RECIPE_CONTEXT_HEADERS = ["referer", "origin", "user-agent"];
+var RECIPE_CLIENT_FILTER_FIELDS = ["title", "altTitles", "description"];
+var RECIPE_CLIENT_FILTER_MATCH_MODES = ["tokens", "contains"];
+var RECIPE_CLIENT_FILTER_DEFAULT_CACHE_TTL_MS = 5 * 6e4;
+var RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS = 0;
+var RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS = 15 * 6e4;
 var RECIPE_LIMITS = {
   /** Serialized recipe documents larger than this are rejected before parsing. */
   documentBytes: 64 * 1024,
@@ -735,6 +748,18 @@ var RECIPE_LIMITS = {
   responseBytes: 4 * 1024 * 1024,
   /** Items a browse/search operation may return. More means the recipe selected wrong. */
   items: 250,
+  /** Items a static catalog index (`clientFilter` search) may parse before local filtering. */
+  catalogItems: 5e3,
+  /** Alternate titles a single catalog item may index for `clientFilter` matching. */
+  catalogAltTitles: 32,
+  /** Most parsed static catalog indexes kept in memory at once. */
+  catalogCacheEntries: 8,
+  /** Maximum total indexed catalog items held across the in-memory catalog cache. */
+  catalogCacheTotalItems: 2e4,
+  /** Longest search query accepted by `clientFilter`. */
+  clientFilterQueryLength: 200,
+  /** Most whitespace tokens a `clientFilter` token query evaluates. */
+  clientFilterMaxTokens: 16,
   /** Chapters one response may return (single-page HTML chapter lists can exceed 250). */
   chaptersItems: 2e3,
   /** Page images one chapter response may return (long webtoons can exceed 250 slices). */
@@ -823,18 +848,24 @@ var RECIPE_LIMITS = {
   timeBudgetMs: 1500
 };
 var RECIPE_MAX_TIMEOUT_MS = 3e4;
-var RECIPE_V2_MAP_FIELDS = ["communityScore", "chapterCount"];
+var RECIPE_V2_MAP_FIELDS = [
+  "communityScore",
+  "chapterCount",
+  "altTitles",
+  "description"
+];
 var RECIPE_SCORE_SCALES = [5, 10, 100];
-var SEARCH_OPTIONAL_FIELDS = ["coverUrl", ...RECIPE_V2_MAP_FIELDS];
+var BROWSE_OPTIONAL_FIELDS = ["coverUrl", "communityScore", "chapterCount"];
+var SEARCH_OPTIONAL_FIELDS = [...BROWSE_OPTIONAL_FIELDS, "altTitles", "description"];
 var RECIPE_MAP_FIELDS = {
   search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseLatest: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browsePopular: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseTrending: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseRecent: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseTopRated: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseFinished: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseGenre: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseLatest: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browsePopular: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseTrending: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseRecent: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseTopRated: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseFinished: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseGenre: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
   detail: {
     required: ["mangaId", "title"],
     optional: ["description", "coverUrl", "contentRating", "tags"]
@@ -1745,10 +1776,18 @@ var paramsSchema = z3.record(z3.string(), paramSpecSchema).superRefine((params, 
 var headersSchema = z3.record(z3.string(), z3.string().max(RECIPE_LIMITS.headerLength)).superRefine((headers, ctx) => {
   const allowed = RECIPE_ALLOWED_HEADERS;
   for (const [name, value] of Object.entries(headers)) {
-    if (!allowed.includes(name.toLowerCase())) {
+    const lower = name.toLowerCase();
+    if (!allowed.includes(lower)) {
       ctx.addIssue({
         code: "custom",
         message: `header is not allowed; use one of: ${RECIPE_ALLOWED_HEADERS.join(", ")}`,
+        path: [name]
+      });
+    }
+    if (lower === "x-requested-with" && value !== "XMLHttpRequest") {
+      ctx.addIssue({
+        code: "custom",
+        message: 'x-requested-with header must be "XMLHttpRequest"',
         path: [name]
       });
     }
@@ -1936,7 +1975,7 @@ function refineRequestV2(request, ctx) {
   }
 }
 var requestV2Schema = z3.strictObject({
-  method: z3.enum(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }),
+  method: z3.enum(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }).default("GET"),
   ...requestShapeV2,
   body: bodyV2Schema.optional(),
   contextHeaders: z3.array(z3.enum(RECIPE_CONTEXT_HEADERS)).max(RECIPE_CONTEXT_HEADERS.length).refine((headers) => new Set(headers).size === headers.length, {
@@ -1963,7 +2002,7 @@ var languagePlanSchema = z3.discriminatedUnion("mode", [
   })
 ]);
 var stepV2Schema = z3.strictObject({
-  method: z3.enum(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }),
+  method: z3.enum(RECIPE_REQUEST_METHODS, { error: "must be GET, HEAD or POST" }).default("GET"),
   ...requestShapeV2,
   body: bodyV2Schema.optional(),
   contextHeaders: z3.array(z3.enum(RECIPE_CONTEXT_HEADERS)).max(RECIPE_CONTEXT_HEADERS.length).refine((headers) => new Set(headers).size === headers.length, {
@@ -2087,6 +2126,21 @@ var operationSchema = z3.discriminatedUnion("response", [
   jsonOperationSchema,
   htmlOperationSchema
 ]);
+var clientFilterSchema = z3.strictObject({
+  fields: z3.array(z3.enum(RECIPE_CLIENT_FILTER_FIELDS), {
+    error: `fields must be an array of: ${RECIPE_CLIENT_FILTER_FIELDS.join(", ")}`
+  }).min(1, { error: "fields must not be empty" }).max(RECIPE_CLIENT_FILTER_FIELDS.length).refine((fields) => new Set(fields).size === fields.length, {
+    message: "fields must not repeat"
+  }),
+  match: z3.enum(RECIPE_CLIENT_FILTER_MATCH_MODES, {
+    error: `match must be one of: ${RECIPE_CLIENT_FILTER_MATCH_MODES.join(", ")}`
+  }).optional(),
+  cacheTtlMs: z3.number().int({ error: "cacheTtlMs must be an integer" }).min(RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS, {
+    error: `cacheTtlMs must be at least ${RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS}`
+  }).max(RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS, {
+    error: `cacheTtlMs must not exceed ${RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS}`
+  }).optional()
+});
 var operationV2BaseFields = {
   request: requestV2Schema.optional(),
   /** Ordered multi-step request plan; mutually exclusive with `request`. */
@@ -2096,6 +2150,11 @@ var operationV2BaseFields = {
   baseUrl: httpsUrlSchema.optional(),
   pagination: paginationSchema.optional(),
   language: languagePlanSchema.optional(),
+  /**
+   * Declarative client-side search/filter over a static catalog index. Only
+   * allowed on a v2 single-request GET `search` operation.
+   */
+  clientFilter: clientFilterSchema.optional(),
   /** Host-derived per-page Referer opt-in. Only the `pages` operation may declare it. */
   imageReferer: z3.literal("origin").optional(),
   /** The top of the source's own score range for `communityScore`; 10 when left out. */
@@ -2241,6 +2300,45 @@ function checkScoreScale(ctx, operation, op) {
   if (op.scoreScale === void 0 || "communityScore" in op.map)
     return;
   addOperationIssue(ctx, operation, "scoreScale needs a communityScore map field", ["scoreScale"]);
+}
+var CLIENT_FILTER_LOCAL_PARAMS = ["query", "page", "limit", "offset"];
+function checkClientFilter(ctx, operation, op) {
+  const filter = op.clientFilter;
+  if (filter === void 0)
+    return;
+  if (operation !== "search") {
+    addOperationIssue(ctx, operation, "clientFilter is only allowed on the search operation", [
+      "clientFilter"
+    ]);
+    return;
+  }
+  if (op.steps !== void 0) {
+    addOperationIssue(ctx, operation, "clientFilter search operations are single-request and cannot declare steps", ["steps"]);
+  }
+  if (op.request !== void 0 && op.request.method !== "GET") {
+    addOperationIssue(ctx, operation, "clientFilter search operations must use GET", [
+      "request",
+      "method"
+    ]);
+  }
+  if (op.pagination !== void 0) {
+    addOperationIssue(ctx, operation, "clientFilter handles pagination locally and cannot be combined with server pagination", ["pagination"]);
+  }
+  if (op.request !== void 0) {
+    for (const localName of CLIENT_FILTER_LOCAL_PARAMS) {
+      if (Object.prototype.hasOwnProperty.call(op.request.params, localName)) {
+        addOperationIssue(ctx, operation, `param "${localName}" is handled locally by clientFilter and must not be declared in request.params`, ["request", "params", localName]);
+      }
+    }
+  }
+  for (const field of filter.fields) {
+    if (!(field in op.map)) {
+      addOperationIssue(ctx, operation, `clientFilter field "${field}" must be declared in map`, [
+        "clientFilter",
+        "fields"
+      ]);
+    }
+  }
 }
 function checkPaginationOperation(ctx, operation, op, declared) {
   const pagination = op.pagination;
@@ -2590,7 +2688,8 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
     if (languagePlan) {
       checkLanguagePlan(ctx, name, operation);
       checkScoreScale(ctx, name, operation);
-    } else {
+      checkClientFilter(ctx, name, operation);
+    } else if (isRecipeSearchShapedOperation(name)) {
       for (const key of RECIPE_V2_MAP_FIELDS) {
         if (key in operation.map) {
           addOperationIssue(ctx, name, `map field "${key}" needs schemaVersion 2`, ["map", key]);
