@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 2,
+  "id": "dynastyscans",
+  "name": "Dynasty Scans",
+  "version": "1.1.0",
+  "source": "https://dynasty-scans.com",
+  "domains": [
+    "dynasty-scans.com"
+  ],
+  "languages": [
+    "en"
+  ],
+  "contentFlags": {
+    "nsfw": true,
+    "suggestive": true,
+    "violence": false
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseRecent",
+    "browseFinished",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "recent": {
+      "operation": "browseRecent"
+    },
+    "finished": {
+      "operation": "browseFinished"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-yuri",
+          "title": "Yuri",
+          "genre": "5113"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "5120"
+        },
+        {
+          "id": "genre-comedy",
+          "title": "Comedy",
+          "genre": "5124"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "5150"
+        },
+        {
+          "id": "genre-slice-of-life",
+          "title": "Slice of Life",
+          "genre": "5116"
+        },
+        {
+          "id": "genre-school-life",
+          "title": "School Life",
+          "genre": "5147"
+        },
+        {
+          "id": "genre-fantasy",
+          "title": "Fantasy",
+          "genre": "5146"
+        },
+        {
+          "id": "genre-action",
+          "title": "Action",
+          "genre": "5128"
+        },
+        {
+          "id": "genre-supernatural",
+          "title": "Supernatural",
+          "genre": "5148"
+        },
+        {
+          "id": "genre-sci-fi",
+          "title": "Sci-Fi",
+          "genre": "5171"
+        },
+        {
+          "id": "genre-horror",
+          "title": "Horror",
+          "genre": "5166"
+        },
+        {
+          "id": "genre-mystery",
+          "title": "Mystery",
+          "genre": "5167"
+        },
+        {
+          "id": "genre-psychological",
+          "title": "Psychological",
+          "genre": "20184"
+        },
+        {
+          "id": "genre-historical",
+          "title": "Historical",
+          "genre": "5172"
+        },
+        {
+          "id": "genre-adventure",
+          "title": "Adventure",
+          "genre": "5162"
+        },
+        {
+          "id": "genre-office-lady",
+          "title": "Office Lady",
+          "genre": "5415"
+        },
+        {
+          "id": "genre-adult-life",
+          "title": "Adult Life",
+          "genre": "6524"
+        },
+        {
+          "id": "genre-tragedy",
+          "title": "Tragedy",
+          "genre": "5173"
+        },
+        {
+          "id": "genre-sports",
+          "title": "Sports",
+          "genre": "5227"
+        },
+        {
+          "id": "genre-ecchi",
+          "title": "Ecchi",
+          "genre": "5114"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/search?q={query}&classes[]=Series&page={page}",
+        "params": {
+          "query": {
+            "type": "string",
+            "required": false,
+            "default": "",
+            "maxLength": 200
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "dl.chapter-list > dd",
+      "map": {
+        "mangaId": {
+          "selector": "a.name",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.name",
+          "transform": "strip-html"
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/search?q=&classes[]=Series&sort=released_on&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "dl.chapter-list > dd",
+      "map": {
+        "mangaId": {
+          "selector": "a.name",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.name",
+          "transform": "strip-html"
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/series?view=cover&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "ul.thumbnails.cover-list a.thumbnail",
+      "map": {
+        "mangaId": {
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": ".caption b",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "selector": "img",
+          "attr": "src",
+          "transform": "absolute-url"
+        }
+      }
+    },
+    "browseRecent": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/search?q=&classes[]=Series&sort=created_at&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "dl.chapter-list > dd",
+      "map": {
+        "mangaId": {
+          "selector": "a.name",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.name",
+          "transform": "strip-html"
+        }
+      }
+    },
+    "browseFinished": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/search?q=&classes[]=Series&with[]=3668&sort=released_on&page={page}",
+        "params": {
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "dl.chapter-list > dd",
+      "map": {
+        "mangaId": {
+          "selector": "a.name",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.name",
+          "transform": "strip-html"
+        }
+      }
+    },
+    "browseGenre": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/search?q=&classes[]=Series&with[]={genre}&sort=released_on&page={page}",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12
+          },
+          "page": {
+            "type": "integer",
+            "min": 1,
+            "max": 10000,
+            "default": 1
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "pagination": {
+        "mode": "page",
+        "pageParam": "page"
+      },
+      "items": "dl.chapter-list > dd",
+      "map": {
+        "mangaId": {
+          "selector": "a.name",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.name",
+          "transform": "strip-html"
+        }
+      }
+    },
+    "detail": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/series/{mangaId}.json",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "json",
+      "map": {
+        "mangaId": "permalink",
+        "title": "name",
+        "description": {
+          "path": "description",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "path": "cover",
+          "transform": "absolute-url"
+        },
+        "status": {
+          "path": "tags",
+          "firstWhere": {
+            "field": "type",
+            "equals": "Status",
+            "select": "name"
+          }
+        },
+        "tags": {
+          "path": "tags",
+          "sortBy": "name",
+          "order": "asc",
+          "select": "name"
+        }
+      }
+    },
+    "chapters": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/series/{mangaId}",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "dl.chapter-list > dd",
+      "map": {
+        "chapterId": {
+          "selector": "a.name",
+          "attr": "href",
+          "transform": {
+            "name": "path-segment",
+            "index": 1
+          }
+        },
+        "title": {
+          "selector": "a.name",
+          "transform": "trim"
+        },
+        "index": {
+          "selector": "a.name",
+          "transform": {
+            "name": "split",
+            "separator": " ",
+            "index": 1
+          }
+        }
+      }
+    },
+    "pages": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://dynasty-scans.com/chapters/{chapterId}.json",
+        "params": {
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "json.pages[]",
+      "map": {
+        "imageUrl": {
+          "path": "url",
+          "transform": "absolute-url"
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generated from MangaVerse 78a79be678a1e1b59007a455ee5504228c23c970 by scripts/recipe-health/build.mjs. Do not edit.
+// Generated from MangaVerse d98a9c6b79a60ac3b16377be63405cf474e705f1 by scripts/recipe-health/build.mjs. Do not edit.
 /**
  * The daily source check of a recipe repository, run by .github/workflows/source-health.yml.
  *
@@ -7,7 +7,7 @@
  *   node scripts/source-health.mjs report <results.json> <state.json> [--dry-run]
  *
  * `check` runs scripts/recipe-test.mjs on every recipe (through the web gateway by default in the
- * workflow, checking search, details, chapters, pages and one page image) and keeps only operation
+ * workflow, checking search, details, chapters, pages, one page image and one cover) and keeps only operation
  * names, HTTP statuses, error codes and field names. `report` keeps one GitHub issue per broken
  * source. They are separate so that the part that talks to the gateway and sites never has the
  * GitHub token, and the part that writes issues never has the gateway sign-in secret.
@@ -40,7 +40,6 @@ export const CHECK_TIMEOUT_MS = 70 * 60_000;
 const DAY_MS = 86_400_000;
 
 const BOT = "github-actions[bot]";
-const SHOPS_DIR = "shops";
 const OPTIONS_FILE = "source-health.json";
 const NIGHTLY_GATEWAY = "https://gateway-nightly.mangaverse.moe";
 const GATEWAY_TOKEN_ENV = "MANGAVERSE_GATEWAY_TOKEN";
@@ -265,30 +264,6 @@ function isExample(file) {
   }
 }
 
-export function discoverShopRecipes() {
-  const dirs = readdirSync(SHOPS_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort();
-  if (dirs.length === 0) throw new HealthError("There are no shops to test.");
-  return dirs.map((shopId) => {
-    const config = JSON.parse(readFileSync(path.join(SHOPS_DIR, shopId, "shop.json"), "utf8"));
-    const versions = Object.entries(config.releases ?? {}).sort(
-      ([, a], [, b]) => (a.revision ?? 0) - (b.revision ?? 0),
-    );
-    const latestVersion = versions.at(-1)?.[0];
-    if (!latestVersion) throw new HealthError(`Shop ${shopId} has no releases.`);
-    return {
-      file: `${shopId}.recipe.json`,
-      target: path.join(SHOPS_DIR, shopId, "releases", `${latestVersion}.json`),
-      query:
-        typeof config.healthQuery === "string" && config.healthQuery
-          ? config.healthQuery
-          : undefined,
-    };
-  });
-}
-
 /**
  * Per-recipe options in `source-health.json`:
  * `{ "demo.recipe.json": { "query": "a title", "gateway": false, "gatewayVersion": "1.0.0", "gatewayDigest": "..." } }`.
@@ -433,8 +408,10 @@ export async function check(
   } = {},
 ) {
   const gatewayUrl = normalizeGateway(gateway);
-  const entries = discoverShopRecipes();
-  const files = entries.map((entry) => entry.file);
+  const files = readdirSync("recipes")
+    .filter((name) => name.endsWith(".json"))
+    .sort();
+  if (files.length === 0) throw new HealthError("There are no recipes to test.");
   if (!files.every((name) => RECIPE_FILE.test(name))) {
     throw new HealthError("A recipe file name has characters other than letters, digits, . _ -");
   }
@@ -444,18 +421,20 @@ export async function check(
 
   const needsGateway =
     gatewayUrl !== undefined &&
-    entries.some(
-      ({ file, target }) => !isExample(target) && optionsByFile.get(file)?.gateway !== false,
+    files.some(
+      (file) =>
+        !isExample(path.join("recipes", file)) && optionsByFile.get(file)?.gateway !== false,
     );
   const session = needsGateway ? await resolveGatewaySession({ env, fetchImpl }) : undefined;
 
   const results = [];
   const end = performance.now() + totalMs;
   // Another source is first every day, so slow ones cannot keep the same source untested.
-  const first = day % entries.length;
+  const first = day % files.length;
   try {
     // One source at a time; the command itself starts at most one request every 2 seconds.
-    for (const { file, target, query } of [...entries.slice(first), ...entries.slice(0, first)]) {
+    for (const file of [...files.slice(first), ...files.slice(0, first)]) {
+      const target = path.join("recipes", file);
       const left = Math.floor(end - performance.now());
       const fileOptions = optionsByFile.get(file);
       const useGateway = gatewayUrl !== undefined && fileOptions?.gateway !== false;
@@ -464,7 +443,7 @@ export async function check(
       else if (left <= 0) result = NOT_TESTED;
       else {
         result = await runRecipeTest(target, {
-          query: fileOptions?.query ?? query,
+          query: fileOptions?.query,
           gateway: useGateway ? gatewayUrl : undefined,
           gatewayToken: useGateway ? session?.token : undefined,
           gatewayVersion: fileOptions?.gatewayVersion,

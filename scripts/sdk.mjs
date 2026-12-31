@@ -1,3 +1,230 @@
+// packages/extensions-sdk/dist/recipe/constants.js
+var RECIPE_SCHEMA_VERSION = 2;
+var RECIPE_SCHEMA_VERSION_V1 = 1;
+var RECIPE_SUPPORTED_SCHEMA_VERSIONS = [
+  RECIPE_SCHEMA_VERSION_V1,
+  RECIPE_SCHEMA_VERSION
+];
+var RECIPE_BROWSE_OPERATIONS = [
+  "browseLatest",
+  "browsePopular",
+  "browseTrending",
+  "browseRecent",
+  "browseTopRated",
+  "browseFinished",
+  "browseGenre"
+];
+var RECIPE_OPERATIONS = [
+  "search",
+  "detail",
+  "chapters",
+  "pages",
+  ...RECIPE_BROWSE_OPERATIONS
+];
+function isRecipeBrowseOperation(operation) {
+  return RECIPE_BROWSE_OPERATIONS.includes(operation);
+}
+function isRecipeSearchShapedOperation(operation) {
+  return operation === "search" || isRecipeBrowseOperation(operation);
+}
+var RECIPE_TRANSFORMS_V1 = [
+  "trim",
+  "absolute-url",
+  "number",
+  "date-iso",
+  "strip-html",
+  "decode-entities"
+];
+var RECIPE_TRANSFORMS = [
+  ...RECIPE_TRANSFORMS_V1,
+  "path-segment",
+  "split",
+  "replace",
+  "base64",
+  "base64-decode"
+];
+var RECIPE_TRANSFORM_STRING_NAMES_V2 = [
+  ...RECIPE_TRANSFORMS_V1,
+  "path-segment",
+  "base64",
+  "base64-decode"
+];
+var RECIPE_PARAM_TYPES = ["string", "integer", "boolean"];
+var RECIPE_ALLOWED_HEADERS = [
+  "accept",
+  "accept-language",
+  "user-agent",
+  "x-requested-with"
+];
+var RECIPE_REQUEST_METHODS = ["GET", "HEAD", "POST"];
+var RECIPE_CONTEXT_HEADERS = ["referer", "origin", "user-agent"];
+var RECIPE_CLIENT_FILTER_FIELDS = ["title", "altTitles", "description"];
+var RECIPE_CLIENT_FILTER_MATCH_MODES = ["tokens", "contains"];
+var RECIPE_CLIENT_FILTER_DEFAULT_CACHE_TTL_MS = 5 * 6e4;
+var RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS = 0;
+var RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS = 15 * 6e4;
+var RECIPE_LIMITS = {
+  /** Serialized recipe documents larger than this are rejected before parsing. */
+  documentBytes: 64 * 1024,
+  /** A response body larger than this is not parsed at all. */
+  responseBytes: 4 * 1024 * 1024,
+  /** Items a browse/search operation may return. More means the recipe selected wrong. */
+  items: 250,
+  /** Items a static catalog index (`clientFilter` search) may parse before local filtering. */
+  catalogItems: 5e3,
+  /** Alternate titles a single catalog item may index for `clientFilter` matching. */
+  catalogAltTitles: 32,
+  /** Most parsed static catalog indexes kept in memory at once. */
+  catalogCacheEntries: 8,
+  /** Maximum total indexed catalog items held across the in-memory catalog cache. */
+  catalogCacheTotalItems: 2e4,
+  /** Longest search query accepted by `clientFilter`. */
+  clientFilterQueryLength: 200,
+  /** Most whitespace tokens a `clientFilter` token query evaluates. */
+  clientFilterMaxTokens: 16,
+  /** Chapters one response may return (single-page HTML chapter lists can exceed 250). */
+  chaptersItems: 2e3,
+  /** Page images one chapter response may return (long webtoons can exceed 250 slices). */
+  pagesItems: 1e3,
+  /** Longest string a map field may produce. */
+  stringLength: 8 * 1024,
+  /** Longest stable release id a chapter map may produce. */
+  releaseIdLength: 256,
+  /** Path steps (`.key`, `[0]`, `[]`) in one expression. */
+  pathSteps: 24,
+  /** Characters in a CSS selector. */
+  selectorLength: 512,
+  /** Compounds (+ separators) in one selector. */
+  selectorSteps: 16,
+  /** DOM elements a selector walk may visit before it stops. */
+  selectorNodes: 1e5,
+  /** Total characters a bounded `:contains` predicate may inspect per walk. */
+  selectorTextChars: 1e6,
+  /** Pseudo-classes allowed in one v2 selector / one compound. */
+  selectorPseudos: 8,
+  selectorPseudosPerCompound: 4,
+  /** Elements a relationship/selection list (`firstWhere`/`sortBy`) may inspect. */
+  selectionList: 1e3,
+  /** Path/key comparisons one selection expression may make before it fails. */
+  selectionComparisons: 2e4,
+  /** Characters in a map template. */
+  templateLength: 2048,
+  /** Named context entries one operation may declare. */
+  contextEntries: 16,
+  /** Most ordered request steps one v2 operation page may declare (default one). */
+  steps: 3,
+  /** Longest request URL built from a template. */
+  urlLength: 2048,
+  /** Longest request header value. */
+  headerLength: 512,
+  /** Largest POST body a reviewed v2 operation may send. */
+  requestBodyBytes: 16 * 1024,
+  /** Most fields or GraphQL variables a declared POST body may carry. */
+  requestBodyFields: 32,
+  /** Longest body field literal or GraphQL document. */
+  bodyValueLength: 1024,
+  graphqlDocumentLength: 8 * 1024,
+  /** Requested result page. */
+  page: 1e4,
+  /** Requested results per page. */
+  pageLimit: 100,
+  /**
+   * Most repeated values one v2 language grant may put on a request. A larger
+   * selection is a typed unsupported mode before any request is made.
+   */
+  languageValues: 16,
+  /**
+   * Chapter pages one v2 feed job may fetch. It is the proposal's 20-request
+   * per-pass budget and shares the same host request accounting.
+   */
+  chapterPages: 20,
+  /**
+   * Raw chapter rows one v2 feed job may map across pages, before release
+   * dedupe. An explicit cap is not an error and never permanently disables the
+   * provider; the feed reports `complete: false` with a continuation.
+   */
+  chapterRows: 2e3,
+  /** Longest opaque chapter continuation token. */
+  continuationLength: 512,
+  /** Most genre items one recipe's `sections.genres` may declare. */
+  genres: 24,
+  /** Longest genre parameter value accepted by `browseGenre`. */
+  genreParamLength: 128,
+  /** Longest input string a bounded v2 transform will inspect. */
+  transformInputLength: 16 * 1024,
+  /** Longest string a bounded v2 transform may produce. */
+  transformOutputLength: 8 * 1024,
+  /** Longest separator literal an indexed `split` transform may declare. */
+  transformSeparatorLength: 32,
+  /** Longest literal search pattern a `replace` transform may declare. */
+  transformPatternLength: 64,
+  /** Longest literal replacement text a `replace` transform may declare. */
+  transformReplacementLength: 1024,
+  /** Most indexed parts (`split` / `path-segment` index bound, 0-based). */
+  transformParts: 64,
+  /**
+   * Cooperative budget for the synchronous part of one operation (JSON parse,
+   * selection, mapping). It is checked between steps; the network wait is
+   * bounded separately by `request.timeoutMs`.
+   */
+  timeBudgetMs: 1500
+};
+var RECIPE_MAX_TIMEOUT_MS = 3e4;
+var SERIES_FACT_FIELDS = ["status", "releaseYear", "demographic"];
+var RECIPE_V2_MAP_FIELDS = [
+  "communityScore",
+  "chapterCount",
+  "latestChapter",
+  "latestChapterAt",
+  "altTitles",
+  "description",
+  "tags",
+  ...SERIES_FACT_FIELDS
+];
+var RECIPE_V2_DETAIL_FIELDS = [
+  ...SERIES_FACT_FIELDS,
+  "authors",
+  "artists"
+];
+var RECIPE_SCORE_SCALES = [5, 10, 100];
+var BROWSE_OPTIONAL_FIELDS = [
+  "coverUrl",
+  "communityScore",
+  "chapterCount",
+  "tags",
+  ...SERIES_FACT_FIELDS,
+  "latestChapter",
+  "latestChapterAt"
+];
+var SEARCH_OPTIONAL_FIELDS = [...BROWSE_OPTIONAL_FIELDS, "altTitles", "description"];
+var RECIPE_MAP_FIELDS = {
+  search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
+  browseLatest: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browsePopular: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseTrending: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseRecent: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseTopRated: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseFinished: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  browseGenre: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
+  detail: {
+    required: ["mangaId", "title"],
+    optional: [
+      "description",
+      "coverUrl",
+      "contentRating",
+      "tags",
+      "authors",
+      "artists",
+      ...SERIES_FACT_FIELDS
+    ]
+  },
+  chapters: {
+    required: ["chapterId", "title", "index"],
+    optional: ["publishedAt", "language", "releaseId"]
+  },
+  pages: { required: ["imageUrl"], optional: [] }
+};
+
 // packages/shared/dist/result.js
 function ok(value) {
   return { ok: true, value };
@@ -675,207 +902,6 @@ function readOnlyGraphqlDocumentProblem(document, operationName) {
   }
   return void 0;
 }
-
-// packages/extensions-sdk/dist/recipe/constants.js
-var RECIPE_SCHEMA_VERSION = 2;
-var RECIPE_SCHEMA_VERSION_V1 = 1;
-var RECIPE_SUPPORTED_SCHEMA_VERSIONS = [
-  RECIPE_SCHEMA_VERSION_V1,
-  RECIPE_SCHEMA_VERSION
-];
-var RECIPE_BROWSE_OPERATIONS = [
-  "browseLatest",
-  "browsePopular",
-  "browseTrending",
-  "browseRecent",
-  "browseTopRated",
-  "browseFinished",
-  "browseGenre"
-];
-var RECIPE_OPERATIONS = [
-  "search",
-  "detail",
-  "chapters",
-  "pages",
-  ...RECIPE_BROWSE_OPERATIONS
-];
-function isRecipeBrowseOperation(operation) {
-  return RECIPE_BROWSE_OPERATIONS.includes(operation);
-}
-function isRecipeSearchShapedOperation(operation) {
-  return operation === "search" || isRecipeBrowseOperation(operation);
-}
-var RECIPE_TRANSFORMS_V1 = [
-  "trim",
-  "absolute-url",
-  "number",
-  "date-iso",
-  "strip-html",
-  "decode-entities"
-];
-var RECIPE_TRANSFORMS = [
-  ...RECIPE_TRANSFORMS_V1,
-  "path-segment",
-  "split",
-  "replace",
-  "base64",
-  "base64-decode"
-];
-var RECIPE_TRANSFORM_STRING_NAMES_V2 = [
-  ...RECIPE_TRANSFORMS_V1,
-  "path-segment",
-  "base64",
-  "base64-decode"
-];
-var RECIPE_PARAM_TYPES = ["string", "integer", "boolean"];
-var RECIPE_ALLOWED_HEADERS = [
-  "accept",
-  "accept-language",
-  "user-agent",
-  "x-requested-with"
-];
-var RECIPE_REQUEST_METHODS = ["GET", "HEAD", "POST"];
-var RECIPE_CONTEXT_HEADERS = ["referer", "origin", "user-agent"];
-var RECIPE_CLIENT_FILTER_FIELDS = ["title", "altTitles", "description"];
-var RECIPE_CLIENT_FILTER_MATCH_MODES = ["tokens", "contains"];
-var RECIPE_CLIENT_FILTER_DEFAULT_CACHE_TTL_MS = 5 * 6e4;
-var RECIPE_CLIENT_FILTER_MIN_CACHE_TTL_MS = 0;
-var RECIPE_CLIENT_FILTER_MAX_CACHE_TTL_MS = 15 * 6e4;
-var RECIPE_LIMITS = {
-  /** Serialized recipe documents larger than this are rejected before parsing. */
-  documentBytes: 64 * 1024,
-  /** A response body larger than this is not parsed at all. */
-  responseBytes: 4 * 1024 * 1024,
-  /** Items a browse/search operation may return. More means the recipe selected wrong. */
-  items: 250,
-  /** Items a static catalog index (`clientFilter` search) may parse before local filtering. */
-  catalogItems: 5e3,
-  /** Alternate titles a single catalog item may index for `clientFilter` matching. */
-  catalogAltTitles: 32,
-  /** Most parsed static catalog indexes kept in memory at once. */
-  catalogCacheEntries: 8,
-  /** Maximum total indexed catalog items held across the in-memory catalog cache. */
-  catalogCacheTotalItems: 2e4,
-  /** Longest search query accepted by `clientFilter`. */
-  clientFilterQueryLength: 200,
-  /** Most whitespace tokens a `clientFilter` token query evaluates. */
-  clientFilterMaxTokens: 16,
-  /** Chapters one response may return (single-page HTML chapter lists can exceed 250). */
-  chaptersItems: 2e3,
-  /** Page images one chapter response may return (long webtoons can exceed 250 slices). */
-  pagesItems: 1e3,
-  /** Longest string a map field may produce. */
-  stringLength: 8 * 1024,
-  /** Longest stable release id a chapter map may produce. */
-  releaseIdLength: 256,
-  /** Path steps (`.key`, `[0]`, `[]`) in one expression. */
-  pathSteps: 24,
-  /** Characters in a CSS selector. */
-  selectorLength: 512,
-  /** Compounds (+ separators) in one selector. */
-  selectorSteps: 16,
-  /** DOM elements a selector walk may visit before it stops. */
-  selectorNodes: 1e5,
-  /** Total characters a bounded `:contains` predicate may inspect per walk. */
-  selectorTextChars: 1e6,
-  /** Pseudo-classes allowed in one v2 selector / one compound. */
-  selectorPseudos: 8,
-  selectorPseudosPerCompound: 4,
-  /** Elements a relationship/selection list (`firstWhere`/`sortBy`) may inspect. */
-  selectionList: 1e3,
-  /** Path/key comparisons one selection expression may make before it fails. */
-  selectionComparisons: 2e4,
-  /** Characters in a map template. */
-  templateLength: 2048,
-  /** Named context entries one operation may declare. */
-  contextEntries: 16,
-  /** Most ordered request steps one v2 operation page may declare (default one). */
-  steps: 3,
-  /** Longest request URL built from a template. */
-  urlLength: 2048,
-  /** Longest request header value. */
-  headerLength: 512,
-  /** Largest POST body a reviewed v2 operation may send. */
-  requestBodyBytes: 16 * 1024,
-  /** Most fields or GraphQL variables a declared POST body may carry. */
-  requestBodyFields: 32,
-  /** Longest body field literal or GraphQL document. */
-  bodyValueLength: 1024,
-  graphqlDocumentLength: 8 * 1024,
-  /** Requested result page. */
-  page: 1e4,
-  /** Requested results per page. */
-  pageLimit: 100,
-  /**
-   * Most repeated values one v2 language grant may put on a request. A larger
-   * selection is a typed unsupported mode before any request is made.
-   */
-  languageValues: 16,
-  /**
-   * Chapter pages one v2 feed job may fetch. It is the proposal's 20-request
-   * per-pass budget and shares the same host request accounting.
-   */
-  chapterPages: 20,
-  /**
-   * Raw chapter rows one v2 feed job may map across pages, before release
-   * dedupe. An explicit cap is not an error and never permanently disables the
-   * provider; the feed reports `complete: false` with a continuation.
-   */
-  chapterRows: 2e3,
-  /** Longest opaque chapter continuation token. */
-  continuationLength: 512,
-  /** Most genre items one recipe's `sections.genres` may declare. */
-  genres: 24,
-  /** Longest genre parameter value accepted by `browseGenre`. */
-  genreParamLength: 128,
-  /** Longest input string a bounded v2 transform will inspect. */
-  transformInputLength: 16 * 1024,
-  /** Longest string a bounded v2 transform may produce. */
-  transformOutputLength: 8 * 1024,
-  /** Longest separator literal an indexed `split` transform may declare. */
-  transformSeparatorLength: 32,
-  /** Longest literal search pattern a `replace` transform may declare. */
-  transformPatternLength: 64,
-  /** Longest literal replacement text a `replace` transform may declare. */
-  transformReplacementLength: 1024,
-  /** Most indexed parts (`split` / `path-segment` index bound, 0-based). */
-  transformParts: 64,
-  /**
-   * Cooperative budget for the synchronous part of one operation (JSON parse,
-   * selection, mapping). It is checked between steps; the network wait is
-   * bounded separately by `request.timeoutMs`.
-   */
-  timeBudgetMs: 1500
-};
-var RECIPE_MAX_TIMEOUT_MS = 3e4;
-var RECIPE_V2_MAP_FIELDS = [
-  "communityScore",
-  "chapterCount",
-  "altTitles",
-  "description"
-];
-var RECIPE_SCORE_SCALES = [5, 10, 100];
-var BROWSE_OPTIONAL_FIELDS = ["coverUrl", "communityScore", "chapterCount"];
-var SEARCH_OPTIONAL_FIELDS = [...BROWSE_OPTIONAL_FIELDS, "altTitles", "description"];
-var RECIPE_MAP_FIELDS = {
-  search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
-  browseLatest: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  browsePopular: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  browseTrending: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  browseRecent: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  browseTopRated: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  browseFinished: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  browseGenre: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
-  detail: {
-    required: ["mangaId", "title"],
-    optional: ["description", "coverUrl", "contentRating", "tags"]
-  },
-  chapters: {
-    required: ["chapterId", "title", "index"],
-    optional: ["publishedAt", "language", "releaseId"]
-  },
-  pages: { required: ["imageUrl"], optional: [] }
-};
 
 // packages/extensions-sdk/dist/recipe/domain.js
 import { parse as parseHost } from "tldts";
@@ -2077,6 +2103,16 @@ var jsonPathSelectionV2Schema = z3.strictObject({
     });
   }
 });
+var itemFilterSchema = z3.union([
+  z3.strictObject({
+    field: itemPathSchema,
+    equals: literalEqualsSchema
+  }),
+  z3.strictObject({
+    field: itemPathSchema,
+    exists: z3.boolean()
+  })
+]);
 var jsonMapValueSchema = z3.union([
   itemPathSchema,
   z3.strictObject({ path: itemPathSchema, transform: transformSchemaV1.optional() }),
@@ -2085,7 +2121,13 @@ var jsonMapValueSchema = z3.union([
 var jsonMapValueV2Schema = z3.union([
   itemPathSchema,
   jsonPathSelectionV2Schema,
-  z3.strictObject({ template: templateSchema, transform: transformSchemaV2.optional() })
+  z3.strictObject({
+    template: templateSchema,
+    values: z3.record(contextNameSchema, itemPathSchema).refine((value) => Object.keys(value).length <= RECIPE_LIMITS.contextEntries, {
+      message: `values has more than ${RECIPE_LIMITS.contextEntries} entries`
+    }).optional(),
+    transform: transformSchemaV2.optional()
+  })
 ]);
 var htmlMapValueSchema = z3.strictObject({
   selector: selectorSchemaV1.optional(),
@@ -2164,6 +2206,7 @@ var jsonOperationV2Schema = z3.strictObject({
   response: z3.literal("json"),
   ...operationV2BaseFields,
   items: jsonItemsSchema,
+  itemFilter: itemFilterSchema.optional(),
   context: z3.record(contextNameSchema, rootPathSchema).refine((value) => Object.keys(value).length <= RECIPE_LIMITS.contextEntries, {
     message: `context has more than ${RECIPE_LIMITS.contextEntries} entries`
   }).optional(),
@@ -2172,8 +2215,66 @@ var jsonOperationV2Schema = z3.strictObject({
 var htmlOperationV2Schema = z3.strictObject({
   response: z3.literal("html"),
   ...operationV2BaseFields,
-  items: selectorSchemaV2,
-  map: z3.record(z3.string(), htmlMapValueV2Schema)
+  /** CSS selector for an embedded JSON `<script>` element (for example `script#__NEXT_DATA__`). */
+  jsonScript: selectorSchemaV2.optional(),
+  items: z3.union([selectorSchemaV2, jsonItemsSchema]),
+  itemFilter: itemFilterSchema.optional(),
+  context: z3.record(contextNameSchema, rootPathSchema).refine((value) => Object.keys(value).length <= RECIPE_LIMITS.contextEntries, {
+    message: `context has more than ${RECIPE_LIMITS.contextEntries} entries`
+  }).optional(),
+  map: z3.record(z3.string(), z3.unknown())
+}).superRefine((op, ctx) => {
+  if (op.jsonScript !== void 0) {
+    const parsedItems2 = jsonItemsSchema.safeParse(op.items);
+    if (!parsedItems2.success) {
+      for (const issue of parsedItems2.error.issues) {
+        ctx.addIssue({ code: "custom", message: issue.message, path: ["items", ...issue.path] });
+      }
+    }
+    for (const [key, entry] of Object.entries(op.map)) {
+      const parsedEntry = jsonMapValueV2Schema.safeParse(entry);
+      if (!parsedEntry.success) {
+        const first = parsedEntry.error.issues[0];
+        ctx.addIssue({
+          code: "custom",
+          message: first?.message ?? "invalid json map entry",
+          path: ["map", key, ...first?.path ?? []]
+        });
+      }
+    }
+    return;
+  }
+  if (op.itemFilter !== void 0) {
+    ctx.addIssue({
+      code: "custom",
+      message: "itemFilter on an HTML operation requires jsonScript",
+      path: ["itemFilter"]
+    });
+  }
+  if (op.context !== void 0) {
+    ctx.addIssue({
+      code: "custom",
+      message: "context on an HTML operation requires jsonScript",
+      path: ["context"]
+    });
+  }
+  const parsedItems = selectorSchemaV2.safeParse(op.items);
+  if (!parsedItems.success) {
+    for (const issue of parsedItems.error.issues) {
+      ctx.addIssue({ code: "custom", message: issue.message, path: ["items", ...issue.path] });
+    }
+  }
+  for (const [key, entry] of Object.entries(op.map)) {
+    const parsedEntry = htmlMapValueV2Schema.safeParse(entry);
+    if (!parsedEntry.success) {
+      const first = parsedEntry.error.issues[0];
+      ctx.addIssue({
+        code: "custom",
+        message: first?.message ?? "invalid html map entry",
+        path: ["map", key, ...first?.path ?? []]
+      });
+    }
+  }
 });
 var operationV2Schema = z3.discriminatedUnion("response", [
   jsonOperationV2Schema,
@@ -2278,19 +2379,21 @@ function checkMapOperation(ctx, operation, op) {
       addOperationIssue(ctx, operation, `required map field "${key}" is missing`, ["map", key]);
     }
   }
-  if (op.response === "json") {
+  if (op.response === "json" || "jsonScript" in op && op.jsonScript !== void 0) {
     const contextKeys = new Set(Object.keys(op.context ?? {}));
     for (const [key, entry] of Object.entries(op.map)) {
-      if (typeof entry === "string" || !("template" in entry))
+      if (typeof entry !== "object" || entry === null || !("template" in entry))
         continue;
-      const parsed = parseTemplate(entry.template);
+      const templateEntry = entry;
+      const parsed = parseTemplate(templateEntry.template);
       if (!parsed.ok) {
         addOperationIssue(ctx, operation, parsed.reason, ["map", key, "template"]);
         continue;
       }
+      const valueKeys = new Set(templateEntry.values !== void 0 ? Object.keys(templateEntry.values) : []);
       for (const name of parsed.names) {
-        if (name !== "item" && !contextKeys.has(name)) {
-          addOperationIssue(ctx, operation, `template placeholder {${name}} is not "item" or a declared context entry`, ["map", key, "template"]);
+        if (name !== "item" && !contextKeys.has(name) && !valueKeys.has(name)) {
+          addOperationIssue(ctx, operation, `template placeholder {${name}} is not "item", a template value or a declared context entry`, ["map", key, "template"]);
         }
       }
     }
@@ -2689,8 +2792,9 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
       checkLanguagePlan(ctx, name, operation);
       checkScoreScale(ctx, name, operation);
       checkClientFilter(ctx, name, operation);
-    } else if (isRecipeSearchShapedOperation(name)) {
-      for (const key of RECIPE_V2_MAP_FIELDS) {
+    } else {
+      const newer = isRecipeSearchShapedOperation(name) ? RECIPE_V2_MAP_FIELDS : name === "detail" ? RECIPE_V2_DETAIL_FIELDS : [];
+      for (const key of newer) {
         if (key in operation.map) {
           addOperationIssue(ctx, name, `map field "${key}" needs schemaVersion 2`, ["map", key]);
         }

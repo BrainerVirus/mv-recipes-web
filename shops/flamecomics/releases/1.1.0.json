@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "id": "flamecomics",
+  "name": "Flame Comics",
+  "version": "1.1.0",
+  "source": "https://flamecomics.xyz",
+  "domains": [
+    "flamecomics.xyz",
+    "cdn.flamecomics.xyz"
+  ],
+  "languages": [
+    "en"
+  ],
+  "contentFlags": {
+    "nsfw": false,
+    "suggestive": false,
+    "violence": true
+  },
+  "capabilities": [
+    "search",
+    "browseLatest",
+    "browsePopular",
+    "browseTrending",
+    "browseFinished",
+    "browseGenre",
+    "detail",
+    "chapters",
+    "pages"
+  ],
+  "sections": {
+    "latest": {
+      "operation": "browseLatest"
+    },
+    "popular": {
+      "operation": "browsePopular"
+    },
+    "trending": {
+      "operation": "browseTrending"
+    },
+    "finished": {
+      "operation": "browseFinished"
+    },
+    "genres": {
+      "operation": "browseGenre",
+      "items": [
+        {
+          "id": "genre-action",
+          "title": "Action",
+          "genre": "Action"
+        },
+        {
+          "id": "genre-adventure",
+          "title": "Adventure",
+          "genre": "Adventure"
+        },
+        {
+          "id": "genre-comedy",
+          "title": "Comedy",
+          "genre": "Comedy"
+        },
+        {
+          "id": "genre-drama",
+          "title": "Drama",
+          "genre": "Drama"
+        },
+        {
+          "id": "genre-dungeons",
+          "title": "Dungeons",
+          "genre": "Dungeons"
+        },
+        {
+          "id": "genre-fantasy",
+          "title": "Fantasy",
+          "genre": "Fantasy"
+        },
+        {
+          "id": "genre-harem",
+          "title": "Harem",
+          "genre": "Harem"
+        },
+        {
+          "id": "genre-isekai",
+          "title": "Isekai",
+          "genre": "Isekai"
+        },
+        {
+          "id": "genre-magic",
+          "title": "Magic",
+          "genre": "Magic"
+        },
+        {
+          "id": "genre-martial-arts",
+          "title": "Martial Arts",
+          "genre": "Martial Arts"
+        },
+        {
+          "id": "genre-murim",
+          "title": "Murim",
+          "genre": "Murim"
+        },
+        {
+          "id": "genre-mystery",
+          "title": "Mystery",
+          "genre": "Mystery"
+        },
+        {
+          "id": "genre-psychological",
+          "title": "Psychological",
+          "genre": "Psychological"
+        },
+        {
+          "id": "genre-reincarnation",
+          "title": "Reincarnation",
+          "genre": "Reincarnation"
+        },
+        {
+          "id": "genre-romance",
+          "title": "Romance",
+          "genre": "Romance"
+        },
+        {
+          "id": "genre-school-life",
+          "title": "School Life",
+          "genre": "School Life"
+        },
+        {
+          "id": "genre-sci-fi",
+          "title": "Sci-Fi",
+          "genre": "Sci-fi"
+        },
+        {
+          "id": "genre-shounen",
+          "title": "Shounen",
+          "genre": "Shounen"
+        },
+        {
+          "id": "genre-slice-of-life",
+          "title": "Slice of Life",
+          "genre": "Slice of Life"
+        },
+        {
+          "id": "genre-supernatural",
+          "title": "Supernatural",
+          "genre": "Supernatural"
+        }
+      ]
+    }
+  },
+  "operations": {
+    "search": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/api/series",
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "clientFilter": {
+        "fields": [
+          "title"
+        ],
+        "match": "tokens",
+        "cacheTtlMs": 300000
+      },
+      "items": "json[]",
+      "map": {
+        "mangaId": {
+          "path": "id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "label",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{image}",
+          "values": {
+            "id": "id",
+            "image": "image"
+          }
+        },
+        "status": "status",
+        "chapterCount": {
+          "path": "chapter_count",
+          "transform": "number"
+        }
+      }
+    },
+    "browseLatest": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/",
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "jsonScript": "script[id=\"__NEXT_DATA__\"]",
+      "items": "json.props.pageProps.latestEntries.blocks[0].series[]",
+      "map": {
+        "mangaId": {
+          "path": "series_id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "title",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{cover}",
+          "values": {
+            "id": "series_id",
+            "cover": "cover"
+          }
+        },
+        "status": "status",
+        "latestChapter": {
+          "path": "chapters[0].chapter",
+          "transform": {
+            "name": "replace",
+            "pattern": ".00",
+            "replacement": ""
+          }
+        },
+        "latestChapterAt": {
+          "path": "last_edit",
+          "transform": "date-iso"
+        }
+      }
+    },
+    "browsePopular": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/",
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "jsonScript": "script[id=\"__NEXT_DATA__\"]",
+      "items": "json.props.pageProps.popularEntries.blocks[0].series[]",
+      "map": {
+        "mangaId": {
+          "path": "series_id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "title",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{cover}",
+          "values": {
+            "id": "series_id",
+            "cover": "cover"
+          }
+        },
+        "status": "status",
+        "tags": "tags[]"
+      }
+    },
+    "browseTrending": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/",
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "jsonScript": "script[id=\"__NEXT_DATA__\"]",
+      "items": "json.props.pageProps.staffPicks.blocks[0].series[]",
+      "map": {
+        "mangaId": {
+          "path": "series_id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "title",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{cover}",
+          "values": {
+            "id": "series_id",
+            "cover": "cover"
+          }
+        },
+        "status": "status"
+      }
+    },
+    "browseFinished": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/browse",
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "jsonScript": "script[id=\"__NEXT_DATA__\"]",
+      "items": "json.props.pageProps.series[]",
+      "itemFilter": {
+        "field": "status",
+        "equals": "Completed"
+      },
+      "map": {
+        "mangaId": {
+          "path": "series_id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "title",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{cover}",
+          "values": {
+            "id": "series_id",
+            "cover": "cover"
+          }
+        },
+        "status": "status",
+        "tags": "categories[]"
+      }
+    },
+    "browseGenre": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/genre/{genre}",
+        "params": {
+          "genre": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "jsonScript": "script[id=\"__NEXT_DATA__\"]",
+      "items": "json.props.pageProps.series[]",
+      "itemFilter": {
+        "field": "series_id",
+        "exists": true
+      },
+      "map": {
+        "mangaId": {
+          "path": "series_id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "title",
+          "transform": "trim"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{cover}",
+          "values": {
+            "id": "series_id",
+            "cover": "cover"
+          }
+        },
+        "status": "status",
+        "tags": "categories[]"
+      }
+    },
+    "detail": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/series/{mangaId}",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "jsonScript": "script[id=\"__NEXT_DATA__\"]",
+      "items": "json.props.pageProps.series",
+      "map": {
+        "mangaId": {
+          "path": "series_id",
+          "transform": "trim"
+        },
+        "title": {
+          "path": "title",
+          "transform": "trim"
+        },
+        "description": {
+          "path": "description",
+          "transform": "strip-html"
+        },
+        "coverUrl": {
+          "template": "https://cdn.flamecomics.xyz/uploads/images/series/{id}/{cover}",
+          "values": {
+            "id": "series_id",
+            "cover": "cover"
+          }
+        },
+        "status": "status",
+        "authors": "author[]",
+        "artists": "artist[]",
+        "tags": "tags[]"
+      }
+    },
+    "chapters": {
+      "response": "json",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/api/series/chapter/list?series_id={mangaId}",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "headers": {
+          "accept": "application/json"
+        },
+        "timeoutMs": 15000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "json.chapters[]",
+      "map": {
+        "chapterId": "token",
+        "releaseId": "token",
+        "title": {
+          "path": "chapter",
+          "transform": {
+            "name": "replace",
+            "pattern": ".00",
+            "replacement": ""
+          }
+        },
+        "index": {
+          "path": "chapter",
+          "transform": "number"
+        },
+        "publishedAt": {
+          "path": "release_date",
+          "transform": "date-iso"
+        }
+      }
+    },
+    "pages": {
+      "response": "html",
+      "request": {
+        "method": "GET",
+        "url": "https://flamecomics.xyz/series/{mangaId}/{chapterId}",
+        "params": {
+          "mangaId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "chapterId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "timeoutMs": 20000
+      },
+      "language": {
+        "mode": "none"
+      },
+      "items": "img[src^=\"https://cdn.flamecomics.xyz/uploads/images/series/\"]",
+      "map": {
+        "imageUrl": {
+          "attr": "src",
+          "transform": {
+            "name": "split",
+            "separator": "?",
+            "index": 0
+          }
+        }
+      }
+    }
+  }
+}
