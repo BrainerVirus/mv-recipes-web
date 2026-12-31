@@ -41,7 +41,7 @@
     },
     "1.1.0": {
       "revision": 2,
-      "minHostVersion": "0.2.2",
+      "minHostVersion": "0.2.4",
       "releaseNotes": {
         "en": "Adds the cover-illustrated popular Discover section and series status on title pages.",
         "es": "Añade la sección de populares con portadas en Explorar y el estado de la serie en la ficha del título."
