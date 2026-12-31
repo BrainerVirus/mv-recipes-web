@@ -23,7 +23,7 @@
   "channels": {
     "stable": {
       "status": "available",
-      "release": "1.0.0"
+      "release": "1.1.0"
     },
     "nightly": {
       "status": "available",
