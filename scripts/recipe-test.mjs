@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generated from MangaVerse 8e7aabf27616c7968c072e134f1b7daf72559ccc by scripts/recipe-health/build.mjs. Do not edit.
+// Generated from MangaVerse d98a9c6b79a60ac3b16377be63405cf474e705f1 by scripts/recipe-health/build.mjs. Do not edit.
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -111,9 +111,78 @@ var init_object = __esm({
 function toProviderMangaId(id) {
   return id;
 }
+function parseMangaStatus(value) {
+  const word = value.trim().toLowerCase();
+  for (const [status, words] of Object.entries(STATUS_WORDS)) {
+    if (words.includes(word))
+      return status;
+  }
+  return void 0;
+}
+function parseReleaseYear(value) {
+  const text2 = typeof value === "number" ? String(value) : typeof value === "string" ? value : "";
+  const year = Number(/^\s*(\d{4})(?!\d)/.exec(text2)?.[1]);
+  return year >= 1900 && year <= 2100 ? year : void 0;
+}
+function parseMangaDemographic(value) {
+  if (typeof value !== "string")
+    return void 0;
+  const word = value.trim().toLowerCase();
+  if (word === "shonen")
+    return "shounen";
+  if (word === "shojo")
+    return "shoujo";
+  return MANGA_DEMOGRAPHICS.find((demographic) => demographic === word);
+}
+var MANGA_DEMOGRAPHICS, STATUS_WORDS;
 var init_manga = __esm({
   "packages/shared/dist/manga.js"() {
     "use strict";
+    MANGA_DEMOGRAPHICS = ["shounen", "shoujo", "seinen", "josei"];
+    STATUS_WORDS = {
+      ongoing: [
+        "ongoing",
+        "on going",
+        "on-going",
+        "publishing",
+        "releasing",
+        "en curso",
+        "en emisi\xF3n",
+        "en emision",
+        "activo",
+        "em andamento"
+      ],
+      completed: [
+        "completed",
+        "complete",
+        "finished",
+        "ended",
+        "completado",
+        "completo",
+        "finalizado",
+        "terminado"
+      ],
+      hiatus: [
+        "hiatus",
+        "on hiatus",
+        "on hold",
+        "paused",
+        "season end",
+        "pausado",
+        "en pausa",
+        "hiato",
+        "en espera"
+      ],
+      cancelled: [
+        "cancelled",
+        "canceled",
+        "discontinued",
+        "dropped",
+        "abandoned",
+        "cancelado",
+        "abandonado"
+      ]
+    };
   }
 });
 
@@ -24070,7 +24139,8 @@ async function fetchMainProcessBytes(url2, isAllowedUrl, deps, deadline = Date.n
       "network.http-status",
       `Network response was HTTP ${response.status}.`,
       {
-        url: response.finalUrl
+        url: response.finalUrl,
+        status: response.status
       }
     );
   }
@@ -24116,6 +24186,8 @@ var init_main_process_fetch = __esm({
       address;
       /** The Node `err.code` (`CERT_*`, `ECONNRESET`, …) so the log keeps the cause. */
       errno;
+      /** What the server answered, so a missing image is not asked for again and again. */
+      status;
       constructor(code, message, options = {}) {
         super(message);
         this.name = "NetworkFetchError";
@@ -24123,6 +24195,7 @@ var init_main_process_fetch = __esm({
         this.url = options.url;
         this.address = options.address;
         this.errno = options.errno;
+        this.status = options.status;
       }
     };
     TLS_ERROR_CODE = /^(?:ERR_TLS_|ERR_SSL_|CERT_|UNABLE_TO_VERIFY_LEAF_SIGNATURE$|DEPTH_ZERO_SELF_SIGNED_CERT$|SELF_SIGNED_CERT_IN_CHAIN$|EPROTO$)/;
@@ -29208,14 +29281,32 @@ var RECIPE_LIMITS = {
 };
 var RECIPE_DEFAULT_TIMEOUT_MS = 15e3;
 var RECIPE_MAX_TIMEOUT_MS = 3e4;
+var SERIES_FACT_FIELDS = ["status", "releaseYear", "demographic"];
 var RECIPE_V2_MAP_FIELDS = [
   "communityScore",
   "chapterCount",
+  "latestChapter",
+  "latestChapterAt",
   "altTitles",
-  "description"
+  "description",
+  "tags",
+  ...SERIES_FACT_FIELDS
+];
+var RECIPE_V2_DETAIL_FIELDS = [
+  ...SERIES_FACT_FIELDS,
+  "authors",
+  "artists"
 ];
 var RECIPE_SCORE_SCALES = [5, 10, 100];
-var BROWSE_OPTIONAL_FIELDS = ["coverUrl", "communityScore", "chapterCount"];
+var BROWSE_OPTIONAL_FIELDS = [
+  "coverUrl",
+  "communityScore",
+  "chapterCount",
+  "tags",
+  ...SERIES_FACT_FIELDS,
+  "latestChapter",
+  "latestChapterAt"
+];
 var SEARCH_OPTIONAL_FIELDS = [...BROWSE_OPTIONAL_FIELDS, "altTitles", "description"];
 var RECIPE_MAP_FIELDS = {
   search: { required: ["mangaId", "title"], optional: SEARCH_OPTIONAL_FIELDS },
@@ -29228,7 +29319,15 @@ var RECIPE_MAP_FIELDS = {
   browseGenre: { required: ["mangaId", "title"], optional: BROWSE_OPTIONAL_FIELDS },
   detail: {
     required: ["mangaId", "title"],
-    optional: ["description", "coverUrl", "contentRating", "tags"]
+    optional: [
+      "description",
+      "coverUrl",
+      "contentRating",
+      "tags",
+      "authors",
+      "artists",
+      ...SERIES_FACT_FIELDS
+    ]
   },
   chapters: {
     required: ["chapterId", "title", "index"],
@@ -30919,6 +31018,16 @@ var jsonPathSelectionV2Schema = strictObject({
     });
   }
 });
+var itemFilterSchema = union([
+  strictObject({
+    field: itemPathSchema,
+    equals: literalEqualsSchema
+  }),
+  strictObject({
+    field: itemPathSchema,
+    exists: boolean2()
+  })
+]);
 var jsonMapValueSchema = union([
   itemPathSchema,
   strictObject({ path: itemPathSchema, transform: transformSchemaV1.optional() }),
@@ -30927,7 +31036,13 @@ var jsonMapValueSchema = union([
 var jsonMapValueV2Schema = union([
   itemPathSchema,
   jsonPathSelectionV2Schema,
-  strictObject({ template: templateSchema, transform: transformSchemaV2.optional() })
+  strictObject({
+    template: templateSchema,
+    values: record(contextNameSchema, itemPathSchema).refine((value) => Object.keys(value).length <= RECIPE_LIMITS.contextEntries, {
+      message: `values has more than ${RECIPE_LIMITS.contextEntries} entries`
+    }).optional(),
+    transform: transformSchemaV2.optional()
+  })
 ]);
 var htmlMapValueSchema = strictObject({
   selector: selectorSchemaV1.optional(),
@@ -31006,6 +31121,7 @@ var jsonOperationV2Schema = strictObject({
   response: literal("json"),
   ...operationV2BaseFields,
   items: jsonItemsSchema,
+  itemFilter: itemFilterSchema.optional(),
   context: record(contextNameSchema, rootPathSchema).refine((value) => Object.keys(value).length <= RECIPE_LIMITS.contextEntries, {
     message: `context has more than ${RECIPE_LIMITS.contextEntries} entries`
   }).optional(),
@@ -31014,8 +31130,66 @@ var jsonOperationV2Schema = strictObject({
 var htmlOperationV2Schema = strictObject({
   response: literal("html"),
   ...operationV2BaseFields,
-  items: selectorSchemaV2,
-  map: record(string2(), htmlMapValueV2Schema)
+  /** CSS selector for an embedded JSON `<script>` element (for example `script#__NEXT_DATA__`). */
+  jsonScript: selectorSchemaV2.optional(),
+  items: union([selectorSchemaV2, jsonItemsSchema]),
+  itemFilter: itemFilterSchema.optional(),
+  context: record(contextNameSchema, rootPathSchema).refine((value) => Object.keys(value).length <= RECIPE_LIMITS.contextEntries, {
+    message: `context has more than ${RECIPE_LIMITS.contextEntries} entries`
+  }).optional(),
+  map: record(string2(), unknown())
+}).superRefine((op, ctx) => {
+  if (op.jsonScript !== void 0) {
+    const parsedItems2 = jsonItemsSchema.safeParse(op.items);
+    if (!parsedItems2.success) {
+      for (const issue2 of parsedItems2.error.issues) {
+        ctx.addIssue({ code: "custom", message: issue2.message, path: ["items", ...issue2.path] });
+      }
+    }
+    for (const [key, entry] of Object.entries(op.map)) {
+      const parsedEntry = jsonMapValueV2Schema.safeParse(entry);
+      if (!parsedEntry.success) {
+        const first = parsedEntry.error.issues[0];
+        ctx.addIssue({
+          code: "custom",
+          message: first?.message ?? "invalid json map entry",
+          path: ["map", key, ...first?.path ?? []]
+        });
+      }
+    }
+    return;
+  }
+  if (op.itemFilter !== void 0) {
+    ctx.addIssue({
+      code: "custom",
+      message: "itemFilter on an HTML operation requires jsonScript",
+      path: ["itemFilter"]
+    });
+  }
+  if (op.context !== void 0) {
+    ctx.addIssue({
+      code: "custom",
+      message: "context on an HTML operation requires jsonScript",
+      path: ["context"]
+    });
+  }
+  const parsedItems = selectorSchemaV2.safeParse(op.items);
+  if (!parsedItems.success) {
+    for (const issue2 of parsedItems.error.issues) {
+      ctx.addIssue({ code: "custom", message: issue2.message, path: ["items", ...issue2.path] });
+    }
+  }
+  for (const [key, entry] of Object.entries(op.map)) {
+    const parsedEntry = htmlMapValueV2Schema.safeParse(entry);
+    if (!parsedEntry.success) {
+      const first = parsedEntry.error.issues[0];
+      ctx.addIssue({
+        code: "custom",
+        message: first?.message ?? "invalid html map entry",
+        path: ["map", key, ...first?.path ?? []]
+      });
+    }
+  }
 });
 var operationV2Schema = discriminatedUnion("response", [
   jsonOperationV2Schema,
@@ -31143,19 +31317,21 @@ function checkMapOperation(ctx, operation, op) {
       addOperationIssue(ctx, operation, `required map field "${key}" is missing`, ["map", key]);
     }
   }
-  if (op.response === "json") {
+  if (op.response === "json" || "jsonScript" in op && op.jsonScript !== void 0) {
     const contextKeys = new Set(Object.keys(op.context ?? {}));
     for (const [key, entry] of Object.entries(op.map)) {
-      if (typeof entry === "string" || !("template" in entry))
+      if (typeof entry !== "object" || entry === null || !("template" in entry))
         continue;
-      const parsed = parseTemplate(entry.template);
+      const templateEntry = entry;
+      const parsed = parseTemplate(templateEntry.template);
       if (!parsed.ok) {
         addOperationIssue(ctx, operation, parsed.reason, ["map", key, "template"]);
         continue;
       }
+      const valueKeys = new Set(templateEntry.values !== void 0 ? Object.keys(templateEntry.values) : []);
       for (const name of parsed.names) {
-        if (name !== "item" && !contextKeys.has(name)) {
-          addOperationIssue(ctx, operation, `template placeholder {${name}} is not "item" or a declared context entry`, ["map", key, "template"]);
+        if (name !== "item" && !contextKeys.has(name) && !valueKeys.has(name)) {
+          addOperationIssue(ctx, operation, `template placeholder {${name}} is not "item", a template value or a declared context entry`, ["map", key, "template"]);
         }
       }
     }
@@ -31554,8 +31730,9 @@ function checkRecipeOperations(recipe, ctx, languagePlan) {
       checkLanguagePlan(ctx, name, operation);
       checkScoreScale(ctx, name, operation);
       checkClientFilter(ctx, name, operation);
-    } else if (isRecipeSearchShapedOperation(name)) {
-      for (const key of RECIPE_V2_MAP_FIELDS) {
+    } else {
+      const newer = isRecipeSearchShapedOperation(name) ? RECIPE_V2_MAP_FIELDS : name === "detail" ? RECIPE_V2_DETAIL_FIELDS : [];
+      for (const key of newer) {
         if (key in operation.map) {
           addOperationIssue(ctx, name, `map field "${key}" needs schemaVersion 2`, ["map", key]);
         }
@@ -31810,6 +31987,9 @@ function filterAndPaginateCatalog(entries, options) {
   const normalizedQuery = normalizeFilterText(trimmed);
   const useFallback = normalizedQuery.length === 0;
   const effectiveQuery = useFallback ? normalizeFilterFallbackText(trimmed) : normalizedQuery;
+  if (effectiveQuery.length === 0) {
+    return { items: [], hasMore: false };
+  }
   const tokens = match === "tokens" ? effectiveQuery.split(" ").filter(Boolean).slice(0, RECIPE_LIMITS.clientFilterMaxTokens) : [];
   const hasTitle = fields.includes("title");
   const hasAltTitles = fields.includes("altTitles");
@@ -32568,6 +32748,9 @@ function applyRecipeTransform(transform2, value, context) {
 }
 
 // packages/extensions-sdk/dist/recipe/engine.js
+function isJsonMappedOperation(op) {
+  return op.response === "json" || "jsonScript" in op && op.jsonScript !== void 0;
+}
 function isRecord2(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -32840,8 +33023,20 @@ function resolveJsonEntry(entry, item, context) {
     return err(recipeError(RECIPE_ERROR_CODES.invalid, "Map template is invalid."));
   }
   const values = {};
+  const itemValues = "values" in entry ? entry.values : void 0;
   for (const name of parsed.names) {
-    const source = name === "item" ? item : context.contextValues[name];
+    let source;
+    if (itemValues !== void 0 && Object.prototype.hasOwnProperty.call(itemValues, name)) {
+      const expr = itemValues[name];
+      if (expr === void 0)
+        return ok([]);
+      const evaluated = evaluateItemPath(item, expr, 4);
+      if (!evaluated.ok)
+        return evaluated;
+      source = evaluated.value[0];
+    } else {
+      source = name === "item" ? item : context.contextValues[name];
+    }
     const text2 = templateText(source);
     if (text2 === void 0)
       return ok([]);
@@ -33013,25 +33208,42 @@ function collectTagLabels(value, out) {
   if (trimmed.length > 0)
     out.push(trimmed);
 }
-function tagsFrom(mapper) {
-  const values = mapper.values("tags");
+function labelsFrom(mapper, field) {
+  const values = mapper.values(field);
   if (!values.ok)
     return values;
   const labels = [];
   for (const value of values.value)
     collectTagLabels(value, labels);
-  const seen = /* @__PURE__ */ new Set();
-  const tags = [];
   for (const label of labels) {
     if (label.length > RECIPE_LIMITS.stringLength) {
-      return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `Tag label exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field: "tags", size: label.length }));
+      return err(recipeError(RECIPE_ERROR_CODES.stringLimit, `A label exceeds ${RECIPE_LIMITS.stringLength} characters.`, { field, size: label.length }));
     }
-    if (seen.has(label))
-      continue;
-    seen.add(label);
-    tags.push({ id: label.toLowerCase(), label });
   }
-  return ok(tags);
+  return ok([...new Set(labels)]);
+}
+function seriesFactsFrom(mapper) {
+  const statusRaw = mapper.scalar("status");
+  if (!statusRaw.ok)
+    return statusRaw;
+  const yearRaw = mapper.scalar("releaseYear");
+  if (!yearRaw.ok)
+    return yearRaw;
+  const demographicRaw = mapper.scalar("demographic");
+  if (!demographicRaw.ok)
+    return demographicRaw;
+  const tags = labelsFrom(mapper, "tags");
+  if (!tags.ok)
+    return tags;
+  const status = parseMangaStatus(asText(statusRaw.value) ?? "");
+  const releaseYear = parseReleaseYear(yearRaw.value);
+  const demographic = parseMangaDemographic(demographicRaw.value);
+  return ok({
+    ...status !== void 0 ? { status } : {},
+    ...releaseYear !== void 0 ? { releaseYear } : {},
+    ...demographic !== void 0 ? { demographic } : {},
+    ...tags.value.length > 0 ? { tags: tags.value.map((label) => ({ id: label.toLowerCase(), label })) } : {}
+  });
 }
 function dedupeBrowseItems(items) {
   const seen = /* @__PURE__ */ new Set();
@@ -33099,6 +33311,41 @@ function altTitlesFrom(mapper) {
   }
   return ok(out);
 }
+var NAMED_CHAPTER = /\b(?:ch(?:ap(?:ter|itre)?)?|cap(?:[ií]tulo)?|ep(?:isode)?)[.:#\s_-]*(\d[\d,.]*)/i;
+var HASH_NUMBER = /#\s*(\d[\d,.]*)/;
+var OTHER_NUMBER = /\b(?:vol(?:ume)?|season|temporada|tomo|part|s)[.\s_-]*\d+/gi;
+var NUMBER = /\d[\d,.]*/g;
+var CHAPTER_TEXT_LENGTH = 200;
+var CHAPTER_NUMBER = /^(?:\d{1,5}|\d{1,2},\d{3})(?:\.\d{1,3})?$/;
+function chapterNumberIn(value) {
+  const text2 = templateText(value)?.trim();
+  if (text2 === void 0 || text2.startsWith("-") || text2.length > CHAPTER_TEXT_LENGTH)
+    return void 0;
+  const others = text2.replaceAll(OTHER_NUMBER, " ").match(NUMBER) ?? [];
+  const found = NAMED_CHAPTER.exec(text2)?.[1] ?? HASH_NUMBER.exec(text2)?.[1] ?? (others.length === 1 ? others[0] : void 0);
+  const written = found?.replace(/[.,]+$/, "");
+  if (written === void 0 || !CHAPTER_NUMBER.test(written))
+    return void 0;
+  const number4 = Number(written.replace(",", ""));
+  return number4 === 0 ? void 0 : String(number4);
+}
+var ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s?(Z|[+-]\d{2}:?\d{2})?)?$/i;
+function instantIn(value) {
+  const text2 = templateText(value)?.trim() ?? "";
+  const parts = ISO_DATE.exec(text2);
+  if (parts === null)
+    return void 0;
+  const [, year, month, day, hour, minute = "00", second = "00", zone = "Z"] = parts;
+  const date5 = `${year}-${month}-${day}`;
+  const midnight = /* @__PURE__ */ new Date(`${date5}T00:00:00Z`);
+  if (Number.isNaN(midnight.getTime()) || !midnight.toISOString().startsWith(date5))
+    return void 0;
+  if (hour === void 0)
+    return date5;
+  const offset = zone.toUpperCase().replace(/^([+-]\d{2})(\d{2})$/, "$1:$2");
+  const at = Date.parse(`${date5}T${hour}:${minute}:${second}${offset}`);
+  return Number.isNaN(at) ? void 0 : new Date(at).toISOString();
+}
 function normalizeSearchItem(mapper, index, domains, scoreScale) {
   const mangaId = requiredText(mapper, "mangaId", index);
   if (!mangaId.ok)
@@ -33118,15 +33365,29 @@ function normalizeSearchItem(mapper, index, domains, scoreScale) {
   const count = mapper.scalar("chapterCount");
   if (!count.ok)
     return count;
+  const facts = seriesFactsFrom(mapper);
+  if (!facts.ok)
+    return facts;
   const communityScore = positiveNumber(score.value, scoreScale);
   const chapterCount = positiveNumber(count.value, Number.MAX_SAFE_INTEGER);
+  const newest = mapper.scalar("latestChapter");
+  if (!newest.ok)
+    return newest;
+  const newestAt = mapper.scalar("latestChapterAt");
+  if (!newestAt.ok)
+    return newestAt;
+  const latestChapter = chapterNumberIn(newest.value);
+  const latestChapterAt = instantIn(newestAt.value);
   return ok({
     providerMangaId: toProviderMangaId(mangaId.value),
     title: title.value,
     ...description.value !== void 0 ? { description: description.value } : {},
     ...coverUrl.value !== void 0 ? { coverUrl: coverUrl.value } : {},
     ...communityScore !== void 0 ? { communityScore: communityScore / scoreScale * 10 } : {},
-    ...chapterCount !== void 0 && Number.isInteger(chapterCount) ? { chapterCount } : {}
+    ...chapterCount !== void 0 && Number.isInteger(chapterCount) ? { chapterCount } : {},
+    ...facts.value,
+    ...latestChapter !== void 0 ? { latestChapter } : {},
+    ...latestChapterAt !== void 0 ? { latestChapterAt } : {}
   });
 }
 function normalizeDetail(mapper, domains) {
@@ -33145,9 +33406,15 @@ function normalizeDetail(mapper, domains) {
   const ratingRaw = mapper.scalar("contentRating");
   if (!ratingRaw.ok)
     return ratingRaw;
-  const tags = tagsFrom(mapper);
-  if (!tags.ok)
-    return tags;
+  const facts = seriesFactsFrom(mapper);
+  if (!facts.ok)
+    return facts;
+  const authors = labelsFrom(mapper, "authors");
+  if (!authors.ok)
+    return authors;
+  const artists = labelsFrom(mapper, "artists");
+  if (!artists.ok)
+    return artists;
   const contentRating = normalizeContentRating(ratingRaw.value);
   return ok({
     providerMangaId: toProviderMangaId(mangaId.value),
@@ -33155,7 +33422,9 @@ function normalizeDetail(mapper, domains) {
     ...description.value !== void 0 ? { description: description.value } : {},
     ...coverUrl.value !== void 0 ? { coverUrl: coverUrl.value } : {},
     ...contentRating !== void 0 ? { contentRating } : {},
-    ...tags.value.length > 0 ? { tags: tags.value } : {}
+    ...facts.value,
+    ...authors.value.length > 0 ? { authors: authors.value } : {},
+    ...artists.value.length > 0 ? { artists: artists.value } : {}
   });
 }
 function normalizeChapter(mapper, index, languageAliases, defaultLanguage) {
@@ -33567,14 +33836,60 @@ function selectJsonPath(path2, root, maxItems) {
   }
   return ok(values);
 }
-function selectJsonItems(op, root, maxItems = RECIPE_LIMITS.items) {
+function extractJsonPayload(op, bodyText, now, deadline) {
+  if (!("jsonScript" in op) || op.jsonScript === void 0)
+    return ok(bodyText);
+  const parsedHtml = parseHtml(bodyText);
+  if (!parsedHtml.ok) {
+    return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, "Response is not parseable HTML."));
+  }
+  if (now() > deadline)
+    return timeLimited();
+  const parsedSelector = parseSelector(op.jsonScript, { extended: true });
+  if (!parsedSelector.ok) {
+    return err(recipeError(RECIPE_ERROR_CODES.invalid, `jsonScript selector is invalid: ${parsedSelector.reason}`, {
+      selector: op.jsonScript
+    }));
+  }
+  const selected = selectElements(parsedHtml.value, parsedSelector.groups, false, 1, {
+    extended: true
+  });
+  if (selected.budgetExceeded) {
+    return err(recipeError(RECIPE_ERROR_CODES.selectorLimit, `Selector walk exceeded ${RECIPE_LIMITS.selectorNodes} elements.`, { limit: RECIPE_LIMITS.selectorNodes }));
+  }
+  const element = selected.elements[0];
+  if (element === void 0) {
+    return err(recipeError(RECIPE_ERROR_CODES.parseMissing, `jsonScript selector "${op.jsonScript}" matched no element.`, { selector: op.jsonScript }));
+  }
+  return ok(element.rawText ?? element.text);
+}
+function selectJsonItems(op, root, maxItems = RECIPE_LIMITS.items, now, deadline) {
+  const filter2 = "itemFilter" in op ? op.itemFilter : void 0;
+  const rawLimit = filter2 !== void 0 ? Math.min(Math.max(maxItems * 4, RECIPE_LIMITS.items * 4), RECIPE_LIMITS.catalogItems) : maxItems;
   let selected = ok([]);
   for (const path2 of typeof op.items === "string" ? [op.items] : op.items) {
-    selected = selectJsonPath(path2, root, maxItems);
+    selected = selectJsonPath(path2, root, rawLimit);
     if (!selected.ok || selected.value.length > 0)
       break;
   }
-  return selected;
+  if (!selected.ok || filter2 === void 0)
+    return selected;
+  const filtered = [];
+  for (const item of selected.value) {
+    if (now !== void 0 && deadline !== void 0 && now() > deadline)
+      return timeLimited();
+    const candidate = evaluateItemPath(item, filter2.field, RECIPE_LIMITS.items * 4);
+    if (!candidate.ok)
+      return candidate;
+    const matched = "equals" in filter2 ? candidate.value.some((value) => value === filter2.equals) : filter2.exists ? candidate.value.some((value) => value !== void 0 && value !== null) : candidate.value.every((value) => value === void 0 || value === null);
+    if (matched) {
+      filtered.push(item);
+      if (filtered.length > maxItems) {
+        return err(recipeError(RECIPE_ERROR_CODES.itemLimit, `Operation selected more than ${maxItems} items after itemFilter.`, { count: filtered.length, limit: maxItems }));
+      }
+    }
+  }
+  return ok(filtered);
 }
 function selectHtmlItems(op, root, extended2, maxItems = RECIPE_LIMITS.items) {
   const parsed = parseSelector(op.items, { extended: extended2 });
@@ -33691,7 +34006,10 @@ function transportFailure(error62) {
   }));
 }
 async function runJsonOperation(recipe, op, operation, params, requestUrl, bodyText, now, deadline) {
-  const parsed = parseBoundedJson(bodyText, RECIPE_LIMITS.responseBytes);
+  const payload = extractJsonPayload(op, bodyText, now, deadline);
+  if (!payload.ok)
+    return payload;
+  const parsed = parseBoundedJson(payload.value, RECIPE_LIMITS.responseBytes);
   if (!parsed.ok) {
     return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, "Response is not valid JSON.", {
       offset: parsed.offset
@@ -33703,7 +34021,7 @@ async function runJsonOperation(recipe, op, operation, params, requestUrl, bodyT
   const contextValues = resolveContextValues(op, root);
   if (!contextValues.ok)
     return contextValues;
-  const selection = selectJsonItems(op, root, itemLimitForOperation(operation));
+  const selection = selectJsonItems(op, root, itemLimitForOperation(operation), now, deadline);
   if (!selection.ok)
     return selection;
   const items = selection.value;
@@ -33950,7 +34268,10 @@ function prepareClientFilterParams(requestPlan, input2) {
   return ok({ query, offset, limit, upstream: upstream.value });
 }
 function parseJsonCatalogEntries(recipe, op, requestUrl, bodyText, now, deadline) {
-  const parsed = parseBoundedJson(bodyText, RECIPE_LIMITS.responseBytes);
+  const payload = extractJsonPayload(op, bodyText, now, deadline);
+  if (!payload.ok)
+    return payload;
+  const parsed = parseBoundedJson(payload.value, RECIPE_LIMITS.responseBytes);
   if (!parsed.ok) {
     return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, "Response is not valid JSON.", {
       offset: parsed.offset
@@ -33962,7 +34283,7 @@ function parseJsonCatalogEntries(recipe, op, requestUrl, bodyText, now, deadline
   const contextValues = resolveContextValues(op, root);
   if (!contextValues.ok)
     return contextValues;
-  const selection = selectJsonItems(op, root, RECIPE_LIMITS.catalogItems);
+  const selection = selectJsonItems(op, root, RECIPE_LIMITS.catalogItems, now, deadline);
   if (!selection.ok)
     return selection;
   const items = selection.value;
@@ -34061,7 +34382,7 @@ async function runV2ClientFilteredSearch(recipe, op, params, deps) {
     if (utf8ByteLength(response.value.bodyText) > RECIPE_LIMITS.responseBytes) {
       return err(recipeError(RECIPE_ERROR_CODES.responseLimit, `Response body exceeds ${RECIPE_LIMITS.responseBytes} bytes.`, { limit: RECIPE_LIMITS.responseBytes }));
     }
-    const parsedCatalog = op.response === "json" ? parseJsonCatalogEntries(recipe, op, requestUrl.value, response.value.bodyText, now, budget.deadline) : parseHtmlCatalogEntries(recipe, op, requestUrl.value, response.value.bodyText, now, budget.deadline);
+    const parsedCatalog = isJsonMappedOperation(op) ? parseJsonCatalogEntries(recipe, op, requestUrl.value, response.value.bodyText, now, budget.deadline) : parseHtmlCatalogEntries(recipe, op, requestUrl.value, response.value.bodyText, now, budget.deadline);
     if (!parsedCatalog.ok)
       return parsedCatalog;
     entries = parsedCatalog.value;
@@ -34144,7 +34465,7 @@ async function runV2SingleOperation(recipe, operation, params, deps) {
   if (utf8ByteLength(response.value.bodyText) > RECIPE_LIMITS.responseBytes) {
     return err(recipeError(RECIPE_ERROR_CODES.responseLimit, `Response body exceeds ${RECIPE_LIMITS.responseBytes} bytes.`, { limit: RECIPE_LIMITS.responseBytes }));
   }
-  if (op.response === "json") {
+  if (isJsonMappedOperation(op)) {
     return runJsonOperation(recipe, op, operation, prepared.value, requestUrl.value, response.value.bodyText, now, budget.deadline);
   }
   return runHtmlOperation(recipe, op, operation, prepared.value, requestUrl.value, response.value.bodyText, now, budget.deadline);
@@ -34326,7 +34647,7 @@ async function runV2SteppedSingleOperation(recipe, operation, op, params, deps) 
       priorRoots.push(parsed.value);
       continue;
     }
-    if (op.response === "json") {
+    if (isJsonMappedOperation(op)) {
       return runJsonOperation(recipe, op, operation, executed.value.params, executed.value.requestUrl, executed.value.bodyText, now, budget.deadline);
     }
     return runHtmlOperation(recipe, op, operation, executed.value.params, executed.value.requestUrl, executed.value.bodyText, now, budget.deadline);
@@ -34440,7 +34761,7 @@ async function runV2SteppedChapterFeed(recipe, op, params, deps) {
     if (finalStep.request.method === "HEAD") {
       return ok({ items: sortAndDedupeChapters(collected), complete: true });
     }
-    const page = op.response === "json" ? mapJsonChapterPage(recipe, op, prepared.value, executed.value.requestUrl, executed.value.bodyText, now, budget.deadline) : mapHtmlChapterPage(recipe, op, prepared.value, executed.value.requestUrl, executed.value.bodyText, now, budget.deadline);
+    const page = isJsonMappedOperation(op) ? mapJsonChapterPage(recipe, op, prepared.value, executed.value.requestUrl, executed.value.bodyText, now, budget.deadline) : mapHtmlChapterPage(recipe, op, prepared.value, executed.value.requestUrl, executed.value.bodyText, now, budget.deadline);
     if (!page.ok)
       return page;
     rawRows += page.value.chapters.length;
@@ -34473,7 +34794,10 @@ async function runV2SteppedChapterFeed(recipe, op, params, deps) {
   return ok(await steppedFeedIncomplete(collected, pageState, "row-limit", binding, finalIndex, outputsDigest));
 }
 function mapJsonChapterPage(recipe, op, params, requestUrl, bodyText, now, deadline) {
-  const parsed = parseBoundedJson(bodyText, RECIPE_LIMITS.responseBytes);
+  const payload = extractJsonPayload(op, bodyText, now, deadline);
+  if (!payload.ok)
+    return payload;
+  const parsed = parseBoundedJson(payload.value, RECIPE_LIMITS.responseBytes);
   if (!parsed.ok) {
     return err(recipeError(RECIPE_ERROR_CODES.parseInvalid, "Response is not valid JSON.", {
       offset: parsed.offset
@@ -34485,7 +34809,7 @@ function mapJsonChapterPage(recipe, op, params, requestUrl, bodyText, now, deadl
   const contextValues = resolveContextValues(op, root);
   if (!contextValues.ok)
     return contextValues;
-  const selection = selectJsonItems(op, root, RECIPE_LIMITS.chaptersItems);
+  const selection = selectJsonItems(op, root, RECIPE_LIMITS.chaptersItems, now, deadline);
   if (!selection.ok)
     return selection;
   const context = {
@@ -34680,7 +35004,7 @@ async function runV2ChapterFeed(recipe, op, params, deps) {
     if (utf8ByteLength(response.value.bodyText) > RECIPE_LIMITS.responseBytes) {
       return err(recipeError(RECIPE_ERROR_CODES.responseLimit, `Response body exceeds ${RECIPE_LIMITS.responseBytes} bytes.`, { limit: RECIPE_LIMITS.responseBytes }));
     }
-    const page = op.response === "json" ? mapJsonChapterPage(recipe, op, prepared.value, requestUrl.value, response.value.bodyText, now, budget.deadline) : mapHtmlChapterPage(recipe, op, prepared.value, requestUrl.value, response.value.bodyText, now, budget.deadline);
+    const page = isJsonMappedOperation(op) ? mapJsonChapterPage(recipe, op, prepared.value, requestUrl.value, response.value.bodyText, now, budget.deadline) : mapHtmlChapterPage(recipe, op, prepared.value, requestUrl.value, response.value.bodyText, now, budget.deadline);
     if (!page.ok)
       return page;
     pages += 1;
@@ -36175,7 +36499,8 @@ async function checkImages(kind, images, { fetchImage, userAgent: userAgent2, wa
   }
   return { verdict: good(`Downloaded ${sizes.join(", ")}.`) };
 }
-async function runRecipePageImageCheck(recipe, { fetchImage, onCheck, ...options }) {
+var readsCovers = ({ operations }) => JSON.stringify([operations.search, operations.detail]).includes('"coverUrl"');
+async function runRecipeImageCheck(recipe, { fetchImage, onCheck, ...options }) {
   const gate = gateFor(options);
   const waitForTurn = async () => {
     if (gate !== void 0)
@@ -36188,19 +36513,39 @@ async function runRecipePageImageCheck(recipe, { fetchImage, onCheck, ...options
   const checks = [];
   if (test.outcome !== "pass")
     return { outcome: test.outcome, test, checks };
+  const deps = { fetchImage, userAgent: options.userAgent, waitForTurn };
+  const add = (name, result) => {
+    const check2 = { name, ...result.verdict };
+    checks.push(check2);
+    onCheck?.(check2);
+    if (result.unreachable === true)
+      return "site-unreachable";
+    return check2.status === "failed" ? "recipe-problem" : "pass";
+  };
   const pagesOp = test.operations.find(({ operation }) => operation === "pages");
-  if (pagesOp === void 0)
-    return { outcome: "pass", test, checks };
-  const firstPage = rowsOf(pagesOp).slice(0, 1);
-  const pageResult = await checkImages("page", firstPage.map((page) => ({
-    url: text(page, "imageUrl") ?? "",
-    referer: text(page, "referer")
-  })), { fetchImage, userAgent: options.userAgent, waitForTurn });
-  const check2 = { name: "pages", ...pageResult.verdict };
-  checks.push(check2);
-  onCheck?.(check2);
-  const outcome = pageResult.unreachable === true ? "site-unreachable" : pageResult.verdict.status === "failed" ? "recipe-problem" : "pass";
-  return { outcome, test, checks };
+  if (pagesOp !== void 0) {
+    const [page] = rowsOf(pagesOp);
+    const url2 = text(page, "imageUrl") ?? "";
+    const images = [{ url: url2, referer: text(page, "referer") }];
+    const outcome = add("pages", await checkImages("page", images, deps));
+    if (outcome !== "pass")
+      return { outcome, test, checks };
+  }
+  const referer = coverReferer(recipe);
+  const [first, second] = texts(test.operations.flatMap(rowsOf), "coverUrl");
+  if (first === void 0) {
+    if (!readsCovers(recipe))
+      return { outcome: "pass", test, checks };
+    const verdict = bad("No title has a cover: check `coverUrl`.", {
+      code: "recipe-parity.no-covers"
+    });
+    return { outcome: add("covers", { verdict }), test, checks };
+  }
+  let cover = await checkImages("cover", [{ url: first, referer }], deps);
+  if (cover.verdict.status === "failed" && cover.unreachable !== true && second !== void 0) {
+    cover = await checkImages("cover", [{ url: second, referer }], deps);
+  }
+  return { outcome: add("covers", cover), test, checks };
 }
 async function runRecipeParity(recipe, { fetchImage, onCheck, ...options }) {
   const gate = gateFor(options);
@@ -36260,7 +36605,12 @@ async function runRecipeParity(recipe, { fetchImage, onCheck, ...options }) {
     if (list.outcome === "site-unreachable")
       return { outcome: "site-unreachable", test, checks };
   }
-  const covers = texts(titles, "coverUrl").slice(0, 2);
+  const coverRows = [
+    ...titles,
+    ...reports.slice(1).flatMap((report) => report.operations.flatMap(rowsOf)),
+    ...test.operations.flatMap(rowsOf)
+  ];
+  const covers = [...new Set(texts(coverRows, "coverUrl"))].slice(0, 2);
   const coverResult = await checkImages("cover", covers.map((url2) => ({ url: url2, referer: coverReferer(recipe) })), imageDeps);
   add("covers", coverResult.verdict);
   if (coverResult.unreachable === true)
@@ -36305,7 +36655,7 @@ var USAGE = `Usage: ${COMMAND} <file> [options]
                              (${RECIPE_OPERATIONS.join(", ")})
   --record <dir>             Save the responses of a run that passes
   --replay <dir>             Use saved responses instead of the network
-  --image                    Also download and check one page image
+  --image                    Also download and check one page image and one cover
   --parity                   Also check that it works like the built-in source
   --gateway <url>            Ask through the web gateway; "nightly" is the nightly one.
                              Needs a sign-in token in ${GATEWAY_TOKEN}
@@ -36736,7 +37086,7 @@ ${VERDICT["recipe-problem"]}`);
       ...options,
       fetchImage: source.fetchImage,
       onCheck: (check2) => say(checkLine(check2))
-    }) : command.image ? await runRecipePageImageCheck(recipe, {
+    }) : command.image ? await runRecipeImageCheck(recipe, {
       ...options,
       fetchImage: source.fetchImage,
       onCheck: (check2) => say(checkLine(check2))

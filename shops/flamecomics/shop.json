@@ -19,7 +19,7 @@
     "ink": "#120805"
   },
   "publishedAt": "2026-12-29T08:40:00Z",
-  "updatedAt": "2026-12-29T08:40:00Z",
+  "updatedAt": "2026-12-31T16:15:00Z",
   "channels": {
     "stable": {
       "status": "available",
@@ -27,7 +27,7 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0"
+      "release": "1.1.0"
     }
   },
   "releases": {
@@ -37,6 +37,14 @@
       "releaseNotes": {
         "en": "First web-ready GET-only v2 recipe with client-filtered catalog search, latest and popular lists, 20 genre Discover sections, JSON chapter feeds, and direct CDN pages.",
         "es": "Primera receta v2 solo GET lista para web con búsqueda por filtrado local, novedades y populares, 20 géneros en Explorar, capítulos en JSON y páginas directas desde CDN."
+      }
+    },
+    "1.1.0": {
+      "revision": 2,
+      "minHostVersion": "0.2.4",
+      "releaseNotes": {
+        "en": "Adds direct CDN covers across search and every Discover list, plus Staff Picks (trending), completed series, series status, and latest chapter dates.",
+        "es": "Añade portadas directas desde CDN en búsqueda y en todas las listas de Explorar, además de destacados, series completadas, estado y fechas del último capítulo."
       }
     }
   }

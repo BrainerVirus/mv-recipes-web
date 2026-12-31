@@ -19,7 +19,7 @@
     "ink": "#061310"
   },
   "publishedAt": "2026-12-27T17:00:00Z",
-  "updatedAt": "2026-12-27T17:00:00Z",
+  "updatedAt": "2026-12-31T16:15:00Z",
   "channels": {
     "stable": {
       "status": "available",
@@ -27,7 +27,7 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0"
+      "release": "1.1.0"
     }
   },
   "releases": {
@@ -37,6 +37,14 @@
       "releaseNotes": {
         "en": "First web-ready GET-only v2 recipe with latest, recent, completed, and 20 genre Discover sections.",
         "es": "Primera receta v2 solo GET lista para web con novedades, recientes, completadas y 20 géneros en Explorar."
+      }
+    },
+    "1.1.0": {
+      "revision": 2,
+      "minHostVersion": "0.2.4",
+      "releaseNotes": {
+        "en": "Adds the cover-illustrated popular Discover section and series status on title pages.",
+        "es": "Añade la sección de populares con portadas en Explorar y el estado de la serie en la ficha del título."
       }
     }
   }
